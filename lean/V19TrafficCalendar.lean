@@ -1,0 +1,122 @@
+import V19PublicTraffic
+import V19WireSerialization
+
+/-! The messages supplied by local computation at each slot of v19.
+The scheduled source and parent rows, both branches of the copy, and
+the exceptional one-exchange protocol have the same public grammar. -/
+namespace OwfCommit.V19TrafficCalendar
+open V19PublicTraffic V19Abort NativeHonestTree InteractiveHashing NativeTape.Reader TwoPhaseCommitment
+open private OwfCommit.V19Abort.blank OwfCommit.V19Abort.reject OwfCommit.V19Abort.direct
+  OwfCommit.V19Abort.localNext OwfCommit.V19Abort.next from V19Abort
+set_option quotPrecheck false
+noncomputable section
+
+/-- A successful field with a public prescribed value has exactly that value. -/
+def Fits (s : Slot) (m r : Message) : Prop :=
+  (∀ w, s.sender = some w → m = w) ∧ (∀ w, s.receiver = some w → r = w)
+
+structure Entry where
+  rule : ExchangeRule
+  slot : Slot
+  agrees : ∀ m r, rule.accepts (m,r) = true → Fits slot m r
+
+private def both (x : ExchangeRule) : Entry :=
+  ⟨x,.both,by simp [Fits,Slot.both]⟩
+
+private def receiver (p : Message → Bool) : Entry :=
+  ⟨⟨List.isEmpty,p⟩,.fromReceiver,by
+    intro m r h
+    simpa [Fits,Slot.fromReceiver] using (List.isEmpty_iff.mp (Bool.and_eq_true_iff.mp h).1)⟩
+
+private def sender (p : Message → Bool) : Entry :=
+  ⟨⟨p,List.isEmpty⟩,.fromSender,by
+    intro m r h
+    simpa [Fits,Slot.fromSender] using (List.isEmpty_iff.mp (Bool.and_eq_true_iff.mp h).2)⟩
+
+private def acknowledged (p : Message → Bool) : Entry :=
+  ⟨⟨p,fun w => w == [true]⟩,.ack,by
+    intro m r h
+    simpa [Fits,Slot.ack] using (beq_iff_eq.mp (Bool.and_eq_true_iff.mp h).2 : r = [true])⟩
+
+private def silent : Entry :=
+  ⟨OwfCommit.V19Abort.blank,.silent,by
+    intro m r h
+    simpa [Fits,Slot.silent] using And.intro (List.isEmpty_iff.mp (Bool.and_eq_true_iff.mp h).1)
+      (List.isEmpty_iff.mp (Bool.and_eq_true_iff.mp h).2)⟩
+
+def rows : (m k pos : ℕ) → List Entry
+  | 0,_,_ => []
+  | m+1,k,pos => receiver (fun w => (decodeRow (k+m) pos w).isSome) ::
+      sender (fun w => w.length == 1) :: rows m k (pos+1)
+
+theorem rows_rules (m k pos : ℕ) : (rows m k pos).map Entry.rule = rowRules m k pos := by
+  induction m generalizing pos with
+  | zero => rfl
+  | succ m ih => simp [rows,rowRules,receiver,sender,ih]
+
+def phase (jobs : Jobs) := jobs.flatMap (fun (_,N) => rows N.challenges N.outputWidth 0)
+
+theorem phase_rules (jobs : Jobs) : (phase jobs).map Entry.rule = phaseRules jobs := by
+  induction jobs with
+  | nil => rfl
+  | cons p rest ih => simp [phase,phaseRules,List.map_append,rows_rules] at ih ⊢; exact ih
+
+def header (F : CopyFormat) := phase F.first ++
+  [both ⟨fun w => w.length == F.outputWidth, fun w => w.length == F.keyWidth⟩,
+   both ⟨fun w => w.length == F.digestWidth, fun w => w.length == 1⟩]
+
+def suffix (F : CopyFormat) (b : Bool) := if b then
+    acknowledged (fun w => decide (F.outputWidth ≤ w.length)) ::
+      phase F.second ++ [sender (fun w => w.length == F.outputWidth)]
+  else acknowledged (fun w => w.length == F.seedWidth+1) :: List.replicate (F.secondRounds+1) silent
+
+def entry (F : CopyFormat) (t : Transcript) : Entry :=
+  (header F ++ suffix F (F.choseSecond t))[t.length]?.getD (both OwfCommit.V19Abort.reject)
+
+theorem entry_rule (F : CopyFormat) (t : Transcript) : (entry F t).rule = F.next t := by
+  have eq (b : Bool) : (header F ++ suffix F b).map Entry.rule = F.rules b := by
+    cases b <;> simp [header,suffix,CopyFormat.rules,CopyFormat.openerPrefix,CopyFormat.remaining,
+      phase_rules,both,acknowledged,sender,silent]
+  rw [CopyFormat.next,atExchange,← eq,List.getElem?_map,entry]
+  cases (header F ++ suffix F (F.choseSecond t))[t.length]? <;> rfl
+
+variable {d : ℕ → ℕ} {F : NativeTargetHash.Family} (K : V19Grid.KeyWire F) (f : FunctionFamily d)
+local notation "cal" => V19Grid.schedule K f
+
+def schedule (n : ℕ) (t : Transcript) : Slot :=
+  if fit : V19Parameters.output n 0 < n then
+    let i := t.length / (cal).copies.span n
+    if valid : i < (cal).copies.count n then
+      let c : Fin ((cal).copies.count n) := ⟨i,valid⟩
+      let fmt := copyFormat (shapeAt K f n fit ((cal).copies.pair n c).1) ((cal).setup n)
+      (entry fmt ((cal).copies.readCopy n t c)).slot
+    else .both
+  else if t.isEmpty then .fromSender else .both
+
+/-- Any field elided by the calendar is fixed by the concrete public
+abort rules. Deviations remain in the lossless online transcript. -/
+theorem guarded (n : ℕ) (t : Transcript) (m r : Message)
+    (hm : (rule K f).senderOK n t m = true) (hr : (rule K f).replyOK n t m r = true) :
+    Fits (schedule K f n t) m r := by
+  change (OwfCommit.V19Abort.next K f n t).senderOK m = true at hm
+  change (OwfCommit.V19Abort.next K f n t).replyOK r = true at hr
+  unfold schedule OwfCommit.V19Abort.next at *
+  split <;> rename_i h
+  · dsimp only at *
+    split <;> rename_i v
+    · simp only [dite_eq_left h,dite_eq_left v] at hm hr
+      unfold OwfCommit.V19Abort.localNext at hm hr
+      apply Entry.agrees
+      rw [entry_rule]
+      exact Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mp hm).1,hr⟩
+    · simp [Fits,Slot.both]
+  · split <;> rename_i h'
+    · simp only [dite_eq_right h,ite_eq_left h'] at hr
+      change r.isEmpty = true at hr
+      simpa [Fits,Slot.fromSender] using List.isEmpty_iff.mp hr
+    · simp [Fits,Slot.both]
+
+def codec (n : ℕ) := V19PublicTraffic.codec (schedule K f n)
+
+end
+end OwfCommit.V19TrafficCalendar

@@ -1,0 +1,20 @@
+{
+  "evidence": "Archived successful build and axiom report from 2026-12-05 KST",
+  "archive": "owf_commitments_lean.zip",
+  "sha256": "a2d86d24d356692a4c18d6ffc0cfbbe08d22e5cf110a3de7b3cfad95439245d8",
+  "files_matched_against_source_and_manifest": 937,
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+  "modules": 930,
+  "declarations_audited": 8050,
+  "axioms_seen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "main_declarations": {
+    "OwfCommit.V19CircuitArgument.argumentFromAverageAndCalls": "propext, Classical.choice, Quot.sound",
+    "OwfCommit.V19CircuitArgument.argumentFromAverageInversion": "propext, Classical.choice, Quot.sound"
+  },
+  "scope": "Conditional versions of the commitment and NP argument theorems. The axiom report does not discharge hypotheses in the theorem statements."
+}
