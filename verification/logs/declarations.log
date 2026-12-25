@@ -1,0 +1,7 @@
+Checking V19NPUniformCosts.olean
+entries=219/219, names in same order=true, extra names equal=true
+Generated binder scopes differ in OwfCommit.V19NPUniformCosts.decodedCheck.eq_2 (1)
+Declarations checked 219, theorems 116, differing binder scopes 1. All bodies and recursor rules match exactly.
+Checking V19RootScheduledSetup.olean
+entries=31/31, names in same order=true, extra names equal=true
+Declarations checked 31, theorems 7, differing binder scopes 0. All bodies and recursor rules match exactly.

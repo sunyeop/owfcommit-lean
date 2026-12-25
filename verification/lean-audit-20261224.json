@@ -1,0 +1,547 @@
+{
+  "date_kst": "2026-12-24",
+  "environment": {
+    "local_project_olean_copies_in_clean_tree": 0,
+    "logical_replay": "leanchecker -v --fresh OwfCommit",
+    "platform": "Windows x86_64",
+    "reused_pinned_external_packages": true
+  },
+  "logs_sha256": {
+    "verification/logs/AdaptiveOperation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/logs/AdaptivePath.log": "638d1299735d8a06b44fdea790be003b6017f29c1449dc7079810fef61df4ce5",
+    "verification/logs/Axioms.log": "105ad65be7c5408b957af6e667c7e740775734cc3cc2675eba32ac9df7f8c0f3",
+    "verification/logs/Claims.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/logs/Dependencies.log": "6c20d97702b829d01ca056e32c232afb3669c82e0fdcf53b0ffc83e0f50c3e70",
+    "verification/logs/NP.log": "88bd4859d9c242ea2ad283113de473a8da92b57f6c4dee62fc6018189c8d3dde",
+    "verification/logs/Scope.log": "dcc63e907272ed6292d1d3cad8c82c473c9fb476608fe9d93ad04c28ae604b17",
+    "verification/logs/Strings.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/logs/build.log": "eca5a913ac6ffe97959d2fe4088501e679ba9bdcbc749c65d9b462800d73c4e6",
+    "verification/logs/candidate-build.log": "d86912afde255c2e87b8308a03d0a2d9fcc1fd70398803c15cb922d351c0aa0b",
+    "verification/logs/candidate-replay.log": "01229ec693052b1fd555d63b1497b553670e07a49fd3e51ecc41fe27632c3f0d",
+    "verification/logs/declarations.log": "c4a66c9aee143b58cd27744d8fb3f1c5d9f853fb168da7e50c4869a57135163f",
+    "verification/logs/independent-build.log": "3671dc88e57a4a1aae60ff4cb3983f4e1bfd953fbf4e4973690754b1cb545438",
+    "verification/logs/independent-replay.log": "813ac2f0f475af6949730a841de86102b71a1a43ae236aed5e5dfb0806e169b8",
+    "verification/logs/replay.log": "01229ec693052b1fd555d63b1497b553670e07a49fd3e51ecc41fe27632c3f0d",
+    "verification/logs/tests.log": "96ceda0c1e8f9f0e165a1fb711c5ed047b8f953af1192b99e204db5e8d903396",
+    "verification/logs/version.log": "22b2a7b07d8cf2dd036853226f0f7ec55987cbd55c285e1d7282c8ba4840939b"
+  },
+  "regression_tests": {
+    "audit": 6,
+    "runner": 6
+  },
+  "runner_sha256": "efae0331017824789f133021d8afec260dd4ea43824fd66af4265e734752c071",
+  "source": {
+    "cited_names": 18613,
+    "endpoint_modules": 2283,
+    "library_modules": 2435,
+    "public_examples": 13,
+    "root_closure": 2435,
+    "source_lines": 367639,
+    "string_modules": 32
+  },
+  "source_aggregate": "Sort relative UTF-8 paths, hash the concatenation of path, a NUL byte, and raw SHA-256 of contents for each Lean source, Lean check and the three toolchain and project configuration files.",
+  "verification": {
+    "candidate": {
+      "checks": [
+        "Claims",
+        "Scope",
+        "Axioms",
+        "Dependencies",
+        "AdaptivePath",
+        "AdaptiveOperation",
+        "NP",
+        "Strings"
+      ],
+      "dependencies": {
+        "compiler_copies": 524,
+        "declarations": 87111,
+        "entries": 87441,
+        "modules": 2435,
+        "private_entries": 27496,
+        "structure_entries": 969,
+        "visited_constants": 149991
+      },
+      "fresh_kernel_replay": true,
+      "lake_cache_disabled": true,
+      "lean": "Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+      "named_checks": {
+        "axiom_counts": {
+          "Classical.choice": 15822,
+          "Quot.sound": 16644,
+          "propext": 17474
+        },
+        "endpoints": {
+          "OwfCommit.V19MachineNP.equivalent": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Retained.classical_distance": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Retained.discard_record": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Retained.record_entry": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.compile": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.empty_gap": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.padding_bounds": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.polynomial_length": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.reduction": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.argument": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.both": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.commitment": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.existence_iff": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.main": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.of_evaluator": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.polynomial_strings": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.readouts": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.strings": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "reports": 18613
+      },
+      "proof_input_sha256": "669f453942937c7ad105dd90e1fda657c5549bf01dcae9dafb55b51841493d80",
+      "source_modules": 2435,
+      "warnings": {
+        "AdaptiveOperation": 0,
+        "AdaptivePath": 0,
+        "Axioms": 0,
+        "Claims": 0,
+        "Dependencies": 0,
+        "NP": 0,
+        "Scope": 0,
+        "Strings": 0,
+        "build": 0
+      }
+    },
+    "declaration_comparison": {
+      "comparison_scope": "logical declarations, not extension payloads or byte layout",
+      "declarations": 250,
+      "differences_in_binder_macro_scopes": {
+        "OwfCommit.V19NPUniformCosts.decodedCheck.eq_2": 1
+      },
+      "proof_body_or_recursor_changes": 0,
+      "theorems": 123
+    },
+    "external_pins": {
+      "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+      "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+      "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+      "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+      "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+      "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+      "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+      "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+      "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+    },
+    "independent": {
+      "checks": [
+        "Claims",
+        "Scope",
+        "Axioms",
+        "Dependencies",
+        "AdaptivePath",
+        "AdaptiveOperation",
+        "NP",
+        "Strings"
+      ],
+      "dependencies": {
+        "compiler_copies": 524,
+        "declarations": 87111,
+        "entries": 87441,
+        "modules": 2435,
+        "private_entries": 27496,
+        "structure_entries": 969,
+        "visited_constants": 149991
+      },
+      "fresh_kernel_replay": false,
+      "lake_cache_disabled": true,
+      "lean": "Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+      "named_checks": {
+        "axiom_counts": {
+          "Classical.choice": 15822,
+          "Quot.sound": 16644,
+          "propext": 17474
+        },
+        "endpoints": {
+          "OwfCommit.V19MachineNP.equivalent": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Retained.classical_distance": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Retained.discard_record": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Retained.record_entry": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.compile": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.empty_gap": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.padding_bounds": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.polynomial_length": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.reduction": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.argument": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.both": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.commitment": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.existence_iff": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.main": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.of_evaluator": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.polynomial_strings": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.readouts": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.strings": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "reports": 18613
+      },
+      "proof_input_sha256": "669f453942937c7ad105dd90e1fda657c5549bf01dcae9dafb55b51841493d80",
+      "source_modules": 2435,
+      "warnings": {
+        "AdaptiveOperation": 0,
+        "AdaptivePath": 0,
+        "Axioms": 0,
+        "Claims": 0,
+        "Dependencies": 0,
+        "NP": 0,
+        "Scope": 0,
+        "Strings": 0,
+        "build": 0
+      }
+    },
+    "independent_build": {
+      "all_modules_accounted_for": true,
+      "distinct_modules_built": 2435,
+      "final_update": {
+        "compilations": 106,
+        "new_modules": 34,
+        "recompiled": 72
+      },
+      "initial": {
+        "compilations": 572,
+        "new_modules": 572,
+        "recompiled": 0
+      },
+      "initial_resumed": {
+        "compilations": 1829,
+        "new_modules": 1829,
+        "recompiled": 0
+      }
+    },
+    "independent_supplemental_fresh_kernel_replay": true,
+    "object_comparison": {
+      "primary_vs_candidate": {
+        ".ilean": {
+          "count": 2435,
+          "first_aggregate_sha256": "8b8dfebaeaa2d3922a4d2a07d1262a961f38ec787b0b0b5161c3f7572c94e9f7",
+          "identical_files": 2435,
+          "mismatches": {},
+          "second_aggregate_sha256": "8b8dfebaeaa2d3922a4d2a07d1262a961f38ec787b0b0b5161c3f7572c94e9f7"
+        },
+        ".olean": {
+          "count": 2435,
+          "first_aggregate_sha256": "ae9831193572f1b179fa1c2bf23c81aabbf588368804a14ff70716cd218750b3",
+          "identical_files": 2435,
+          "mismatches": {},
+          "second_aggregate_sha256": "ae9831193572f1b179fa1c2bf23c81aabbf588368804a14ff70716cd218750b3"
+        }
+      },
+      "primary_vs_independent": {
+        ".ilean": {
+          "count": 2435,
+          "first_aggregate_sha256": "8b8dfebaeaa2d3922a4d2a07d1262a961f38ec787b0b0b5161c3f7572c94e9f7",
+          "identical_files": 2435,
+          "mismatches": {},
+          "second_aggregate_sha256": "8b8dfebaeaa2d3922a4d2a07d1262a961f38ec787b0b0b5161c3f7572c94e9f7"
+        },
+        ".olean": {
+          "count": 2435,
+          "first_aggregate_sha256": "ae9831193572f1b179fa1c2bf23c81aabbf588368804a14ff70716cd218750b3",
+          "identical_files": 2433,
+          "mismatches": {
+            "V19NPUniformCosts.olean": {
+              "first_sha256": "aecd63b75f89b66ad235fc784397359a68e561e327e5dbb2620b8a6cdb97b27d",
+              "second_sha256": "97ab0d176c038ee4a8c71bda473ed2aba5bcbe4827c0b38b649e45cd1a087848"
+            },
+            "V19RootScheduledSetup.olean": {
+              "first_sha256": "6e430cf9ee9a5fa65471bda269b858296c7b7dac227f5cd1bd5bbbee5ebe3ea9",
+              "second_sha256": "106c257a0a4dc5a79f8cd14a0ad2cb64fe03a91d308b50343ff90588bd0791fd"
+            }
+          },
+          "second_aggregate_sha256": "200d1cd7a0e8ad94ec6c9010f50880429ff74b787246e436822ea74432d653e3"
+        }
+      }
+    },
+    "primary": {
+      "checks": [
+        "Claims",
+        "Scope",
+        "Axioms",
+        "Dependencies",
+        "AdaptivePath",
+        "AdaptiveOperation",
+        "NP",
+        "Strings"
+      ],
+      "dependencies": {
+        "compiler_copies": 524,
+        "declarations": 87111,
+        "entries": 87441,
+        "modules": 2435,
+        "private_entries": 27496,
+        "structure_entries": 969,
+        "visited_constants": 149991
+      },
+      "fresh_kernel_replay": true,
+      "lake_cache_disabled": true,
+      "lean": "Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+      "named_checks": {
+        "axiom_counts": {
+          "Classical.choice": 15822,
+          "Quot.sound": 16644,
+          "propext": 17474
+        },
+        "endpoints": {
+          "OwfCommit.V19MachineNP.equivalent": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Retained.classical_distance": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Retained.discard_record": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Retained.record_entry": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.compile": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.empty_gap": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.padding_bounds": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.polynomial_length": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19String.reduction": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.argument": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.both": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.commitment": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.existence_iff": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.main": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.of_evaluator": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.polynomial_strings": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.readouts": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OwfCommit.V19Theorems.strings": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "reports": 18613
+      },
+      "proof_input_sha256": "669f453942937c7ad105dd90e1fda657c5549bf01dcae9dafb55b51841493d80",
+      "source_modules": 2435,
+      "warnings": {
+        "AdaptiveOperation": 0,
+        "AdaptivePath": 0,
+        "Axioms": 0,
+        "Claims": 0,
+        "Dependencies": 0,
+        "NP": 0,
+        "Scope": 0,
+        "Strings": 0,
+        "build": 0
+      }
+    },
+    "serial_recompilations": {
+      "lean_worker_threads": 1,
+      "module_sha256": {
+        "V19NPUniformCosts.olean": "97ab0d176c038ee4a8c71bda473ed2aba5bcbe4827c0b38b649e45cd1a087848",
+        "V19RootScheduledSetup.olean": "106c257a0a4dc5a79f8cd14a0ad2cb64fe03a91d308b50343ff90588bd0791fd"
+      },
+      "runs_per_project": 2
+    }
+  }
+}

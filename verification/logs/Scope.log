@@ -1,0 +1,1879 @@
+OwfCommit.V19Theorems.main {d : ℕ → ℕ} {f : FunctionFamily d} (M : V19UniformWordMachine.Machine)
+  (computes :
+    ∀ (n : ℕ) (x : Bits n), V19StackProofCompose.Outputs M n (V19UniformInverter.inputWord n x) (List.ofFn (f n x)))
+  (secure : ∀ (A : V19FairTapeMachine.Code V19UniformInverter.backend d), Negligible (inversionProbability f A.run)) :
+  have h := ⋯;
+  have P := V19ConstructProofEndpoint.protocol h;
+  V19FixedExecution.execution.uniformClassicalP P ∧
+    PerfectlyCorrect P ∧
+      StatisticallyHiding V19FixedExecution.execution P ∧
+        CollapseBinding V19FixedExecution.execution P ∧
+          (∀ (m : ℕ → ℕ),
+              V19String.Generated m →
+                V19String.Efficient P m ∧ V19String.Correct P m ∧ V19StringHiding.Hiding P m ∧ V19String.Binding P m) ∧
+            ∀ (R : ArgumentReduction.Relation), V19MachineNP.IsNP R → V19Retained.Argument h R
+'OwfCommit.V19Theorems.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19Theorems.commitment (length : ℕ → ℕ) :
+  MainClaim (V19FairTapeMachine.original V19UniformInverter.backend length) V19FixedExecution.execution
+OwfCommit.V19Theorems.argument {d : ℕ → ℕ} {f : FunctionFamily d}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) (R : ArgumentReduction.Relation)
+  (hR : V19MachineNP.IsNP R) : V19Main.Argument hf R
+OwfCommit.V19Theorems.both {d : ℕ → ℕ} {f : FunctionFamily d}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) :
+  V19FixedExecution.execution.uniformClassicalP (V19ConstructProofEndpoint.protocol hf) ∧
+    PerfectlyCorrect (V19ConstructProofEndpoint.protocol hf) ∧
+      StatisticallyHiding V19FixedExecution.execution (V19ConstructProofEndpoint.protocol hf) ∧
+        CollapseBinding V19FixedExecution.execution (V19ConstructProofEndpoint.protocol hf) ∧
+          ∀ (R : ArgumentReduction.Relation), V19MachineNP.IsNP R → V19Main.Argument hf R
+OwfCommit.V19Theorems.strings {d : ℕ → ℕ} {f : FunctionFamily d}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) {m : ℕ → ℕ}
+  (M : V19String.Generated m) :
+  V19String.Efficient (V19ConstructProofEndpoint.protocol hf) m ∧
+    V19String.Correct (V19ConstructProofEndpoint.protocol hf) m ∧
+      V19StringHiding.Hiding (V19ConstructProofEndpoint.protocol hf) m ∧
+        V19String.Binding (V19ConstructProofEndpoint.protocol hf) m
+OwfCommit.V19Theorems.polynomial_strings {d : ℕ → ℕ} {f : FunctionFamily d}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) (p : Polynomial ℕ) :
+  have m := fun n => Polynomial.eval n p;
+  V19String.Efficient (V19ConstructProofEndpoint.protocol hf) m ∧
+    V19String.Correct (V19ConstructProofEndpoint.protocol hf) m ∧
+      V19StringHiding.Hiding (V19ConstructProofEndpoint.protocol hf) m ∧
+        V19String.Binding (V19ConstructProofEndpoint.protocol hf) m
+OwfCommit.V19String.polynomial_length (p : Polynomial ℕ) : V19String.Generated fun n => Polynomial.eval n p
+'OwfCommit.V19Theorems.polynomial_strings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19String.polynomial_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19Theorems.readouts {d : ℕ → ℕ} {f : FunctionFamily d}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) (R : ArgumentReduction.Relation)
+  (hR : V19MachineNP.IsNP R) : V19Retained.Argument hf R
+'OwfCommit.V19Theorems.readouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19Theorems.of_evaluator {d : ℕ → ℕ} {f : FunctionFamily d} (M : V19UniformWordMachine.Machine)
+  (computes :
+    ∀ (n : ℕ) (x : Bits n), V19StackProofCompose.Outputs M n (V19UniformInverter.inputWord n x) (List.ofFn (f n x)))
+  (secure : ∀ (A : V19FairTapeMachine.Code V19UniformInverter.backend d), Negligible (inversionProbability f A.run)) :
+  IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f
+OwfCommit.V19Theorems.existence_iff :
+  (∃ w g, IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend w) g) ↔
+    ∃ w g M,
+      (∀ (n : ℕ) (x : Bits n),
+          V19StackProofCompose.Outputs M n (V19UniformInverter.inputWord n x) (List.ofFn (g n x))) ∧
+        ∀ (A : V19FairTapeMachine.Code V19UniformInverter.backend w), Negligible (inversionProbability g A.run)
+'OwfCommit.V19Theorems.commitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19Theorems.argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19Theorems.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19Theorems.strings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19Theorems.of_evaluator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19Theorems.existence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def OwfCommit.V19String.Generated : (ℕ → ℕ) → Prop :=
+fun w => V19RoutineProofCalc.Computes id V19GateStream.unary (V19RoutineProofJoin.digits w)
+def OwfCommit.V19String.Efficient : BitProtocol → (ℕ → ℕ) → Prop :=
+fun P m =>
+  V19String.Generated m ∧
+    ∃ E K,
+      V19HonestProofTiming.Charged E K ∧
+        V19RoutineProofGrowth.Poly id (V19String.honestBudget E K m) ∧
+          ∀ (n : ℕ) (b : Bits (m n)) (s : Fin (m n) → Bits (P.senderCoins n))
+            (r : Fin (m n) → Bits (P.receiverCoins n)),
+            have t := fun i => P.honestTranscript n (b i) (s i) (r i);
+            (∀ (i : Fin (m n)),
+                List.length (t i) = P.rounds n ∧
+                  (∀ (j : Fin (P.rounds n)),
+                      have p := List.take (↑j) (t i);
+                      have w := P.send n (b i) (s i) p;
+                      V19HonestProofRuntime.Called E.code.send n p (b i) (List.ofFn (s i)) [] w (K.send n) ∧
+                        V19HonestProofRuntime.Called E.code.reply n p false (List.ofFn (r i)) w (P.reply n (r i) p w)
+                          (K.reply n)) ∧
+                    have v := P.openBit n (b i) (s i) (t i);
+                    V19HonestProofRuntime.Called E.code.opening n (t i) (b i) (List.ofFn (s i)) [] v (K.opening n) ∧
+                      V19HonestProofRuntime.Called E.code.verify n (t i) (b i) [] v [P.verify n (t i) (b i) v]
+                        (K.verify n)) ∧
+              ∑ i,
+                  (List.length (t i) + P.senderCoins n + P.receiverCoins n +
+                      List.length (V19RoutineProofTrace.record (t i)) +
+                    (List.length (t i) * (K.send n + K.reply n) + K.opening n + K.verify n)) ≤
+                V19String.honestBudget E K m n
+def OwfCommit.V19String.Correct : BitProtocol → (ℕ → ℕ) → Prop :=
+fun P m =>
+  ∀ (n : ℕ) (b : Bits (m n)) (s : Fin (m n) → Bits (P.senderCoins n)) (r : Fin (m n) → Bits (P.receiverCoins n)),
+    have t := fun i => P.honestTranscript n (b i) (s i) (r i);
+    (V19StringOpening.verify P n t b fun i => P.openBit n (b i) (s i) (t i)) = true
+def OwfCommit.V19StringHiding.Hiding : BitProtocol → (ℕ → ℕ) → Prop :=
+fun P m =>
+  ∃ η,
+    Negligible η ∧
+      ∀ (n : ℕ) (D : V19StringHiding.Receiver P n (m n)) (a b : Bits (m n)),
+        (V19StringHiding.views P n D a b).traceDistance ≤ η n
+def OwfCommit.V19String.Binding : BitProtocol → (ℕ → ℕ) → Prop :=
+fun P m => ∀ (A : V19String.Sender m), V19String.Uniform A → Negligible fun n => ENNReal.ofReal |V19String.gap P A n|
+structure OwfCommit.V19String.Uniform {m : ℕ → ℕ} (A : V19String.Sender m) : Prop
+number of parameters: 2
+fields:
+  OwfCommit.V19String.Uniform.width : V19String.Generated A.width
+  OwfCommit.V19String.Uniform.cap : V19String.Generated A.cap
+  OwfCommit.V19String.Uniform.env : ∀ (n : ℕ) (h : Transcript) (c : Message), (A.send n h c).env ≤ A.cap n
+  OwfCommit.V19String.Uniform.steps : ∀ (n : ℕ) (h : Transcript) (c : Message), (A.send n h c).steps.length ≤ A.cap n
+  OwfCommit.V19String.Uniform.length : ∀ (n : ℕ) (h : Transcript) (c : Message)
+      (i : V19LastProofArm.Coord (A.send n h c).env),
+      List.length (A.report n h c i).1 ≤ A.cap n ∧ List.length (A.report n h c i).2 ≤ A.cap n
+  OwfCommit.V19String.Uniform.send : ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word} {h : X → Transcript},
+      V19String.Request r u n h c → V19RoutineProofCalc.Computes r u fun x => (A.send (n x) (h x) (c x)).encode
+  OwfCommit.V19String.Uniform.report : ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word}
+      {h : X → Transcript} (i : (x : X) → V19LastProofArm.Coord (A.send (n x) (h x) (c x)).env),
+      V19String.Request r u n h c →
+        (V19RoutineProofCalc.Computes r u fun x => V19LastProofArm.desc (i x)) →
+          (V19RoutineProofCalc.Computes r u fun x => (A.report (n x) (h x) (c x) (i x)).1) ∧
+            V19RoutineProofCalc.Computes r u fun x => (A.report (n x) (h x) (c x) (i x)).2
+  OwfCommit.V19String.Uniform.prepare : ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word}
+      {h : X → Transcript},
+      V19String.Request r u n h c →
+        V19DecodeProofList.Commands r u fun x => List.map V19GateStream.rawStep (A.prepare (n x) (h x) (c x))
+  OwfCommit.V19String.Uniform.read : ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word} {h : X → Transcript},
+      V19String.Request r u n h c →
+        V19DecodeProofList.Commands r u fun x => List.map V19GateStream.rawStep (A.read (n x) (h x) (c x))
+  OwfCommit.V19String.Uniform.opening : ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word}
+      {h : X → Transcript} (i : (x : X) → V19LastProofArm.Coord (A.width (n x))) (j : (x : X) → Fin (m (n x))),
+      V19String.Request r u n h c →
+        (V19RoutineProofCalc.Computes r u fun x => V19LastProofArm.desc (i x)) →
+          V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun x => ↑(j x)) →
+            (V19RoutineProofCalc.Computes r u fun x => [(A.opening (n x) (h x) (c x) (i x) (j x)).1]) ∧
+              V19RoutineProofCalc.Computes r u fun x => (A.opening (n x) (h x) (c x) (i x) (j x)).2
+  OwfCommit.V19String.Uniform.accept : ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word}
+      {h : X → Transcript} (i : (x : X) → V19LastProofArm.Coord (A.width (n x))),
+      V19String.Request r u n h c →
+        (V19RoutineProofCalc.Computes r u fun x => V19LastProofArm.desc (i x)) →
+          V19RoutineProofCalc.Computes r u fun x => [A.accept (n x) (h x) (c x) (i x)]
+constructor:
+  OwfCommit.V19String.Uniform.mk {m : ℕ → ℕ} {A : V19String.Sender m} (width : V19String.Generated A.width)
+    (cap : V19String.Generated A.cap) (env : ∀ (n : ℕ) (h : Transcript) (c : Message), (A.send n h c).env ≤ A.cap n)
+    (steps : ∀ (n : ℕ) (h : Transcript) (c : Message), (A.send n h c).steps.length ≤ A.cap n)
+    (length :
+      ∀ (n : ℕ) (h : Transcript) (c : Message) (i : V19LastProofArm.Coord (A.send n h c).env),
+        List.length (A.report n h c i).1 ≤ A.cap n ∧ List.length (A.report n h c i).2 ≤ A.cap n)
+    (send :
+      ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word} {h : X → Transcript},
+        V19String.Request r u n h c → V19RoutineProofCalc.Computes r u fun x => (A.send (n x) (h x) (c x)).encode)
+    (report :
+      ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word} {h : X → Transcript}
+        (i : (x : X) → V19LastProofArm.Coord (A.send (n x) (h x) (c x)).env),
+        V19String.Request r u n h c →
+          (V19RoutineProofCalc.Computes r u fun x => V19LastProofArm.desc (i x)) →
+            (V19RoutineProofCalc.Computes r u fun x => (A.report (n x) (h x) (c x) (i x)).1) ∧
+              V19RoutineProofCalc.Computes r u fun x => (A.report (n x) (h x) (c x) (i x)).2)
+    (prepare :
+      ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word} {h : X → Transcript},
+        V19String.Request r u n h c →
+          V19DecodeProofList.Commands r u fun x => List.map V19GateStream.rawStep (A.prepare (n x) (h x) (c x)))
+    (read :
+      ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word} {h : X → Transcript},
+        V19String.Request r u n h c →
+          V19DecodeProofList.Commands r u fun x => List.map V19GateStream.rawStep (A.read (n x) (h x) (c x)))
+    (opening :
+      ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word} {h : X → Transcript}
+        (i : (x : X) → V19LastProofArm.Coord (A.width (n x))) (j : (x : X) → Fin (m (n x))),
+        V19String.Request r u n h c →
+          (V19RoutineProofCalc.Computes r u fun x => V19LastProofArm.desc (i x)) →
+            V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun x => ↑(j x)) →
+              (V19RoutineProofCalc.Computes r u fun x => [(A.opening (n x) (h x) (c x) (i x) (j x)).1]) ∧
+                V19RoutineProofCalc.Computes r u fun x => (A.opening (n x) (h x) (c x) (i x) (j x)).2)
+    (accept :
+      ∀ {X : Type} {r n : X → ℕ} {u c : X → V19StackProofCode.Word} {h : X → Transcript}
+        (i : (x : X) → V19LastProofArm.Coord (A.width (n x))),
+        V19String.Request r u n h c →
+          (V19RoutineProofCalc.Computes r u fun x => V19LastProofArm.desc (i x)) →
+            V19RoutineProofCalc.Computes r u fun x => [A.accept (n x) (h x) (c x) (i x)]) :
+    V19String.Uniform A
+OwfCommit.V19String.compile {P : BitProtocol} {m : ℕ → ℕ} {A : V19String.Sender m} (ok : V19String.Public P)
+  (a : V19String.Uniform A) (M : V19String.Generated m) :
+  ∃ B k, V19String.Generated k ∧ ∀ (n : ℕ), ∃ seed, V19String.Implements P A n B (k n) seed
+OwfCommit.V19String.realized_gap {m : ℕ → ℕ} (P : BitProtocol) (A : V19String.Sender m) (n : ℕ)
+  (B : V19SharedOpeningProgram.Hardware) (k : ℕ) (seed : V19BridgeProofCode.Block (A.width n + k))
+  (a : V19String.Uniform A) (H : V19String.Implements P A n B k seed) (pos : 0 < P.rounds n) :
+  (NativeSenderOpening.test (V19UniformSender.interpreter.circuit P B n) P n fun x => true).signedGap P n =
+    (↑(2 ^ V19String.bits (m n)))⁻¹ * V19String.gap P A n
+OwfCommit.V19String.reduction {P : BitProtocol} {m : ℕ → ℕ} (ok : V19String.Public P) (M : V19String.Generated m)
+  (A : V19String.Sender m) (a : V19String.Uniform A) :
+  ∃ B,
+    ∀ (n : ℕ),
+      (V19FixedExecution.execution.openingTest P B n).signedGap P n =
+        (↑(2 ^ V19String.bits (m n)))⁻¹ * V19String.gap P A n
+OwfCommit.V19String.sequential {P : BitProtocol} {m : ℕ → ℕ} (ok : V19String.Public P) (M : V19String.Generated m)
+  (correct : PerfectlyCorrect P) (hide : StatisticallyHiding V19FixedExecution.execution P)
+  (bind : CollapseBinding V19FixedExecution.execution P) :
+  V19String.Correct P m ∧ V19StringHiding.Hiding P m ∧ V19String.Binding P m
+OwfCommit.V19String.empty_gap {m : ℕ → ℕ} (P : BitProtocol) (A : V19String.Sender m) (n : ℕ) (empty : m n = 0) :
+  V19String.gap P A n = 0
+OwfCommit.V19String.padding_bounds (l : ℕ) : l + 1 ≤ 2 ^ V19String.bits l ∧ 2 ^ V19String.bits l ≤ 2 * (l + 1)
+'OwfCommit.V19String.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19String.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OwfCommit.V19Retained.Readouts : {R : ArgumentReduction.Relation} →
+  (W : RelationExecution.RelationViewModel) → BitProtocol → (W.Verifier → W.Simulator) → Prop :=
+fun {R} W P choose =>
+  ∀ (A : W.Verifier) (C k : ℕ),
+    ∃ ε,
+      Negligible ε ∧
+        ∀ (n : ℕ) (X : RelationExecution.TrueSample R),
+          List.length X.statement ≤ C * (n + 1) ^ k →
+            let v := W.views P A (choose A) n X;
+            v.traceDistance ≤ ε n ∧
+              (∀ (e : ℕ) (D : OutputChannel.Channel X.privateDim e),
+                  (OutputChannel.Channel.mapViews v (CompiledViews.withReference D X.referenceDim)).traceDistance ≤
+                    ε n) ∧
+                ∀ (m : ℕ) (label : Fin X.privateDim → Fin m),
+                  (OutputChannel.Channel.mapViews v
+                        (CompiledViews.withReference (V19Retained.record label) X.referenceDim)).traceDistance ≤
+                    ε n
+def OwfCommit.V19Retained.Argument : {d : ℕ → ℕ} →
+  {f : FunctionFamily d} → V19PadProofNormalize.Secure f → ArgumentReduction.Relation → Prop :=
+fun {d} {f} hf R =>
+  ∃ D,
+    V19TrafficArgument.Conclusion (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+        D.toBinary.toReduction V19UniformSender.interpreter
+        (V19NPGenerator.install (V19SharedOpeningProgram.uniformFamily R) V19SharedOpeningProgram.uniformGenerators)
+        V19HonestProofTiming.Efficient
+        (HonestArgumentCost.clocks D.toBinary.toReduction (V19TargetProofEndpoint.costs hf))
+        (V19InputSizedVerifier.compactPrograms (V19TargetProofEndpoint.publicIndex hf)
+          (V19PadProofNormalize.normalized hf).g)
+        (V19MeasuredBranchSimulator.rounds
+          (V19PublicTheorem.protocol (V19TargetProofEndpoint.publicIndex hf).wire
+            (V19PadProofNormalize.normalized hf).g)
+          (V19RejectProofLink.generated (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+            (V19CoherentProofCore.source ⋯ (V19TargetProofEndpoint.code hf) (V19PadProofNormalize.normalized hf).code)))
+        (SourceSimulator.registerClock D.toBinary.toReduction
+            (V19RejectProofLink.generated (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+                (V19CoherentProofCore.source ⋯ (V19TargetProofEndpoint.code hf)
+                  (V19PadProofNormalize.normalized hf).code)).clock).time ∧
+      V19Retained.Readouts
+        (V19TrafficArgument.views (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+          D.toBinary.toReduction
+          (V19InputSizedVerifier.compactPrograms (V19TargetProofEndpoint.publicIndex hf)
+            (V19PadProofNormalize.normalized hf).g)
+          (V19MeasuredBranchSimulator.rounds
+            (V19PublicTheorem.protocol (V19TargetProofEndpoint.publicIndex hf).wire
+              (V19PadProofNormalize.normalized hf).g)
+            (V19RejectProofLink.generated (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+              (V19CoherentProofCore.source ⋯ (V19TargetProofEndpoint.code hf)
+                (V19PadProofNormalize.normalized hf).code))))
+        (V19ConstructProofEndpoint.protocol hf) id
+OwfCommit.V19Retained.record_entry {d m r : ℕ} (label : Fin d → Fin m) (ρ : Operator (d * r)) (i j : Fin d)
+  (a b : Fin m) (u v : Fin r) :
+  (CompiledViews.withReference (V19Retained.record label) r).apply ρ (finProdFinEquiv (finProdFinEquiv (i, a), u))
+      (finProdFinEquiv (finProdFinEquiv (j, b), v)) =
+    if a = label i ∧ b = label j ∧ a = b then ρ (finProdFinEquiv (i, u)) (finProdFinEquiv (j, v)) else 0
+OwfCommit.V19Retained.discard_record {d m r : ℕ} (label : Fin d → Fin m) (ρ : Operator (d * r))
+  (h : ∀ (i j : Fin d), label i ≠ label j → ∀ (u v : Fin r), ρ (finProdFinEquiv (i, u)) (finProdFinEquiv (j, v)) = 0) :
+  (CompiledViews.withReference (OutputChannel.discard d m) r).apply
+      ((CompiledViews.withReference (V19Retained.record label) r).apply ρ) =
+    ρ
+OwfCommit.V19Retained.classical_distance {R : ArgumentReduction.Relation} (W : RelationExecution.RelationViewModel)
+  (P : BitProtocol) (A : W.Verifier) (S : W.Simulator) (n : ℕ) (X : RelationExecution.TrueSample R) {m : ℕ}
+  (label : Fin X.privateDim → Fin m)
+  (saved : ∀ (b : Bool), V19Retained.ClassicalField label ((W.views P A S n X).state b)) :
+  (OutputChannel.Channel.mapViews (W.views P A S n X)
+        (CompiledViews.withReference (V19Retained.record label) X.referenceDim)).traceDistance =
+    (W.views P A S n X).traceDistance
+'OwfCommit.V19Retained.classical_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19Retained.record_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19Retained.discard_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OwfCommit.MainClaim : {d : ℕ → ℕ} → ComputationModel d → ExecutionModel → Prop :=
+fun {d} M E =>
+  ∀ (f : FunctionFamily d),
+    IsPostQuantumOWF M f →
+      ∃ P, E.uniformClassicalP P ∧ PerfectlyCorrect P ∧ StatisticallyHiding E P ∧ CollapseBinding E P
+structure OwfCommit.IsPostQuantumOWF {d : ℕ → ℕ} (M : ComputationModel d) (f : FunctionFamily d) : Prop
+number of parameters: 3
+fields:
+  OwfCommit.IsPostQuantumOWF.outputLength : ∃ C k, ∀ (n : ℕ), d n ≤ C * (n + 1) ^ k
+  OwfCommit.IsPostQuantumOWF.computable : ∃ program, M.eval program = f
+  OwfCommit.IsPostQuantumOWF.oneWay : ∀ (A : M.UniformQPT), Negligible (inversionProbability f (M.run A))
+constructor:
+  OwfCommit.IsPostQuantumOWF.mk {d : ℕ → ℕ} {M : ComputationModel d} {f : FunctionFamily d}
+    (outputLength : ∃ C k, ∀ (n : ℕ), d n ≤ C * (n + 1) ^ k) (computable : ∃ program, M.eval program = f)
+    (oneWay : ∀ (A : M.UniformQPT), Negligible (inversionProbability f (M.run A))) : IsPostQuantumOWF M f
+def OwfCommit.V19FixedExecution.sender : SenderSemantics :=
+V19UniformSender.interpreter.semantics V19HonestProofTiming.Efficient fun x x_1 x_2 => true
+def OwfCommit.V19FixedExecution.execution : ExecutionModel :=
+V19FixedExecution.sender.execution
+def OwfCommit.V19HonestProofTiming.Efficient : BitProtocol → Prop :=
+fun P => Nonempty (V19HonestProofTiming.Protocol P)
+structure OwfCommit.V19MachineNP.Verifier (R : ArgumentReduction.Relation) : Type
+number of parameters: 1
+fields:
+  OwfCommit.V19MachineNP.Verifier.coefficient : ℕ
+  OwfCommit.V19MachineNP.Verifier.degree : ℕ
+  OwfCommit.V19MachineNP.Verifier.machine : V19UniformWordMachine.Machine
+  OwfCommit.V19MachineNP.Verifier.balanced : ∀ (x w : Message),
+      R x w → List.length w ≤ self.coefficient * (List.length x + 1) ^ self.degree
+  OwfCommit.V19MachineNP.Verifier.decides : ∀ (x w : Message),
+      ∃ b t,
+        self.machine.run (List.length x + List.length w) (V19RoutineProofSlice.joinWords x w) =
+            some { output := [b], steps := t } ∧
+          (b = true ↔ R x w)
+constructor:
+  OwfCommit.V19MachineNP.Verifier.mk {R : ArgumentReduction.Relation} (coefficient degree : ℕ)
+    (machine : V19UniformWordMachine.Machine)
+    (balanced : ∀ (x w : Message), R x w → List.length w ≤ coefficient * (List.length x + 1) ^ degree)
+    (decides :
+      ∀ (x w : Message),
+        ∃ b t,
+          machine.run (List.length x + List.length w) (V19RoutineProofSlice.joinWords x w) =
+              some { output := [b], steps := t } ∧
+            (b = true ↔ R x w)) :
+    V19MachineNP.Verifier R
+def OwfCommit.V19MachineNP.IsNP : ArgumentReduction.Relation → Prop :=
+fun R => Nonempty (V19MachineNP.Verifier R)
+structure OwfCommit.V19NP.Verifier (R : ArgumentReduction.Relation) : Type
+number of parameters: 1
+fields:
+  OwfCommit.V19NP.Verifier.size : Message → ℕ
+  OwfCommit.V19NP.Verifier.circuit : (x : Message) → V19NP.Circuit (self.size x)
+  OwfCommit.V19NP.Verifier.uniform : V19NP.Uniform self.size self.circuit
+  OwfCommit.V19NP.Verifier.balanced : ∀ (x w : Message), R x w → List.length w < (self.circuit x).width
+  OwfCommit.V19NP.Verifier.correct : ∀ (x : Message) (a : V19Sat.Assignment (self.size x)),
+      V19NP.accepts (self.circuit x) a = true ↔ R x (V19NP.decode (List.take (self.circuit x).width (List.ofFn a)))
+constructor:
+  OwfCommit.V19NP.Verifier.mk {R : ArgumentReduction.Relation} (size : Message → ℕ)
+    (circuit : (x : Message) → V19NP.Circuit (size x)) (uniform : V19NP.Uniform size circuit)
+    (balanced : ∀ (x w : Message), R x w → List.length w < (circuit x).width)
+    (correct :
+      ∀ (x : Message) (a : V19Sat.Assignment (size x)),
+        V19NP.accepts (circuit x) a = true ↔ R x (V19NP.decode (List.take (circuit x).width (List.ofFn a)))) :
+    V19NP.Verifier R
+structure OwfCommit.V19NP.Uniform (v : Message → ℕ) (C : (x : Message) → V19NP.Circuit (v x)) : Prop
+number of parameters: 2
+fields:
+  OwfCommit.V19NP.Uniform.size : V19RoutineProofCalc.Computes List.length id (V19RoutineProofJoin.digits v)
+  OwfCommit.V19NP.Uniform.width : V19RoutineProofCalc.Computes List.length id
+      (V19RoutineProofJoin.digits fun x => (C x).width)
+  OwfCommit.V19NP.Uniform.access : ∀ {X : Type} (x : X → Message) {r : X → ℕ} {u : X → V19StackProofCode.Word}
+      (i : (p : X) → Fin (v (x p) + 1)),
+      V19RoutineProofCalc.Fits r u →
+        V19RoutineProofCalc.Computes r u x →
+          V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun p => ↑(i p)) →
+            (V19RoutineProofCalc.Computes r u fun p => [(C (x p)).nand (i p)]) ∧
+              (V19RoutineProofCalc.Computes r u fun p => [(C (x p)).constant (i p)]) ∧
+                V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun p => ↑((C (x p)).left (i p))) ∧
+                  V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun p => ↑((C (x p)).right (i p)))
+constructor:
+  OwfCommit.V19NP.Uniform.mk {v : Message → ℕ} {C : (x : Message) → V19NP.Circuit (v x)}
+    (size : V19RoutineProofCalc.Computes List.length id (V19RoutineProofJoin.digits v))
+    (width : V19RoutineProofCalc.Computes List.length id (V19RoutineProofJoin.digits fun x => (C x).width))
+    (access :
+      ∀ {X : Type} (x : X → Message) {r : X → ℕ} {u : X → V19StackProofCode.Word} (i : (p : X) → Fin (v (x p) + 1)),
+        V19RoutineProofCalc.Fits r u →
+          V19RoutineProofCalc.Computes r u x →
+            V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun p => ↑(i p)) →
+              (V19RoutineProofCalc.Computes r u fun p => [(C (x p)).nand (i p)]) ∧
+                (V19RoutineProofCalc.Computes r u fun p => [(C (x p)).constant (i p)]) ∧
+                  V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun p => ↑((C (x p)).left (i p))) ∧
+                    V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun p => ↑((C (x p)).right (i p)))) :
+    V19NP.Uniform v C
+OwfCommit.V19MachineNP.equivalent (Q : ArgumentReduction.Relation) : V19MachineNP.IsNP Q ↔ V19NP.IsNP Q
+OwfCommit.V19NP.reduction {R : ArgumentReduction.Relation} (D : V19NP.Verifier R) :
+  ∃ A,
+    (∀ (n : ℕ) (x : Message), A.toBinary.statement n x = V19NP.instanceWord D x) ∧
+      ∀ (n : ℕ) (x w : Message), A.toBinary.witness n x w = V19NP.orderWord D x w
+OwfCommit.V19NP.compiler {R : ArgumentReduction.Relation} (h : V19NP.IsNP R) :
+  Nonempty (V19UniformDirectedCompiler.Compiler R)
+'OwfCommit.V19MachineNP.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19NP.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OwfCommit.V19Main.Argument : {d : ℕ → ℕ} →
+  {f : FunctionFamily d} → V19PadProofNormalize.Secure f → ArgumentReduction.Relation → Prop :=
+fun {d} {f} hf R =>
+  ∃ D,
+    V19TrafficArgument.Conclusion (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+      D.toBinary.toReduction V19UniformSender.interpreter
+      (V19NPGenerator.install (V19SharedOpeningProgram.uniformFamily R) V19SharedOpeningProgram.uniformGenerators)
+      V19HonestProofTiming.Efficient
+      (HonestArgumentCost.clocks D.toBinary.toReduction (V19TargetProofEndpoint.costs hf))
+      (V19InputSizedVerifier.compactPrograms (V19TargetProofEndpoint.publicIndex hf)
+        (V19PadProofNormalize.normalized hf).g)
+      (V19MeasuredBranchSimulator.rounds
+        (V19PublicTheorem.protocol (V19TargetProofEndpoint.publicIndex hf).wire (V19PadProofNormalize.normalized hf).g)
+        (V19RejectProofLink.generated (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+          (V19CoherentProofCore.source ⋯ (V19TargetProofEndpoint.code hf) (V19PadProofNormalize.normalized hf).code)))
+      (SourceSimulator.registerClock D.toBinary.toReduction
+          (V19RejectProofLink.generated (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+              (V19CoherentProofCore.source ⋯ (V19TargetProofEndpoint.code hf)
+                (V19PadProofNormalize.normalized hf).code)).clock).time
+OwfCommit.V19Complete.wire {d : ℕ → ℕ} {f : FunctionFamily d} (hf : V19PadProofNormalize.Secure f) :
+  V19HonestProofTiming.Efficient (V19ConstructProofEndpoint.protocol hf) ∧
+    PerfectlyCorrect (V19ConstructProofEndpoint.protocol hf) ∧
+      StatisticallyHiding
+          (V19NativePreparedCommitment.semantics V19UniformSender.interpreter V19HonestProofTiming.Efficient).execution
+          (V19ConstructProofEndpoint.protocol hf) ∧
+        CollapseBinding
+          (V19NativePreparedCommitment.semantics V19UniformSender.interpreter V19HonestProofTiming.Efficient).execution
+          (V19ConstructProofEndpoint.protocol hf)
+OwfCommit.V19Complete.commitment {d : ℕ → ℕ} {f : FunctionFamily d} (hf : V19PadProofNormalize.Secure f) :
+  V19HonestProofTiming.Efficient (V19ConstructProofEndpoint.protocol hf) ∧
+    V19TrafficArgument.Commitment (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+      V19UniformSender.interpreter
+OwfCommit.V19Complete.hamiltonian {d : ℕ → ℕ} {f : FunctionFamily d} (hf : V19PadProofNormalize.Secure f) :
+  V19TrafficArgument.Conclusion (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+    V19DirectedIdentityCompiler.compiler.toBinary.toReduction V19UniformSender.interpreter
+    (V19NPGenerator.install (V19SharedOpeningProgram.uniformFamily DirectedHamiltonian.relation)
+      V19SharedOpeningProgram.uniformGenerators)
+    V19HonestProofTiming.Efficient
+    (HonestArgumentCost.clocks V19DirectedIdentityCompiler.compiler.toBinary.toReduction
+      (V19TargetProofEndpoint.costs hf))
+    (V19InputSizedVerifier.compactPrograms (V19TargetProofEndpoint.publicIndex hf)
+      (V19PadProofNormalize.normalized hf).g)
+    (V19MeasuredBranchSimulator.rounds
+      (V19PublicTheorem.protocol (V19TargetProofEndpoint.publicIndex hf).wire (V19PadProofNormalize.normalized hf).g)
+      (V19RejectProofLink.generated (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+        (V19CoherentProofCore.source ⋯ (V19TargetProofEndpoint.code hf) (V19PadProofNormalize.normalized hf).code)))
+    (SourceSimulator.registerClock V19DirectedIdentityCompiler.compiler.toBinary.toReduction
+        (V19RejectProofLink.generated (V19TargetProofEndpoint.publicIndex hf) (V19PadProofNormalize.normalized hf).g
+            (V19CoherentProofCore.source ⋯ (V19TargetProofEndpoint.code hf)
+              (V19PadProofNormalize.normalized hf).code)).clock).time
+OwfCommit.V19ConstructProofResponses.responses {d : ℕ → ℕ} {f : FunctionFamily d} (hf : V19PadProofNormalize.Secure f) :
+  V19ConstructProofEndpoint.Responses hf
+OwfCommit.V19Complete.experiments {d : ℕ → ℕ} {f : FunctionFamily d} (hf : V19PadProofNormalize.Secure f) :
+  V19ConstructProofEndpoint.Experiments hf
+OwfCommit.V19FixedExecutionRun.score (A : NativeSenderOpening.Circuit) (P : BitProtocol) (n : ℕ) (R : PublicStop.Rule)
+  (reject : ∀ (t : Transcript), R.valid n t = false → ∀ (b : Bool) (w : Message), P.verify n t b w = false) (b : Bool) :
+  OpeningMixture.score (NativeSenderOpening.test A P n (R.valid n)) P n b =
+    OpeningMixture.score (NativeSenderOpening.test A P n fun x => true) P n b
+OwfCommit.V19CheckedCommitment.commitment {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d) (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  {efficient : BitProtocol → Prop} (honest : efficient (V19PublicTheorem.protocol I.wire f))
+  (width : HonestArgumentCost.Polynomial F.input)
+  (target :
+    V19NativePreparedCommitment.InterpreterTarget V19UniformSender.interpreter
+      (V19SenderReflection.finiteFor I f V19UniformSender.interpreter) (2 * (V19CHVIdealBound.calibration ⋯).constant))
+  (emitters : V19CheckedCommitment.Emitters I f) :
+  efficient (V19PublicTheorem.protocol I.wire f) ∧ V19TrafficArgument.Commitment I f V19UniformSender.interpreter
+OwfCommit.V19CheckedArgument.argument {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d) (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  {efficient : BitProtocol → Prop} (honest : efficient (V19PublicTheorem.protocol I.wire f))
+  (width : HonestArgumentCost.Polynomial F.input)
+  (target :
+    V19NativePreparedCommitment.InterpreterTarget V19UniformSender.interpreter
+      (V19SenderReflection.finiteFor I f V19UniformSender.interpreter) (2 * (V19CHVIdealBound.calibration ⋯).constant))
+  (emitters : V19CheckedCommitment.Emitters I f) {R : ArgumentReduction.Relation}
+  (front : DirectedHamiltonian.BinaryCompiler R) (index : HonestArgumentCost.Polynomial I.length)
+  (cost : HonestArgumentCost.LocalCosts (V19PublicTheorem.protocol I.wire f))
+  (opening :
+    ∀ (A : V19SharedOpeningProgram.Program R) (t : ℕ),
+      ∃ cap loss,
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          ∃ u,
+            V19OpeningProofHardware.Bounded cap u ∧
+              Nonempty
+                (V19OpeningProofHardware.Calls (V19UniformOpeningReduction.binarySource front.toReduction I.wire f A m)
+                  (V19UniformSender.interpreter.circuit (V19PublicTheorem.protocol I.wire f) u m)
+                  (V19PublicTheorem.protocol I.wire f) m
+                  (V19UniformPublicStop.live I.wire f (V19PublicTheorem.protocol I.wire f) m) (inversePower m loss)
+                  (inversePower m (loss + t + 1))))
+  (G :
+    V19MeasuredSimulator.Generated
+      (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+        (V19InputSizedVerifier.compactPrograms I f)))
+  (overlap :
+    ∀
+      (A :
+        (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+            (V19InputSizedVerifier.compactPrograms I f)).Verifier)
+      (J : GuessCircuitCost.Round),
+      ∃ L,
+        ∃ (fit : L.bits + 1 = (G.program A J).bits),
+          ‖1 - V19SimProof.pathOverlap (V19InputSizedVerifier.compactTree I f A J) L (G.program A J) fit ⋯‖ ≤
+            ((1 / 2) ^ J.n) ^ 2 / 2) :
+  V19TrafficArgument.Conclusion I f front.toReduction V19UniformSender.interpreter
+    (V19NPGenerator.install (V19SharedOpeningProgram.uniformFamily R) V19SharedOpeningProgram.uniformGenerators)
+    efficient (HonestArgumentCost.clocks front.toReduction cost) (V19InputSizedVerifier.compactPrograms I f)
+    (V19MeasuredBranchSimulator.rounds (V19PublicTheorem.protocol I.wire f) G)
+    (SourceSimulator.registerClock front.toReduction G.clock).time
+structure OwfCommit.V19TrafficArgument.Conclusion {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d) {K : ArgumentReduction.ReductionModel} {R : ArgumentReduction.Relation}
+  (D : ArgumentReduction.WitnessPreservingReduction K R) (J : NativeSenderOpening.Interpreter)
+  (U : ProverInstruments.Family R) (efficient : BitProtocol → Prop) (clocks : ArgumentTheorem.HonestClocks)
+  (N : V19TrafficArgument.Verifiers)
+  (rounds :
+    V19SZKApproximateRepeats.RoundFamily
+      (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f) N))
+  (time : N.Verifier → ℕ → Message → ℕ → ℕ) : Prop
+number of parameters: 14
+fields:
+  OwfCommit.V19TrafficArgument.Conclusion.commitment : V19TrafficArgument.Commitment I f J
+  OwfCommit.V19TrafficArgument.Conclusion.efficientProtocol : efficient (V19PublicTheorem.protocol I.wire f)
+  OwfCommit.V19TrafficArgument.Conclusion.honestTime : clocks.Polynomial (V19PublicTheorem.protocol I.wire f)
+  OwfCommit.V19TrafficArgument.Conclusion.compactComplete : V19CompactCompleteness.Complete
+      (V19TrafficCalendar.codec I.wire f) (V19PublicTheorem.protocol I.wire f) D
+  OwfCommit.V19TrafficArgument.Conclusion.wireComplete : OperationalArgument.WireComplete D
+      (V19PublicTheorem.protocol I.wire f)
+  OwfCommit.V19TrafficArgument.Conclusion.security : ArgumentTheorem.ArgumentSecurity D
+      (V19CompactGraph.falseRuns (V19TrafficCalendar.codec I.wire f) U.machines WireSoundness.verifier)
+      (V19TrafficArgument.views I f D N rounds) (V19PublicTheorem.protocol I.wire f)
+  OwfCommit.V19TrafficArgument.Conclusion.compiledViews : SourceSimulator.SecureWith
+      (V19TrafficArgument.views I f D N rounds) (V19PublicTheorem.protocol I.wire f) id
+  OwfCommit.V19TrafficArgument.Conclusion.simulatorTime : SourceSimulator.Polynomial id time
+constructor:
+  OwfCommit.V19TrafficArgument.Conclusion.mk {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+    {f : FunctionFamily d} {K : ArgumentReduction.ReductionModel} {R : ArgumentReduction.Relation}
+    {D : ArgumentReduction.WitnessPreservingReduction K R} {J : NativeSenderOpening.Interpreter}
+    {U : ProverInstruments.Family R} {efficient : BitProtocol → Prop} {clocks : ArgumentTheorem.HonestClocks}
+    {N : V19TrafficArgument.Verifiers}
+    {rounds :
+      V19SZKApproximateRepeats.RoundFamily
+        (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f) N)}
+    {time : N.Verifier → ℕ → Message → ℕ → ℕ} (commitment : V19TrafficArgument.Commitment I f J)
+    (efficientProtocol : efficient (V19PublicTheorem.protocol I.wire f))
+    (honestTime : clocks.Polynomial (V19PublicTheorem.protocol I.wire f))
+    (compactComplete :
+      V19CompactCompleteness.Complete (V19TrafficCalendar.codec I.wire f) (V19PublicTheorem.protocol I.wire f) D)
+    (wireComplete : OperationalArgument.WireComplete D (V19PublicTheorem.protocol I.wire f))
+    (security :
+      ArgumentTheorem.ArgumentSecurity D
+        (V19CompactGraph.falseRuns (V19TrafficCalendar.codec I.wire f) U.machines WireSoundness.verifier)
+        (V19TrafficArgument.views I f D N rounds) (V19PublicTheorem.protocol I.wire f))
+    (compiledViews :
+      SourceSimulator.SecureWith (V19TrafficArgument.views I f D N rounds) (V19PublicTheorem.protocol I.wire f) id)
+    (simulatorTime : SourceSimulator.Polynomial id time) :
+    V19TrafficArgument.Conclusion I f D J U efficient clocks N rounds time
+def OwfCommit.V19BoundProofGames.BranchTriangle : {D : ℕ → ℕ} →
+  {F : NativeTargetHash.Family} → {I : V19PublicKey.Index F} → {f : FunctionFamily D} → Prop :=
+fun {D} {F} {I} {f} =>
+  ∀ {n : ℕ} {h : (V19Grid.schedule I.wire f).normal n = true} {sign : Bool} {k b : ℕ}
+    (X : V19OperationalPooledCHV.Native I f n h sign k b) (a : ℕ)
+    (c : Fin ((V19Grid.schedule I.wire f).componentsPred n + 1))
+    (j : Fin ((V19Grid.schedule I.wire f).repetitionsPred n + 1)),
+    let m := V19SourceExtraction.pivots n (D n);
+    have q := V19SourceExtraction.labelWidth n (D n);
+    have cut := V19CHVDiscreteCut.depth m n a V19BoundProofScale.params.cutoff;
+    have ctx := PMF.pure 0;
+    0 < ↑cut →
+      V19BoundProofScale.Triangle q (V19CHVDiscreteCut.tail m n a V19BoundProofScale.params.cutoff)
+        (V19CHVCommonGame.honestProbability X c j cut ctx) (V19BoundProofGames.branchScore X c j ctx cut)
+def OwfCommit.V19BoundProofScale.Triangle : {r : ℕ} → ℕ → ℕ → ℝ → (Fin (r + 1) → ℝ) → Prop :=
+fun {r} q t h p =>
+  V19BoundProofScale.zeta q ^ r * √h ≤
+    √(2 * 2 ^ q) * ∑ i, √(p i) +
+      2 * √(1 / 2 ^ t) * ∑ j ∈ Finset.range r, ∑ i ∈ Finset.range j, V19BoundProofScale.zeta q ^ i
+OwfCommit.V19BoundProofTail.zero_depth {D : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily D} {n : ℕ} {normal : (V19Grid.schedule I.wire f).normal n = true} {sign : Bool} {accuracy b : ℕ}
+  (X : V19OperationalPooledCHV.Native I f n normal sign accuracy b)
+  (c : Fin ((V19Grid.schedule I.wire f).componentsPred n + 1))
+  (j : Fin ((V19Grid.schedule I.wire f).repetitionsPred n + 1)) {contexts : ℕ} (context : PMF (Fin contexts))
+  (cfg : V19CHVDiscreteCut.Parameters) (δ : ℝ) (a : ℕ) (hk : 0 < V19Parameters.output n 0)
+  (hδ : δ ≤ 1 / (2 * ↑cfg.cutoff))
+  (hcut : ↑(V19CHVDiscreteCut.depth (V19SourceExtraction.pivots n (D n)) n a cfg.cutoff) = 0)
+  (hp :
+    inversePower n a / 2 ≤
+      V19CHVCommonGame.honestProbability X c j
+        (V19CHVDiscreteCut.depth (V19SourceExtraction.pivots n (D n)) n a cfg.cutoff) context) :
+  have ε := inversePower n a / 2;
+  δ * (ε ^ 2 / (2 ^ V19Parameters.output n 0 * ↑(V19SourceExtraction.labelWidth n (D n)) ^ 2)) ≤
+    V19CHVCommonGame.extractionProbability X c j
+      (V19CHVDiscreteCut.depth (V19SourceExtraction.pivots n (D n)) n a cfg.cutoff) context ↑cfg.coin ⋯ ⋯
+OwfCommit.V19BoundProofTrace.two_record_norm {Ω : Type} [Fintype Ω] {D : ℕ → ℕ} {F : NativeTargetHash.Family}
+  {I : V19PublicKey.Index F} {f : FunctionFamily D} {n : ℕ} {normal : (V19Grid.schedule I.wire f).normal n = true}
+  {sign : Bool} {accuracy b : ℕ} (X : V19OperationalPooledCHV.Native I f n normal sign accuracy b)
+  (c : Fin ((V19Grid.schedule I.wire f).componentsPred n + 1))
+  (j : Fin ((V19Grid.schedule I.wire f).repetitionsPred n + 1)) (cut : Fin (V19SourceExtraction.pivots n (D n) + 1))
+  {contexts : ℕ} (context : PMF (Fin contexts)) (ctx : Ω → Fin contexts) (history : Ω → Transcript)
+  (x y : Ω → Bits (V19SourceExtraction.labelWidth n (D n)))
+  (A : Ω → Operator (V19BoundProofDescendants.registerSize (V19CHVSetupBound.selectedState X c j cut))) {M : ℝ}
+  (bound : Matrix.PosSemidef (M • 1 - ∑ w, Matrix.conjTranspose (A w) * A w))
+  (accept : Ω → Option (OwfCommit.V19CHVOutputOracle.Report✝ X) → Bool)
+  (hits :
+    ∀ (w : Ω) (r : Option (OwfCommit.V19CHVOutputOracle.Report✝ X)),
+      accept w r = true →
+        x w ≠ y w ∧
+          V19BoundProofDescendants.reports (V19OperationalPooledCHV.program X c j context).index (x w) (y w) r = true) :
+  ‖(V19BoundProofNorms.observe
+            (fun w => (V19CHVJointOutput.terminalOutput X c j cut context (ctx w) (history w)).coarse (accept w))
+            (V19CHVSetupBound.selectedState X c j cut).density)
+          A‖ ^
+      2 ≤
+    M * (1 / 2 ^ (V19SourceExtraction.pivots n (D n) - ↑cut))
+OwfCommit.V19BoundProofDouble.double_mass {d k r : ℕ} (S : V19CHVSetupBound.Sender d) (η : ℝ) (hp : 0 < η)
+  (hu : η ≤ 1 / 2) (H : Transcript) (j : Fin r) (i : ℕ) (hi : i < ↑j) {ρ : Operator d} (hρ : Matrix.PosSemidef ρ) :
+  (V19BoundProofSums.total fun τ u v =>
+      (Matrix.trace (V19BoundProofMass.push (V19BoundProofPaths.doublePath S η hp hu H τ u v i ↑j) ρ)).re) ≤
+    4 * V19BoundProofHonest.growth η ^ i * (Matrix.trace ρ).re
+OwfCommit.V19BoundProofSupport.terminal_zero {D : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily D} {n : ℕ} {normal : (V19Grid.schedule I.wire f).normal n = true} {sign : Bool} {accuracy b : ℕ}
+  (X : V19OperationalPooledCHV.Native I f n normal sign accuracy b)
+  (c : Fin ((V19Grid.schedule I.wire f).componentsPred n + 1))
+  (j : Fin ((V19Grid.schedule I.wire f).repetitionsPred n + 1)) (cut : Fin (V19SourceExtraction.pivots n (D n) + 1))
+  {contexts : ℕ} (context : PMF (Fin contexts)) (i : Fin contexts)
+  (τ :
+    InteractiveHashing.PublicTranscript (↑cut) (V19Parameters.output n 0 + (V19SourceExtraction.pivots n (D n) - ↑cut)))
+  (ρ : Operator (V19BoundProofDescendants.registerSize (V19CHVSetupBound.selectedState X c j cut)))
+  (pos : Matrix.PosSemidef ρ) :
+  V19BoundProofMass.score
+      ((V19CHVJointOutput.terminalOutput X c j cut context i (InteractiveHashing.encodeFrom 0 τ)).coarse
+        (V19BoundProofSupport.absent (V19OperationalPooledCHV.program X c j context) ⋯ τ))
+      ρ =
+    0
+OwfCommit.V19BoundProofEndpoint.conditional_triangle {D : ℕ → ℕ} {F : NativeTargetHash.Family}
+  {I : V19PublicKey.Index F} {f : FunctionFamily D} {n : ℕ} {normal : (V19Grid.schedule I.wire f).normal n = true}
+  {sign : Bool} {accuracy b : ℕ} (X : V19OperationalPooledCHV.Native I f n normal sign accuracy b)
+  (c : Fin ((V19Grid.schedule I.wire f).componentsPred n + 1))
+  (j : Fin ((V19Grid.schedule I.wire f).repetitionsPred n + 1)) (cut : Fin (V19SourceExtraction.pivots n (D n) + 1))
+  {contexts : ℕ} (context : PMF (Fin contexts)) (i : Fin contexts) :
+  V19BoundProofScale.Triangle (V19SourceExtraction.labelWidth n (D n)) (V19SourceExtraction.pivots n (D n) - ↑cut)
+    (OwfCommit.V19CHVCommonGame.honestScore✝ X c j cut context i)
+    (V19BoundProofComparison.average (V19CHVSetupBound.selectedSender X c j cut) ⋯ ⋯
+      (V19BoundProofLabels.targetIndex (V19Parameters.output n 0) cut) (V19CHVSetupBound.selectedState X c j cut)
+      (V19BoundProofEndpoint.witnessing X c j cut context i))
+OwfCommit.V19BoundProofEndpoint.branch {D : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily D} : V19BoundProofGames.BranchTriangle
+OwfCommit.V19BoundProofEndpoint.lower {D : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily D} : V19CHVIdealBound.LowerBound V19BoundProofScale.params V19BoundProofScale.factor
+OwfCommit.V19BoundProofEndpoint.bound {D : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily D} : ∃ cfg δ, 0 < δ ∧ V19CHVIdealBound.LowerBound cfg δ
+'OwfCommit.V19BoundProofEndpoint.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OwfCommit.V19CheckedCommitment.Emitters : {d : ℕ → ℕ} →
+  {F : NativeTargetHash.Family} → V19PublicKey.Index F → FunctionFamily d → Prop :=
+fun {d} {F} I f =>
+  ∀ (u : V19UniformSender.Program) (sign : Bool) (k a : ℕ),
+    Nonempty
+      (V19UniformInverter.Certificate I f V19UniformSender.interpreter
+        (V19SenderReflection.finiteFor I f V19UniformSender.interpreter) ⋯ u sign k a)
+structure OwfCommit.V19UniformInverter.Certificate {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d) (J : NativeSenderOpening.Interpreter)
+  (reflectionFor : (u : J.Program) → V19NativeCHVCompiler.Reflection J u)
+  (ideal : ∃ cfg δ, 0 < δ ∧ V19CHVIdealBound.LowerBound cfg δ) (u : J.Program) (sign : Bool) (k a : ℕ) : Type
+number of parameters: 11
+fields:
+  OwfCommit.V19UniformInverter.Certificate.programs : V19UniformInverter.CopyPrograms I f
+  OwfCommit.V19UniformInverter.Certificate.idealCopy : self.programs.IdealCopy J reflectionFor ideal u sign k a
+  OwfCommit.V19UniformInverter.Certificate.localBudget : self.programs.LocalBudget
+constructor:
+  OwfCommit.V19UniformInverter.Certificate.mk {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+    {f : FunctionFamily d} {J : NativeSenderOpening.Interpreter}
+    {reflectionFor : (u : J.Program) → V19NativeCHVCompiler.Reflection J u}
+    {ideal : ∃ cfg δ, 0 < δ ∧ V19CHVIdealBound.LowerBound cfg δ} {u : J.Program} {sign : Bool} {k a : ℕ}
+    (programs : V19UniformInverter.CopyPrograms I f) (idealCopy : programs.IdealCopy J reflectionFor ideal u sign k a)
+    (localBudget : programs.LocalBudget) : V19UniformInverter.Certificate I f J reflectionFor ideal u sign k a
+OwfCommit.V19TapeProofProgram.copy_eval (P : V19UniformWordMachine.Program) (t : ℕ)
+  (c : V19UniformWordMachine.Config P) :
+  (V19TapeProofProgram.wrap P).eval t (V19TapeProofProgram.copied P c) = P.eval t c
+OwfCommit.V19TapeProofRun.run (P : V19UniformWordMachine.Program) {t : ℕ} (u : List Bool) (m : ℕ)
+  {r : V19UniformWordMachine.Result} (old : P.run t u = some r) {fuel : ℕ}
+  (fits : t + 4 * (V19TapeProofRun.marked u m).length + 3 ≤ fuel) :
+  ∃ s, (V19TapeProofProgram.wrap P).run fuel (V19TapeProofRun.marked u m) = some s ∧ s.output = r.output
+OwfCommit.V19TapeProofWidth.selector_small {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d) (hash : V19PooledInverterSynthesis.Polynomial F.input) :
+  V19TapeProofWidth.Small (V19PooledInverterSynthesis.width I f)
+OwfCommit.V19TapeProofClock.simulates {d w : ℕ → ℕ} (C : V19PaddedFairTape.Cover fun n => 2 ^ w n)
+  (hd : V19PooledInverterSynthesis.Polynomial d) (Q : V19UniformInverter.QuantumCode fun n => d n + w n) (n : ℕ)
+  (y : Bits (d n)) (t : Bits (w n)) {b : V19GateStream.Block}
+  (h : Q.parsed n (V19FairTapeMachine.append y t) = some b) :
+  (V19TapeProofClock.compiled C hd Q).parsed n (V19FairTapeMachine.append y (V19TapeProofClock.extend t ⋯)) = some b
+OwfCommit.V19TapeProofSampling.comparison {d w : ℕ → ℕ} (C : V19PaddedFairTape.Cover fun n => 2 ^ w n)
+  (hd : V19PooledInverterSynthesis.Polynomial d) (Q : V19UniformInverter.QuantumCode fun n => d n + w n)
+  (f : FunctionFamily d) (n : ℕ) :
+  inversionProbability f (V19TapeProofSampling.logical Q) n ≤
+    ↑(2 ^ V19TapeProofWidth.length C n) * inversionProbability f (V19TapeProofSampling.machine C hd Q).run n
+OwfCommit.V19TapeProofClosure.security {d : ℕ → ℕ} {f : FunctionFamily d}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) :
+  IsPostQuantumOWF (V19TapeProofClosure.envelope d) f
+'OwfCommit.V19TapeProofClosure.security' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19AverageProofWidth.bounded_width_without_taped_program :
+  ∃ F I,
+    V19PooledInverterSynthesis.Polynomial F.input ∧
+      ∀ {d : ℕ → ℕ} (f : FunctionFamily d),
+        V19PooledInverterSynthesis.Polynomial (V19PooledInverterSynthesis.width I f) ∧
+          ∀ (B : V19FairTapeMachine.Backend),
+            IsEmpty (V19FairTapeMachine.augmented B d (V19PooledInverterSynthesis.width I f)).UniformQPT
+OwfCommit.V19PaddedFairTape.run_sample {B : V19FairTapeMachine.Backend} {d w : ℕ → ℕ}
+  (hd : V19PooledInverterSynthesis.Polynomial d) (C : V19PaddedFairTape.Cover w)
+  (q : V19FairTapeMachine.Code B fun n => d n + C.size n) (n : ℕ) (y : Bits (d n)) :
+  (V19PaddedFairTape.sample hd C q).run n y =
+    (PMF.uniformOfFintype (Bits (w n))).bind (V19PaddedFairTape.conditional C q n y)
+OwfCommit.V19PaddedExecution.average {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily d} {J : NativeSenderOpening.Interpreter}
+  {reflectionFor : (u : J.Program) → V19NativeCHVCompiler.Reflection J u}
+  {ideal : ∃ cfg δ, 0 < δ ∧ V19CHVIdealBound.LowerBound cfg δ} {u : J.Program} {sign : Bool} {k a : ℕ}
+  (hd : V19PooledInverterSynthesis.Polynomial d) (hash : V19PooledInverterSynthesis.Polynomial F.input)
+  (S : V19UniformInverter.Certificate I f J reflectionFor ideal u sign k a)
+  (stable : V19PaddedExecution.Stable S.programs) :
+  V19InverterValidExecution.AverageCode I f J reflectionFor ideal
+    (V19PaddedFairTape.conditioned V19UniformInverter.backend d) u sign k a
+OwfCommit.V19AverageProofMass.validMass_ge_quarter {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d) (n : ℕ) : 1 / 4 ≤ V19InverterValidExecution.validMass I f n
+OwfCommit.V19OpeningTerminalFrontEnd.exists_front_without_vertex_decoder (input : ℕ → Message)
+  (decode : ℕ → Message → ℕ) :
+  ∃ C,
+    ∀ (M : V19UniformWordMachine.Machine),
+      ∃ᶠ (n : ℕ) in Filter.atTop,
+        Option.map (decode n) (V19OpeningTerminalFrontEnd.statementOutput input M n) ≠
+          some (C.toReduction.target n []).vertices
+OwfCommit.V19OpeningProofController.fixed_frame {K : ArgumentReduction.ReductionModel} {R : ArgumentReduction.Relation}
+  {d : ℕ → ℕ} {F : NativeTargetHash.Family} (D : ArgumentReduction.WitnessPreservingReduction K R)
+  (key : V19Grid.KeyWire F) (f : FunctionFamily d) (A : V19SharedOpeningProgram.Program R)
+  (keyWidth : HonestArgumentCost.Polynomial key.width) (hash : HonestArgumentCost.Polynomial F.input)
+  (image : HonestArgumentCost.Polynomial d) :
+  ∃ M,
+    ∀ (m : ℕ),
+      (NativeSenderOpening.test (V19OpeningProofController.circuit D key f A m M) (V19PublicTheorem.protocol key f) m
+              (V19UniformPublicStop.live key f (V19PublicTheorem.protocol key f) m)).signedGap
+          (V19PublicTheorem.protocol key f) m =
+        V19NPStreamReduction.expectedGap D (V19SharedOpeningProgram.uniformFamily R)
+          V19SharedOpeningProgram.uniformGenerators ⋯ key f A m
+structure OwfCommit.V19OpeningProofHardware.Calls (C B : NativeSenderOpening.Circuit) (P : BitProtocol) (n : ℕ)
+  (live : Transcript → Bool) (scale err : ℝ) : Type
+number of parameters: 7
+fields:
+  OwfCommit.V19OpeningProofHardware.Calls.rel : ℕ →
+      NativeSenderOpening.Position C P n → NativeSenderOpening.Position B P n → Prop
+  OwfCommit.V19OpeningProofHardware.Calls.initial : ∀ (r : Bits (P.receiverCoins n)),
+      self.rel 0 (NativeSenderOpening.start C P n r) (NativeSenderOpening.start B P n r)
+  OwfCommit.V19OpeningProofHardware.Calls.send : (j : ℕ) →
+      j < P.rounds n →
+        (p : NativeSenderOpening.Position C P n) →
+          (q : NativeSenderOpening.Position B P n) →
+            NativeSenderOpening.Reached C P n live j p →
+              NativeSenderOpening.Reached B P n live j q →
+                self.rel j p q →
+                  V19OpeningReached.Coupling ((C.send j p.transcript p.control).run p.state)
+                    ((B.send j q.transcript q.control).run q.state) fun x y =>
+                    V19OpeningReached.lift (self.rel (j + 1)) (NativeSenderOpening.reply C P n live p x)
+                      (NativeSenderOpening.reply B P n live q y)
+  OwfCommit.V19OpeningProofHardware.Calls.terminal : ∀ (p : NativeSenderOpening.Position C P n)
+      (q : NativeSenderOpening.Position B P n),
+      NativeSenderOpening.Reached C P n live (P.rounds n) p →
+        NativeSenderOpening.Reached B P n live (P.rounds n) q →
+          self.rel (P.rounds n) p q →
+            Nonempty
+              (V19OpeningProofTransfer.CrossCheck P n (NativeSenderOpening.localTest C P n p)
+                (NativeSenderOpening.localTest B P n q) scale err)
+constructor:
+  OwfCommit.V19OpeningProofHardware.Calls.mk {C B : NativeSenderOpening.Circuit} {P : BitProtocol} {n : ℕ}
+    {live : Transcript → Bool} {scale err : ℝ}
+    (rel : ℕ → NativeSenderOpening.Position C P n → NativeSenderOpening.Position B P n → Prop)
+    (initial :
+      ∀ (r : Bits (P.receiverCoins n)), rel 0 (NativeSenderOpening.start C P n r) (NativeSenderOpening.start B P n r))
+    (send :
+      (j : ℕ) →
+        j < P.rounds n →
+          (p : NativeSenderOpening.Position C P n) →
+            (q : NativeSenderOpening.Position B P n) →
+              NativeSenderOpening.Reached C P n live j p →
+                NativeSenderOpening.Reached B P n live j q →
+                  rel j p q →
+                    V19OpeningReached.Coupling ((C.send j p.transcript p.control).run p.state)
+                      ((B.send j q.transcript q.control).run q.state) fun x y =>
+                      V19OpeningReached.lift (rel (j + 1)) (NativeSenderOpening.reply C P n live p x)
+                        (NativeSenderOpening.reply B P n live q y))
+    (terminal :
+      ∀ (p : NativeSenderOpening.Position C P n) (q : NativeSenderOpening.Position B P n),
+        NativeSenderOpening.Reached C P n live (P.rounds n) p →
+          NativeSenderOpening.Reached B P n live (P.rounds n) q →
+            rel (P.rounds n) p q →
+              Nonempty
+                (V19OpeningProofTransfer.CrossCheck P n (NativeSenderOpening.localTest C P n p)
+                  (NativeSenderOpening.localTest B P n q) scale err)) :
+    V19OpeningProofHardware.Calls C B P n live scale err
+OwfCommit.V19OpeningProofHardware.binary_transfer {K : ArgumentReduction.ReductionModel}
+  {R : ArgumentReduction.Relation} {d : ℕ → ℕ} {F : NativeTargetHash.Family}
+  (D : ArgumentReduction.WitnessPreservingReduction K R) (key : V19Grid.KeyWire F) (f : FunctionFamily d)
+  (compiled :
+    ∀ (A : V19SharedOpeningProgram.Program R) (t : ℕ),
+      ∃ cap loss,
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          ∃ u,
+            V19OpeningProofHardware.Bounded cap u ∧
+              Nonempty
+                (V19OpeningProofHardware.Calls (V19UniformOpeningReduction.binarySource D key f A m)
+                  (V19UniformSender.interpreter.circuit (V19PublicTheorem.protocol key f) u m)
+                  (V19PublicTheorem.protocol key f) m
+                  (V19UniformPublicStop.live key f (V19PublicTheorem.protocol key f) m) (inversePower m loss)
+                  (inversePower m (loss + t + 1)))) :
+  V19OpeningAdvantage.FrequentlyTransfers D (V19SharedOpeningProgram.uniformFamily R)
+    V19SharedOpeningProgram.uniformGenerators ⋯ V19UniformSender.interpreter key f
+structure OwfCommit.V19MeasuredSimulator.Generated (A : VerifiedSimulation.NativePrograms) : Type
+number of parameters: 1
+fields:
+  OwfCommit.V19MeasuredSimulator.Generated.compiler : A.Verifier → V19RoundGenerator.Compiler
+  OwfCommit.V19MeasuredSimulator.Generated.program : A.Verifier →
+      (J : GuessCircuitCost.Round) → V19PhysicalWorkspace.Program J.d
+  OwfCommit.V19MeasuredSimulator.Generated.emitted : ∀ (V : A.Verifier) (J : GuessCircuitCost.Round),
+      ((self.compiler V).result J).block = (self.program V J).block
+  OwfCommit.V19MeasuredSimulator.Generated.valid : ∀ (V : A.Verifier) (J : GuessCircuitCost.Round),
+      (self.program V J).Preserves
+constructor:
+  OwfCommit.V19MeasuredSimulator.Generated.mk {A : VerifiedSimulation.NativePrograms}
+    (compiler : A.Verifier → V19RoundGenerator.Compiler)
+    (program : A.Verifier → (J : GuessCircuitCost.Round) → V19PhysicalWorkspace.Program J.d)
+    (emitted : ∀ (V : A.Verifier) (J : GuessCircuitCost.Round), ((compiler V).result J).block = (program V J).block)
+    (valid : ∀ (V : A.Verifier) (J : GuessCircuitCost.Round), (program V J).Preserves) :
+    V19MeasuredSimulator.Generated A
+OwfCommit.V19StackProofCompose.compose (A B : V19UniformWordMachine.Machine) :
+  ∃ C,
+    ∀ {n : ℕ} {u v w : V19StackProofCode.Word},
+      V19StackProofCompose.Outputs A n u v →
+        V19StackProofCompose.Outputs B (List.length v) v w → V19StackProofCompose.Outputs C n u w
+OwfCommit.V19PhaseProofTree.gates_eq {q : ℕ} (N : V19PhaseProofTree.Node) (cs : List (Fin q)) (b s : Fin q)
+  (nd : (b :: s :: cs).Nodup) (controls : List.map Fin.val cs = N.controls) (target : ↑b = N.target)
+  (spare : ↑s = N.spare) :
+  List.map (fun g => (V19FiniteFlagPhase.lowerToggle g).raw) (V19SZKPhaseToggle.borrowed cs b s nd) = N.gates
+OwfCommit.V19PhaseProofAssemble.uniform :
+  ∃ P,
+    ∀ {d : ℕ} (W : V19PhysicalWorkspace.Program d),
+      ∃ a,
+        P.run (V19PhaseProofAssemble.allowance (List.length (V19PhaseProofAssemble.source W)) + 1)
+              (V19PhaseProofAssemble.source W) =
+            some a ∧
+          a.output = V19GateStream.encode W.block
+OwfCommit.V19PhaseProofEndpoint.compiler (M : V19UniformWordMachine.Machine)
+  (W : (J : GuessCircuitCost.Round) → V19PhysicalWorkspace.Program J.d)
+  (raw :
+    ∀ (J : GuessCircuitCost.Round),
+      V19StackProofCompose.Outputs M J.size (V19RoundInput.input J) (V19PhaseProofAssemble.source (W J))) :
+  ∃ C, ∀ (J : GuessCircuitCost.Round), (C.result J).block = (W J).block
+structure OwfCommit.V19PhaseProofEndpoint.Forward (A : VerifiedSimulation.NativePrograms) : Type
+number of parameters: 1
+fields:
+  OwfCommit.V19PhaseProofEndpoint.Forward.machine : A.Verifier → V19UniformWordMachine.Machine
+  OwfCommit.V19PhaseProofEndpoint.Forward.program : A.Verifier →
+      (J : GuessCircuitCost.Round) → V19PhysicalWorkspace.Program J.d
+  OwfCommit.V19PhaseProofEndpoint.Forward.raw : ∀ (V : A.Verifier) (J : GuessCircuitCost.Round),
+      V19StackProofCompose.Outputs (self.machine V) J.size (V19RoundInput.input J)
+        (V19PhaseProofAssemble.source (self.program V J))
+  OwfCommit.V19PhaseProofEndpoint.Forward.valid : ∀ (V : A.Verifier) (J : GuessCircuitCost.Round),
+      (self.program V J).Preserves
+constructor:
+  OwfCommit.V19PhaseProofEndpoint.Forward.mk {A : VerifiedSimulation.NativePrograms}
+    (machine : A.Verifier → V19UniformWordMachine.Machine)
+    (program : A.Verifier → (J : GuessCircuitCost.Round) → V19PhysicalWorkspace.Program J.d)
+    (raw :
+      ∀ (V : A.Verifier) (J : GuessCircuitCost.Round),
+        V19StackProofCompose.Outputs (machine V) J.size (V19RoundInput.input J)
+          (V19PhaseProofAssemble.source (program V J)))
+    (valid : ∀ (V : A.Verifier) (J : GuessCircuitCost.Round), (program V J).Preserves) : V19PhaseProofEndpoint.Forward A
+OwfCommit.V19PhaseProofEndpoint.charged {A : VerifiedSimulation.NativePrograms} (D : V19PhaseProofEndpoint.Forward A)
+  (V : A.Verifier) :
+  ∃ c k,
+    ∀ (J : GuessCircuitCost.Round),
+      V19RoundGenerator.charge J (((V19PhaseProofEndpoint.generated D).compiler V).result J) ≤ c * J.size ^ k
+OwfCommit.V19CheckedArgument.argumentFromForward {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d) (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  {efficient : BitProtocol → Prop} (honest : efficient (V19PublicTheorem.protocol I.wire f))
+  (width : HonestArgumentCost.Polynomial F.input)
+  (target :
+    V19NativePreparedCommitment.InterpreterTarget V19UniformSender.interpreter
+      (V19SenderReflection.finiteFor I f V19UniformSender.interpreter) (2 * (V19CHVIdealBound.calibration ⋯).constant))
+  (emitters : V19CheckedCommitment.Emitters I f) {R : ArgumentReduction.Relation}
+  (front : DirectedHamiltonian.BinaryCompiler R) (index : HonestArgumentCost.Polynomial I.length)
+  (cost : HonestArgumentCost.LocalCosts (V19PublicTheorem.protocol I.wire f))
+  (opening :
+    ∀ (A : V19SharedOpeningProgram.Program R) (t : ℕ),
+      ∃ cap loss,
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          ∃ u,
+            V19OpeningProofHardware.Bounded cap u ∧
+              Nonempty
+                (V19OpeningProofHardware.Calls (V19UniformOpeningReduction.binarySource front.toReduction I.wire f A m)
+                  (V19UniformSender.interpreter.circuit (V19PublicTheorem.protocol I.wire f) u m)
+                  (V19PublicTheorem.protocol I.wire f) m
+                  (V19UniformPublicStop.live I.wire f (V19PublicTheorem.protocol I.wire f) m) (inversePower m loss)
+                  (inversePower m (loss + t + 1))))
+  (D :
+    V19PhaseProofEndpoint.Forward
+      (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+        (V19InputSizedVerifier.compactPrograms I f)))
+  (overlap :
+    ∀
+      (A :
+        (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+            (V19InputSizedVerifier.compactPrograms I f)).Verifier)
+      (J : GuessCircuitCost.Round),
+      ∃ L,
+        ∃ (fit : L.bits + 1 = (D.program A J).bits),
+          ‖1 - V19SimProof.pathOverlap (V19InputSizedVerifier.compactTree I f A J) L (D.program A J) fit ⋯‖ ≤
+            ((1 / 2) ^ J.n) ^ 2 / 2) :
+  V19TrafficArgument.Conclusion I f front.toReduction V19UniformSender.interpreter
+    (V19NPGenerator.install (V19SharedOpeningProgram.uniformFamily R) V19SharedOpeningProgram.uniformGenerators)
+    efficient (HonestArgumentCost.clocks front.toReduction cost) (V19InputSizedVerifier.compactPrograms I f)
+    (V19MeasuredBranchSimulator.rounds (V19PublicTheorem.protocol I.wire f) (V19PhaseProofEndpoint.generated D))
+    (SourceSimulator.registerClock front.toReduction (V19PhaseProofEndpoint.generated D).clock).time
+'OwfCommit.V19CheckedArgument.argumentFromForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19SimProof.matchedTree_exact (A : V19AdaptiveVerifierProgram.Program) (P : BitProtocol)
+  (J : GuessCircuitCost.Round) :
+  (V19AdaptiveVerifierTree.matchedTree A P J).Close
+    (V19SimProof.nativeCalls (V19AdaptiveVerifierTree.matchedTree A P J)) 0
+OwfCommit.V19SimProof.byCalls_iff {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d)
+  (G :
+    V19MeasuredSimulator.Generated
+      (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+        (V19InputSizedVerifier.compactPrograms I f))) :
+  V19AdaptiveRoundCompilation.ByCalls (V19InputSizedVerifier.compactTree I f) G ↔
+    V19SimProof.SelectedAccuracy (V19InputSizedVerifier.compactTree I f) G
+OwfCommit.V19SimProof.byCalls_of_overlap {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d)
+  (G :
+    V19MeasuredSimulator.Generated
+      (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+        (V19InputSizedVerifier.compactPrograms I f)))
+  (overlap :
+    ∀
+      (A :
+        (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+            (V19InputSizedVerifier.compactPrograms I f)).Verifier)
+      (J : GuessCircuitCost.Round),
+      ∃ L,
+        ∃ (fit : L.bits + 1 = (G.program A J).bits),
+          ‖1 - V19SimProof.pathOverlap (V19InputSizedVerifier.compactTree I f A J) L (G.program A J) fit ⋯‖ ≤
+            ((1 / 2) ^ J.n) ^ 2 / 2) :
+  V19AdaptiveRoundCompilation.ByCalls (V19InputSizedVerifier.compactTree I f) G
+OwfCommit.V19SimProof.byCalls_of_execution {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d)
+  (G :
+    V19MeasuredSimulator.Generated
+      (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+        (V19InputSizedVerifier.compactPrograms I f)))
+  (ran :
+    ∀
+      (A :
+        (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+            (V19InputSizedVerifier.compactPrograms I f)).Verifier)
+      (J : GuessCircuitCost.Round),
+      ∃ L,
+        ∃ (fit : L.bits + 1 = (G.program A J).bits),
+          V19SimProof.ExecutesLayout (V19InputSizedVerifier.compactTree I f A J) L (G.program A J) fit ⋯) :
+  V19AdaptiveRoundCompilation.ByCalls (V19InputSizedVerifier.compactTree I f) G
+structure OwfCommit.V19FiniteGateCompiler.Estimates : Prop
+number of parameters: 0
+fields:
+  OwfCommit.V19FiniteGateCompiler.Estimates.repeated : V19FiniteGateCompiler.RepeatBound
+  OwfCommit.V19FiniteGateCompiler.Estimates.repair : ∀ (N : ℕ), 0 < N → V19UniformEstimateActiveCMSZ.AnalyticRepair N
+constructor:
+  OwfCommit.V19FiniteGateCompiler.Estimates.mk (repeated : V19FiniteGateCompiler.RepeatBound)
+    (repair : ∀ (N : ℕ), 0 < N → V19UniformEstimateActiveCMSZ.AnalyticRepair N) : V19FiniteGateCompiler.Estimates
+OwfCommit.V19EstimateProofRepeat.repeat_tail {d : ℕ} (G : V19PhysicalReadout.Dilation d) (t : ℕ)
+  (ρ : ProverInstruments.State d) {ε : ℝ} (he : 0 ≤ ε) :
+  (SourceStopExecution.eventProb (V19HeavyInstalledEstimate.repeatLaw (V19HeavySourceEstimate.estimator G t) ρ) fun a =>
+      2 * ε < |V19HeavyInstalledEstimate.rawValue t a.1 - V19HeavyInstalledEstimate.rawValue t a.2|) ≤
+    2 * (2 * Real.exp (-(2 * ↑(2 * (t + 1)) * ε ^ 2))) + (5 / 8) ^ (t + 1)
+OwfCommit.V19RepairProofCutoff.tail_bound {d : ℕ} (P Q : V19HeavySourceEstimate.Projection d) {n : ℕ} (hn : 0 < n)
+  {σ : Operator d} (pos : Matrix.PosSemidef σ) :
+  V19RepairProofCutoff.tail P Q n σ ≤ V19PublicRepairSchedule.η n * (Matrix.trace σ).re
+OwfCommit.V19RepairProofLoop.restore_bound {d : ℕ} (P Q : V19HeavySourceEstimate.Projection d) (V : Operator d)
+  (bound : ∀ (σ : Operator d), Matrix.PosSemidef σ → V19BoundProofMass.score V σ ≤ (Matrix.trace σ).re) {ε : ℝ}
+  (near :
+    ∀ (σ : Operator d),
+      Matrix.PosSemidef σ →
+        V19BoundProofMass.score V (V19BoundProofMass.push P.op (V19BoundProofMass.push Q.op σ)) ≤
+          ε * (Matrix.trace (V19BoundProofMass.push Q.op σ)).re)
+  (nn : 0 ≤ ε) {n : ℕ} (hn : 0 < n) {σ : Operator d} (pos : Matrix.PosSemidef σ) :
+  V19BoundProofMass.score V
+      (SourceRootReadout.branchOperator (V19UniformEstimateRepair.restoreWork P Q n) ()
+        (V19BoundProofMass.push Q.op (V19BoundProofMass.push P.op σ))) ≤
+    (ε + V19PublicRepairSchedule.η n) * (Matrix.trace σ).re
+OwfCommit.V19RepairProofObservation.combined_bound {d : ℕ} {X Z : Type} [Fintype X] [Fintype Z]
+  (I : ClassicalInteraction.Instrument X d) (U : ↥(Matrix.unitaryGroup (Fin d) ℂ)) (read : Fin d → Z) (v : X → ℝ)
+  {n : ℕ} (hn : 0 < n)
+  (repeat_bound :
+    ∀ (ρ : ProverInstruments.State d),
+      V19BoundProofMass.score (V19RepairProofEvents.repeatEffect I v (V19PublicRepairSchedule.η n)) ρ.density ≤
+        V19PublicRepairSchedule.δ n)
+  (x : X) (ρ : ProverInstruments.State d) :
+  V19BoundProofMass.score (V19RepairProofObservation.combined I U read v n x)
+      (V19RepairProofSelection.load I ρ.density) ≤
+    ↑(Fintype.card Z) * (V19PublicRepairSchedule.δ n + V19PublicRepairSchedule.η n) + V19PublicRepairSchedule.η n +
+      ↑n * V19BoundProofMass.score (V19RepairProofEvents.far I v (V19PublicRepairSchedule.η n / 2) x) ρ.density
+OwfCommit.V19RepairProofEndpoint.repair (n : ℕ) : V19UniformEstimateActiveCMSZ.AnalyticRepair n
+OwfCommit.V19RepairProofEndpoint.estimates : V19FiniteGateCompiler.Estimates
+'OwfCommit.V19RepairProofEndpoint.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19HonestProofWidth.hash_sizes {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  (C : V19IndexedWireHash.Code I) :
+  HonestArgumentCost.Polynomial I.length ∧
+    HonestArgumentCost.Polynomial F.input ∧
+      HonestArgumentCost.Polynomial F.output ∧ HonestArgumentCost.Polynomial (V19IndexedWireHash.compositeBudget C)
+OwfCommit.V19HonestProofMaximum.maximum {n : ℕ} (d : ℕ) (h : V19Parameters.output n 0 < n) (N : ℕ) :
+  V19Grid.senderMax d N h = V19HonestProofMaximum.maxSender n d (N + 1)
+OwfCommit.V19HonestProofCalendar.clocks {n N : ℕ} (d : ℕ) (θ : V19Parameters.Grid n N)
+  (h : V19Parameters.output n 0 < n) (hN : 0 < N) :
+  V19Grid.firstClock (V19Parameters.tree d θ h hN) =
+      V19HonestProofCalendar.phase V19HonestProofCalendar.exchange n d N ∧
+    V19Grid.secondClock (V19Parameters.tree d θ h hN) =
+      V19HonestProofCalendar.phase V19HonestProofCalendar.exchange n d N
+OwfCommit.V19HonestProofCalendar.receiver_eq {n N : ℕ} (d : ℕ) (θ : V19Parameters.Grid n N)
+  (h : V19Parameters.output n 0 < n) (hN : 0 < N) :
+  (NativeTape.Reader.receiver (V19Parameters.tree d θ h hN)).width =
+    V19HonestProofCalendar.phase V19HonestProofCalendar.coins n d N +
+      V19HonestProofCalendar.phase V19HonestProofCalendar.coins n d N
+structure OwfCommit.V19HonestProofPrograms.Calendar {X : Type} {d : ℕ → ℕ} {F : NativeTargetHash.Family}
+  (I : V19PublicKey.Index F) (f : FunctionFamily d) (r : X → ℕ) (u : X → V19StackProofCode.Word) (n : X → ℕ) : Prop
+number of parameters: 8
+fields:
+  OwfCommit.V19HonestProofPrograms.Calendar.root : V19HonestProofPrograms.Has r u n
+      (V19Grid.schedule I.wire f).inputPred
+  OwfCommit.V19HonestProofPrograms.Calendar.first : V19HonestProofPrograms.Has r u n
+      (V19Grid.schedule I.wire f).firstRounds
+  OwfCommit.V19HonestProofPrograms.Calendar.second : V19HonestProofPrograms.Has r u n
+      (V19Grid.schedule I.wire f).secondRounds
+  OwfCommit.V19HonestProofPrograms.Calendar.sender : V19HonestProofPrograms.Has r u n
+      (V19Grid.schedule I.wire f).treeSender
+  OwfCommit.V19HonestProofPrograms.Calendar.receiver : V19HonestProofPrograms.Has r u n
+      (V19Grid.schedule I.wire f).treeReceiver
+  OwfCommit.V19HonestProofPrograms.Calendar.sendWidth : V19HonestProofPrograms.Has r u n
+      (V19Grid.schedule I.wire f).copies.senderWidth
+  OwfCommit.V19HonestProofPrograms.Calendar.recvWidth : V19HonestProofPrograms.Has r u n
+      (V19Grid.schedule I.wire f).copies.receiverWidth
+  OwfCommit.V19HonestProofPrograms.Calendar.components : V19HonestProofPrograms.Has r u n
+      (V19Grid.schedule I.wire f).componentsPred
+  OwfCommit.V19HonestProofPrograms.Calendar.repetitions : V19HonestProofPrograms.Has r u n fun n =>
+      (V19Grid.schedule I.wire f).repetitionsPred n + 1
+  OwfCommit.V19HonestProofPrograms.Calendar.count : V19HonestProofPrograms.Has r u n
+      (V19Grid.schedule I.wire f).copies.count
+  OwfCommit.V19HonestProofPrograms.Calendar.span : V19HonestProofPrograms.Has r u n
+      (V19Grid.schedule I.wire f).copies.span
+  OwfCommit.V19HonestProofPrograms.Calendar.total : V19HonestProofPrograms.Has r u n
+      (V19PublicTheorem.protocol I.wire f).rounds
+  OwfCommit.V19HonestProofPrograms.Calendar.sendCoins : V19HonestProofPrograms.Has r u n
+      (V19PublicTheorem.protocol I.wire f).senderCoins
+  OwfCommit.V19HonestProofPrograms.Calendar.recvCoins : V19HonestProofPrograms.Has r u n
+      (V19PublicTheorem.protocol I.wire f).receiverCoins
+constructor:
+  OwfCommit.V19HonestProofPrograms.Calendar.mk {X : Type} {d : ℕ → ℕ} {F : NativeTargetHash.Family}
+    {I : V19PublicKey.Index F} {f : FunctionFamily d} {r : X → ℕ} {u : X → V19StackProofCode.Word} {n : X → ℕ}
+    (root : V19HonestProofPrograms.Has r u n (V19Grid.schedule I.wire f).inputPred)
+    (first : V19HonestProofPrograms.Has r u n (V19Grid.schedule I.wire f).firstRounds)
+    (second : V19HonestProofPrograms.Has r u n (V19Grid.schedule I.wire f).secondRounds)
+    (sender : V19HonestProofPrograms.Has r u n (V19Grid.schedule I.wire f).treeSender)
+    (receiver : V19HonestProofPrograms.Has r u n (V19Grid.schedule I.wire f).treeReceiver)
+    (sendWidth : V19HonestProofPrograms.Has r u n (V19Grid.schedule I.wire f).copies.senderWidth)
+    (recvWidth : V19HonestProofPrograms.Has r u n (V19Grid.schedule I.wire f).copies.receiverWidth)
+    (components : V19HonestProofPrograms.Has r u n (V19Grid.schedule I.wire f).componentsPred)
+    (repetitions : V19HonestProofPrograms.Has r u n fun n => (V19Grid.schedule I.wire f).repetitionsPred n + 1)
+    (count : V19HonestProofPrograms.Has r u n (V19Grid.schedule I.wire f).copies.count)
+    (span : V19HonestProofPrograms.Has r u n (V19Grid.schedule I.wire f).copies.span)
+    (total : V19HonestProofPrograms.Has r u n (V19PublicTheorem.protocol I.wire f).rounds)
+    (sendCoins : V19HonestProofPrograms.Has r u n (V19PublicTheorem.protocol I.wire f).senderCoins)
+    (recvCoins : V19HonestProofPrograms.Has r u n (V19PublicTheorem.protocol I.wire f).receiverCoins) :
+    V19HonestProofPrograms.Calendar I f r u n
+OwfCommit.V19HonestProofPrograms.build {X : Type} {r n : X → ℕ} {u : X → V19StackProofCode.Word} {d : ℕ → ℕ}
+  {F : NativeTargetHash.Family} {I : V19PublicKey.Index F} (f : FunctionFamily d) (C : V19IndexedWireHash.Code I)
+  (W : V19FairTapeMachine.WidthCode d) (input : V19RoutineProofCalc.Fits r u)
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n)) : V19HonestProofPrograms.Calendar I f r u n
+OwfCommit.V19RoutineProofTotal.machine {X : Type} {r a : X → ℕ} {u v : X → V19StackProofCode.Word}
+  (input : V19RoutineProofCalc.Fits r u) (M : V19UniformWordMachine.Machine) (V : V19RoutineProofCalc.Computes r u v)
+  (A : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits a)) :
+  (V19RoutineProofCalc.Computes r u fun x => V19RoutineProofTotal.report (M.run (a x) (v x))) ∧
+    (V19RoutineProofCalc.Computes r u fun x => V19RoutineProofTotal.output (M.run (a x) (v x))) ∧
+      V19RoutineProofCalc.Computes r u fun x => [(M.run (a x) (v x)).isSome]
+OwfCommit.V19HonestProofBits.shares {X : Type} {r n : X → ℕ} {u : X → V19StackProofCode.Word} {a : X → Bool}
+  {y : (x : X) → Bits (n x)} (input : V19RoutineProofCalc.Fits r u)
+  (A : V19RoutineProofCalc.Computes r u fun x => [a x])
+  (Y : V19RoutineProofCalc.Computes r u fun x => List.ofFn (y x)) :
+  V19RoutineProofCalc.Computes r u fun x => List.ofFn (HonestOpening.honestShares (a x) (y x))
+OwfCommit.V19HonestProofToeplitz.node {X : Type} {r a : X → ℕ} {u v w : X → V19StackProofCode.Word}
+  (input : V19RoutineProofCalc.Fits r u) (V : V19RoutineProofCalc.Computes r u v)
+  (W : V19RoutineProofCalc.Computes r u w) (A : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits a)) :
+  V19RoutineProofCalc.Computes r u fun x => NativeTreeProtocol.nodeHash (a x) (v x) (w x)
+OwfCommit.V19HonestProofToeplitz.mask {X : Type} {r : X → ℕ} {u v w : X → V19StackProofCode.Word}
+  (input : V19RoutineProofCalc.Fits r u) (V : V19RoutineProofCalc.Computes r u v)
+  (W : V19RoutineProofCalc.Computes r u w) : V19RoutineProofCalc.Computes r u fun x => [V19Mask.bitHash (v x) (w x)]
+OwfCommit.V19HonestProofImage.from_owf {d : ℕ → ℕ} {X : Type} {r n : X → ℕ} {u w : X → V19StackProofCode.Word}
+  {f : FunctionFamily d} (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  (W : V19FairTapeMachine.WidthCode d) (input : V19RoutineProofCalc.Fits r u)
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n)) (V : V19RoutineProofCalc.Computes r u w) :
+  V19RoutineProofCalc.Computes r u fun x => V19Parameters.image (f (n x)) (w x)
+OwfCommit.V19RoutineProofFields.parse_eq (n : ℕ) (w : V19StackProofCode.Word) :
+  GraphWire.parseVector GraphWire.parseFrame n w =
+    if w = V19RoutineProofFields.fields (V19RoutineProofFields.guess n w) ++ V19RoutineProofScan.skip w n then
+      some (V19RoutineProofFields.guess n w, V19RoutineProofScan.skip w n)
+    else none
+OwfCommit.V19RoutineProofHistory.fromList {X : Type} {r : X → ℕ} {u : X → V19StackProofCode.Word} {t : X → Transcript}
+  (input : V19RoutineProofCalc.Fits r u)
+  (L : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun x => List.length (t x)))
+  (A : V19RoutineProofTable.Given r u (fun x => List.length (t x)) fun x i => (List.get (t x) i).1)
+  (B : V19RoutineProofTable.Given r u (fun x => List.length (t x)) fun x i => (List.get (t x) i).2) :
+  V19RoutineProofHistory.History r u t
+OwfCommit.V19RoutineProofFold.fold {X : Type} {r n : X → ℕ} {u : X → V19StackProofCode.Word}
+  {f : X → ℕ → V19StackProofCode.Word} (input : V19RoutineProofCalc.Fits r u)
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n))
+  (Z : V19RoutineProofCalc.Computes r u fun x => f x 0)
+  (bound : V19RoutineProofCalc.Fits (V19CircuitProofTable.source n r) (V19RoutineProofFold.state n f))
+  (step :
+    V19RoutineProofCalc.Fits (V19CircuitProofTable.source n r) (V19RoutineProofFold.cell u n f) →
+      (V19RoutineProofCalc.Computes (V19CircuitProofTable.source n r) (V19RoutineProofFold.cell u n f) fun i =>
+          u i.fst) →
+        V19RoutineProofCalc.Computes (V19CircuitProofTable.source n r) (V19RoutineProofFold.cell u n f)
+            (V19RoutineProofJoin.digits fun i => ↑i.snd) →
+          V19RoutineProofCalc.Computes (V19CircuitProofTable.source n r) (V19RoutineProofFold.cell u n f)
+              (V19RoutineProofFold.state n f) →
+            V19RoutineProofCalc.Computes (V19CircuitProofTable.source n r) (V19RoutineProofFold.cell u n f) fun i =>
+              f i.fst (↑i.snd + 1)) :
+  V19RoutineProofCalc.Computes r u fun x => f x (n x)
+OwfCommit.V19HonestProofBack.solve_cons (p : ℕ) (e : Message × Message) (t : Transcript) (z : V19StackProofCode.Word) :
+  V19HonestProofBack.solve p (e :: t) z = V19HonestProofBack.back p e (V19HonestProofBack.solve (p + 1) t z)
+OwfCommit.V19HonestProofLookup.lookup {X : Type} {r : X → ℕ} {u z : X → V19StackProofCode.Word} {t : X → Transcript}
+  (input : V19RoutineProofCalc.Fits r u) (T : V19RoutineProofHistory.History r u t)
+  (Z : V19RoutineProofCalc.Computes r u z) :
+  V19RoutineProofCalc.Computes r u fun x => NativeTreeProtocol.lookup (t x) (z x)
+structure OwfCommit.V19HonestProofPrimitives.Ops {X : Type} (r : X → ℕ) (u : X → V19StackProofCode.Word)
+  (H : X → HonestOpening.Primitives) : Prop
+number of parameters: 4
+fields:
+  OwfCommit.V19HonestProofPrimitives.Ops.image : ∀ {v : X → V19StackProofCode.Word},
+      V19RoutineProofCalc.Computes r u v → V19RoutineProofCalc.Computes r u fun x => (H x).image (v x)
+  OwfCommit.V19HonestProofPrimitives.Ops.node : ∀ {k : X → ℕ} {v w : X → V19StackProofCode.Word},
+      V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits k) →
+        V19RoutineProofCalc.Computes r u v →
+          V19RoutineProofCalc.Computes r u w →
+            V19RoutineProofCalc.Computes r u fun x => (H x).nodeHash (k x) (v x) (w x)
+  OwfCommit.V19HonestProofPrimitives.Ops.ih : ∀ {t : X → Transcript} {v : X → V19StackProofCode.Word},
+      V19RoutineProofHistory.History r u t →
+        V19RoutineProofCalc.Computes r u v → V19RoutineProofCalc.Computes r u fun x => (H x).ihLabel (t x) (v x)
+  OwfCommit.V19HonestProofPrimitives.Ops.target : ∀ {v w : X → V19StackProofCode.Word},
+      V19RoutineProofCalc.Computes r u v →
+        V19RoutineProofCalc.Computes r u w → V19RoutineProofCalc.Computes r u fun x => (H x).targetHash (v x) (w x)
+  OwfCommit.V19HonestProofPrimitives.Ops.bit : ∀ {v w : X → V19StackProofCode.Word},
+      V19RoutineProofCalc.Computes r u v →
+        V19RoutineProofCalc.Computes r u w → V19RoutineProofCalc.Computes r u fun x => [(H x).bitHash (v x) (w x)]
+constructor:
+  OwfCommit.V19HonestProofPrimitives.Ops.mk {X : Type} {r : X → ℕ} {u : X → V19StackProofCode.Word}
+    {H : X → HonestOpening.Primitives}
+    (image :
+      ∀ {v : X → V19StackProofCode.Word},
+        V19RoutineProofCalc.Computes r u v → V19RoutineProofCalc.Computes r u fun x => (H x).image (v x))
+    (node :
+      ∀ {k : X → ℕ} {v w : X → V19StackProofCode.Word},
+        V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits k) →
+          V19RoutineProofCalc.Computes r u v →
+            V19RoutineProofCalc.Computes r u w →
+              V19RoutineProofCalc.Computes r u fun x => (H x).nodeHash (k x) (v x) (w x))
+    (ih :
+      ∀ {t : X → Transcript} {v : X → V19StackProofCode.Word},
+        V19RoutineProofHistory.History r u t →
+          V19RoutineProofCalc.Computes r u v → V19RoutineProofCalc.Computes r u fun x => (H x).ihLabel (t x) (v x))
+    (target :
+      ∀ {v w : X → V19StackProofCode.Word},
+        V19RoutineProofCalc.Computes r u v →
+          V19RoutineProofCalc.Computes r u w → V19RoutineProofCalc.Computes r u fun x => (H x).targetHash (v x) (w x))
+    (bit :
+      ∀ {v w : X → V19StackProofCode.Word},
+        V19RoutineProofCalc.Computes r u v →
+          V19RoutineProofCalc.Computes r u w → V19RoutineProofCalc.Computes r u fun x => [(H x).bitHash (v x) (w x)]) :
+    V19HonestProofPrimitives.Ops r u H
+OwfCommit.V19HonestProofPrimitives.build {X : Type} {r n : X → ℕ} {u : X → V19StackProofCode.Word} {d : ℕ → ℕ}
+  {F : NativeTargetHash.Family} {I : V19PublicKey.Index F} {f : FunctionFamily d}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) (C : V19IndexedWireHash.Code I)
+  (W : V19FairTapeMachine.WidthCode d) (input : V19RoutineProofCalc.Fits r u)
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n)) :
+  V19HonestProofPrimitives.Ops r u fun x => (V19Grid.schedule I.wire f).primitives (n x)
+OwfCommit.V19HonestProofPrimitives.label {X : Type} {r : X → ℕ} {u v : X → V19StackProofCode.Word}
+  {H : X → HonestOpening.Primitives} (input : V19RoutineProofCalc.Fits r u) (O : V19HonestProofPrimitives.Ops r u H)
+  {p : X → HonestOpening.NodeRecord} (T : V19RoutineProofHistory.History r u fun x => (p x).transcript)
+  (J : V19RoutineProofCalc.Computes r u fun x => (p x).index) (S : V19RoutineProofCalc.Computes r u fun x => (p x).seed)
+  (K : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun x => (p x).hashLength))
+  (V : V19RoutineProofCalc.Computes r u v) :
+  V19RoutineProofCalc.Computes r u fun x => [HonestOpening.labelMatches (H x) (p x) (v x)]
+'OwfCommit.V19HonestProofPrimitives.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19HonestProofInverse.first_iff {v : Message} {f : TwoPhaseCommitment.FirstTree} :
+  TreeOpeningCodec.firstDecode v = some f ↔ v = TreeOpeningCodec.firstEncode f
+OwfCommit.V19HonestProofInverse.second_iff {v : Message} {f : TwoPhaseCommitment.FirstTree} {t : HonestOpening.Tree} :
+  TreeOpeningCodec.secondDecode f v = some t ↔
+    TwoPhaseCommitment.FirstTree.ofTree t = f ∧ v = TreeOpeningCodec.treeEncode t
+OwfCommit.V19HonestProofAccount.parent_cost {a : ℕ} (p q : HonestOpening.NodeRecord) (v : Fin a → HonestOpening.Tree)
+  (H : HonestOpening.Primitives) :
+  V19RoutineProofSequence.cost (V19HonestProofView.packet H) (HonestOpening.Tree.parent p q a v) ≤
+    V19RoutineProofSequence.cost (V19HonestProofView.packet H) (V19HonestProofAccount.zero p q) +
+      ∑ i, V19RoutineProofSequence.cost (V19HonestProofView.packet H) (v i)
+OwfCommit.V19HonestProofForest.exact_run (t : HonestOpening.Tree) (c : V19HonestProofCursor.Cursor) (m : ℕ) :
+  V19HonestProofCursor.run (V19HonestProofForest.nodes t + m) (V19HonestProofCursor.beginAt t c) =
+    t :: V19HonestProofCursor.run m c
+OwfCommit.V19HonestProofExecute.install {X : Type} {r : X → ℕ} {u : X → V19StackProofCode.Word} {d : ℕ → ℕ}
+  {F : NativeTargetHash.Family} {I : V19PublicKey.Index F} {f : FunctionFamily d} {m : X → ℕ}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) (C : V19IndexedWireHash.Code I)
+  (W : V19FairTapeMachine.WidthCode d) (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits m)) :
+  V19HonestProofExecute.Engine r u fun x => (V19Grid.schedule I.wire f).primitives (m x)
+OwfCommit.V19HonestProofParse.traverse {X : Type} {r n : X → ℕ} {u : X → V19StackProofCode.Word}
+  {H : X → HonestOpening.Primitives} {c : X → V19HonestProofCursor.Cursor} (input : V19RoutineProofCalc.Fits r u)
+  (E : V19HonestProofExecute.Engine r u H) (C : V19HonestProofWalk.Pair r u c)
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n)) :
+  V19HonestProofParent.Stack r u H fun x => V19HonestProofCursor.run (n x) (c x)
+OwfCommit.V19HonestProofRead.first_parse {X : Type} {r : X → ℕ} {u w : X → V19StackProofCode.Word}
+  {H : X → HonestOpening.Primitives} (input : V19RoutineProofCalc.Fits r u) (E : V19HonestProofExecute.Engine r u H)
+  (W : V19RoutineProofCalc.Computes r u w) :
+  (V19HonestProofView.View r u H fun x => V19HonestProofRead.one (w x)) ∧
+    V19RoutineProofCalc.Computes r u fun x => [(TreeOpeningCodec.firstDecode (w x)).isSome]
+OwfCommit.V19HonestProofRead.second_parse {X : Type} {r : X → ℕ} {u v : X → V19StackProofCode.Word}
+  {H : X → HonestOpening.Primitives} {f : X → TwoPhaseCommitment.FirstTree} (input : V19RoutineProofCalc.Fits r u)
+  (E : V19HonestProofExecute.Engine r u H)
+  (W : V19RoutineProofCalc.Computes r u fun x => TreeOpeningCodec.firstEncode (f x))
+  (V : V19RoutineProofCalc.Computes r u v) :
+  (V19HonestProofView.View r u H fun x => V19HonestProofRead.pairTree (TreeOpeningCodec.firstEncode (f x)) (v x)) ∧
+    V19RoutineProofCalc.Computes r u fun x => [(TreeOpeningCodec.secondDecode (f x) (v x)).isSome]
+OwfCommit.V19HonestProofPublic.first {X : Type} {r : X → ℕ} {u : X → V19StackProofCode.Word}
+  {H : X → HonestOpening.Primitives} {f : X → TwoPhaseCommitment.FirstTree} (input : V19RoutineProofCalc.Fits r u)
+  (E : V19HonestProofExecute.Engine r u H)
+  (W : V19RoutineProofCalc.Computes r u fun x => TreeOpeningCodec.firstEncode (f x)) :
+  V19HonestProofPublic.First r u H f
+OwfCommit.V19HonestProofPublic.second {X : Type} {r : X → ℕ} {u : X → V19StackProofCode.Word}
+  {H : X → HonestOpening.Primitives} {t : X → HonestOpening.Tree} (input : V19RoutineProofCalc.Fits r u)
+  (E : V19HonestProofExecute.Engine r u H)
+  (W :
+    V19RoutineProofCalc.Computes r u fun x => TreeOpeningCodec.firstEncode (TwoPhaseCommitment.FirstTree.ofTree (t x)))
+  (V : V19RoutineProofCalc.Computes r u fun x => TreeOpeningCodec.treeEncode (t x)) :
+  (V19RoutineProofCalc.Computes r u fun x => (t x).firstIndex) ∧
+    (V19RoutineProofCalc.Computes r u fun x => (t x).secondIndex) ∧
+      (V19RoutineProofHistory.History r u fun x => V19HonestProofView.later (t x)) ∧
+        V19RoutineProofCalc.Computes r u fun x => [HonestOpening.Tree.verify (H x) (t x)]
+OwfCommit.V19HonestProofPublic.images {X : Type} {r : X → ℕ} {u : X → V19StackProofCode.Word}
+  {H : X → HonestOpening.Primitives} {f : X → TwoPhaseCommitment.FirstTree} (input : V19RoutineProofCalc.Fits r u)
+  {T : X → NativeHonestTree.TwoPhaseTape}
+  (B : V19RoutineProofCalc.Computes r u fun x => V19HonestProofImages.expected (H x).image (T x))
+  (A : V19HonestProofPublic.First r u H f) :
+  V19RoutineProofCalc.Computes r u fun x => [NativeHonestTree.TwoPhaseTape.imagesMatch (H x).image (T x) (f x)]
+OwfCommit.V19HonestProofStamp.first_iff (F : NativeHonestTree.Shape) (f : TwoPhaseCommitment.FirstTree) :
+  F.validFirst f = true ↔ V19HonestProofStamp.template false F = V19HonestProofStamp.first f
+OwfCommit.V19HonestProofStamp.second_iff (F : NativeHonestTree.Shape) (t : HonestOpening.Tree) :
+  F.validSecond t = true ↔ V19HonestProofStamp.template true F = V19HonestProofStamp.second t
+OwfCommit.V19HonestProofStampCode.flag (t : Transcript) (w : V19StackProofCode.Word) :
+  decide (List.length (NativeTreeProtocol.lookup t w) = List.length w + List.length t) =
+    (InteractiveHashing.decodeFrom (List.length t) (List.length w) 0 t).isSome
+OwfCommit.V19HonestProofHeaders.parse {X : Type} {r n a b : X → ℕ} {u : X → V19StackProofCode.Word} {t : X → Transcript}
+  {H : X → HonestOpening.Primitives} {S : (x : X) → TwoPhaseCommitment.CopySetup (H x) (n x)}
+  (input : V19RoutineProofCalc.Fits r u) (D : V19HonestProofHeaders.Widths r u S a b)
+  (U : V19RoutineProofHistory.History r u t) : V19HonestProofCases.Some r u fun x => (S x).parseHeader (t x)
+structure OwfCommit.V19HonestProofCodec.Canonical (F : NativeHonestTree.Shape) {H : HonestOpening.Primitives}
+  {n a b s d : ℕ} (T : TwoPhaseCommitment.TreeCode H n a b s d) : Prop
+number of parameters: 8
+fields:
+  OwfCommit.V19HonestProofCodec.Canonical.first : ∀ (f : T.First),
+      T.firstEncode f = TreeOpeningCodec.firstEncode (T.firstProof f)
+  OwfCommit.V19HonestProofCodec.Canonical.parse : ∀ (w : Message),
+      Option.map T.firstProof (T.firstDecode w) = TreeOpeningCodec.firstDecode w
+  OwfCommit.V19HonestProofCodec.Canonical.read : ∀ (f : T.First),
+      T.firstRoot f = V19HonestProofPublic.root n (T.firstProof f)
+  OwfCommit.V19HonestProofCodec.Canonical.wire : ∀ (f : TwoPhaseCommitment.FirstTree),
+      T.firstWire f = NativeHonestTree.guardedWire a (F.validFirst f) (V19HonestProofPublic.original f)
+  OwfCommit.V19HonestProofCodec.Canonical.second : ∀ (t : HonestOpening.Tree),
+      T.secondEncode t = TreeOpeningCodec.treeEncode t
+  OwfCommit.V19HonestProofCodec.Canonical.decode : ∀ (f : T.First) (w : Message),
+      T.secondDecode f w = TreeOpeningCodec.secondDecode (T.firstProof f) w
+  OwfCommit.V19HonestProofCodec.Canonical.trace : ∀ (t : HonestOpening.Tree),
+      T.secondWire t = NativeHonestTree.guardedWire b (F.validSecond t) (V19HonestProofView.later t)
+constructor:
+  OwfCommit.V19HonestProofCodec.Canonical.mk {F : NativeHonestTree.Shape} {H : HonestOpening.Primitives} {n a b s d : ℕ}
+    {T : TwoPhaseCommitment.TreeCode H n a b s d}
+    (first : ∀ (f : T.First), T.firstEncode f = TreeOpeningCodec.firstEncode (T.firstProof f))
+    (parse : ∀ (w : Message), Option.map T.firstProof (T.firstDecode w) = TreeOpeningCodec.firstDecode w)
+    (read : ∀ (f : T.First), T.firstRoot f = V19HonestProofPublic.root n (T.firstProof f))
+    (wire :
+      ∀ (f : TwoPhaseCommitment.FirstTree),
+        T.firstWire f = NativeHonestTree.guardedWire a (F.validFirst f) (V19HonestProofPublic.original f))
+    (second : ∀ (t : HonestOpening.Tree), T.secondEncode t = TreeOpeningCodec.treeEncode t)
+    (decode : ∀ (f : T.First) (w : Message), T.secondDecode f w = TreeOpeningCodec.secondDecode (T.firstProof f) w)
+    (trace :
+      ∀ (t : HonestOpening.Tree),
+        T.secondWire t = NativeHonestTree.guardedWire b (F.validSecond t) (V19HonestProofView.later t)) :
+    V19HonestProofCodec.Canonical F T
+OwfCommit.V19HonestProofCodec.scheduled {d : ℕ → ℕ} {F : NativeTargetHash.Family} (K : V19Grid.KeyWire F)
+  (f : FunctionFamily d) (m : ℕ) (h : V19Parameters.output m 0 < m)
+  (i : Fin ((V19Grid.schedule K f).componentsPred m + 1)) (j : Fin ((V19Grid.schedule K f).repetitionsPred m + 1)) :
+  V19HonestProofCodec.Canonical (V19Parameters.tree (d m) ((V19Grid.thresholdAt K f m h) i) h ⋯)
+    ((V19Grid.schedule K f).tree m i j)
+OwfCommit.V19HonestProofDigits.mid_value {d : ℕ → ℕ} {F : NativeTargetHash.Family} (K : V19Grid.KeyWire F)
+  (f : FunctionFamily d) {n : ℕ} (h : V19Parameters.output n 0 < n)
+  (i : Fin ((V19Grid.schedule K f).componentsPred n + 1)) (j : Fin (V19Parameters.depth n)) :
+  ↑(((V19Grid.thresholdAt K f n h) i).2.1 j) = V19HonestProofDigits.mid n (V19Grid.rootPred F n + 1) ↑i ↑j
+OwfCommit.V19HonestProofBlueprint.build {X : Type} {r : X → ℕ} {u : X → V19StackProofCode.Word} {d : ℕ → ℕ}
+  {F : NativeTargetHash.Family} (K : V19Grid.KeyWire F) (f : FunctionFamily d) {n : X → ℕ}
+  (input : V19RoutineProofCalc.Fits r u) (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n))
+  (D : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun x => d (n x)))
+  (A : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun x => V19Grid.rootPred F (n x) + 1))
+  (ok : ∀ (x : X), V19Parameters.output (n x) 0 < n x) {i : (x : X) → V19HonestProofSpec.row K f (n x)}
+  (I : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun x => ↑(i x))) :
+  V19HonestProofGuard.Blueprint r u fun x => V19HonestProofBlueprint.selected K f ⋯ (i x)
+OwfCommit.V19HonestProofSetup.scheduled {X : Type} {r n : X → ℕ} {u : X → V19StackProofCode.Word} {e : ℕ → ℕ}
+  {F : NativeTargetHash.Family} {I : V19PublicKey.Index F} {f : FunctionFamily e}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend e) f) (C : V19IndexedWireHash.Code I)
+  (W : V19FairTapeMachine.WidthCode e) (input : V19RoutineProofCalc.Fits r u)
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n))
+  (normal : ∀ (x : X), V19Parameters.output (n x) 0 < n x)
+  {i : (x : X) → Fin ((V19Grid.schedule I.wire f).componentsPred (n x) + 1)}
+  (j : (x : X) → Fin ((V19Grid.schedule I.wire f).repetitionsPred (n x) + 1))
+  (J : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun x => ↑(i x))) :
+  V19HonestProofSetup.Ready r u (fun x => (V19Grid.schedule I.wire f).setup (n x)) fun x =>
+    (V19Grid.schedule I.wire f).tree (n x) (i x) (j x)
+OwfCommit.V19HonestProofChecked.checked {X : Type} {r n a b s d : X → ℕ} {u w : X → V19StackProofCode.Word}
+  {t : X → Transcript} {H : X → HonestOpening.Primitives} {S : (x : X) → TwoPhaseCommitment.CopySetup (H x) (n x)}
+  {T : (x : X) → TwoPhaseCommitment.TreeCode (H x) (n x) (a x) (b x) (s x) (d x)}
+  {h : (x : X) → TwoPhaseCommitment.CopySetup.Header (n x) (S x).keyWidth} (input : V19RoutineProofCalc.Fits r u)
+  (D : V19HonestProofSetup.Ready r u S T) (G : V19HonestProofHeaders.Fields r u h)
+  (P : V19RoutineProofHistory.History r u t) (W : V19RoutineProofCalc.Computes r u w) :
+  V19HonestProofCases.Some r u fun x => (S x).checkedFirst (T x) (t x) (h x) (w x)
+OwfCommit.V19HonestProofRecorded.accepted {X : Type} {r n a b s d : X → ℕ} {u : X → V19StackProofCode.Word}
+  {t : X → Transcript} {H : X → HonestOpening.Primitives} {S : (x : X) → TwoPhaseCommitment.CopySetup (H x) (n x)}
+  {T : (x : X) → TwoPhaseCommitment.TreeCode (H x) (n x) (a x) (b x) (s x) (d x)} (input : V19RoutineProofCalc.Fits r u)
+  (D : V19HonestProofSetup.Ready r u S T) (P : V19RoutineProofHistory.History r u t) :
+  V19HonestProofCases.Some r u fun x => (S x).recordedFirst (T x) (t x)
+OwfCommit.V19HonestProofDecoder.sound {H : HonestOpening.Primitives} {n a b s d : ℕ}
+  {S : TwoPhaseCommitment.CopySetup H n} {T : TwoPhaseCommitment.TreeCode H n a b s d} {t : Transcript}
+  {w : V19StackProofCode.Word} {c : HonestOpening.Copy n} (ok : (S.copyCode T).decode t w = some c) :
+  c.bit = V19HonestProofPeek.single w ∧ HonestOpening.Copy.verify H c = true
+OwfCommit.V19HonestProofLocal.accepts {X : Type} {r n a b s d : X → ℕ} {u w : X → V19StackProofCode.Word}
+  {t : X → Transcript} {H : X → HonestOpening.Primitives} {S : (x : X) → TwoPhaseCommitment.CopySetup (H x) (n x)}
+  {T : (x : X) → TwoPhaseCommitment.TreeCode (H x) (n x) (a x) (b x) (s x) (d x)} (input : V19RoutineProofCalc.Fits r u)
+  (D : V19HonestProofSetup.Ready r u S T) (P : V19RoutineProofHistory.History r u t)
+  (W : V19RoutineProofCalc.Computes r u w) :
+  V19HonestProofCases.Some r u fun x => ((S x).copyCode (T x)).decode (t x) (w x)
+'OwfCommit.V19HonestProofLocal.accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19HonestProofSlots.slot {X : Type} {r n : X → ℕ} {u : X → V19StackProofCode.Word} {d : ℕ → ℕ}
+  {F : NativeTargetHash.Family} {I : V19PublicKey.Index F} {f : FunctionFamily d}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  (code : V19IndexedWireHash.Code I) (width : V19FairTapeMachine.WidthCode d) (input : V19RoutineProofCalc.Fits r u)
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n))
+  (normal : ∀ (x : X), V19Parameters.output (n x) 0 < n x)
+  {j : (x : X) → Fin ((V19Grid.schedule I.wire f).copies.count (n x))}
+  (J : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits fun x => ↑(j x))) :
+  V19HonestProofSetup.Ready r u (fun x => (V19Grid.schedule I.wire f).setup (n x)) fun x =>
+    (V19Grid.schedule I.wire f).tree (n x) (((V19Grid.schedule I.wire f).copies.pair (n x)) (j x)).1
+      (((V19Grid.schedule I.wire f).copies.pair (n x)) (j x)).2
+OwfCommit.V19HonestProofShares.normal (C : SharedCommitment.Copies) (m : ℕ) (t : Transcript) (b : Bool)
+  (sound : V19HonestProofShares.Sound C m) (mode : C.normal m = true) (w : Message) :
+  C.protocol.verify m t b w = V19HonestProofShares.decision C m t b w
+OwfCommit.V19HonestProofVerify.verify {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily d} {X : Type} {r n : X → ℕ} {u w : X → V19StackProofCode.Word} {t : X → Transcript} {b : X → Bool}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) (C : V19IndexedWireHash.Code I)
+  (W : V19FairTapeMachine.WidthCode d) (input : V19RoutineProofCalc.Fits r u)
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n)) (T : V19RoutineProofHistory.History r u t)
+  (V : V19RoutineProofCalc.Computes r u w) (B : V19HonestProofCases.Bit r u b) :
+  V19HonestProofCases.Bit r u fun x => (V19Grid.schedule I.wire f).copies.protocol.verify (n x) (t x) (b x) (w x)
+OwfCommit.V19HonestProofStop.valid {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily d} {X : Type} {r n : X → ℕ} {u : X → V19StackProofCode.Word} {t : X → Transcript}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) (C : V19IndexedWireHash.Code I)
+  (W : V19FairTapeMachine.WidthCode d) (input : V19RoutineProofCalc.Fits r u)
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n)) (T : V19RoutineProofHistory.History r u t) :
+  V19HonestProofCases.Bit r u fun x => (V19Abort.rule I.wire f).valid (n x) (t x)
+OwfCommit.V19HonestProofStop.verify {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily d} {X : Type} {r n : X → ℕ} {u w : X → V19StackProofCode.Word} {t : X → Transcript} {b : X → Bool}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) (C : V19IndexedWireHash.Code I)
+  (W : V19FairTapeMachine.WidthCode d) (input : V19RoutineProofCalc.Fits r u)
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n)) (T : V19RoutineProofHistory.History r u t)
+  (V : V19RoutineProofCalc.Computes r u w) (B : V19HonestProofCases.Bit r u b) :
+  V19HonestProofCases.Bit r u fun x => (V19PublicTheorem.protocol I.wire f).verify (n x) (t x) (b x) (w x)
+def OwfCommit.V19HonestProofWire.RunsOn : V19UniformWordMachine.Machine →
+  ℕ → Transcript → Bool → V19StackProofCode.Word → V19StackProofCode.Word → V19StackProofCode.Word → Prop :=
+fun M n t b coins arg result =>
+  have v := V19HonestProofWire.encode n t b coins arg;
+  V19StackProofCompose.Outputs M (List.length v) v result
+def OwfCommit.V19HonestProofWire.Verifies : BitProtocol → V19UniformWordMachine.Machine → Prop :=
+fun P M =>
+  ∀ (n : ℕ) (t : Transcript) (b : Bool) (w : V19StackProofCode.Word),
+    V19HonestProofWire.RunsOn M n t b [] w [P.verify n t b w]
+OwfCommit.V19HonestProofVerifier.verifier {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily d} (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  (C : V19IndexedWireHash.Code I) (W : V19FairTapeMachine.WidthCode d) :
+  ∃ M, V19HonestProofWire.Verifies (V19PublicTheorem.protocol I.wire f) M
+'OwfCommit.V19HonestProofVerifier.verifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19HonestProofPlan.generated (jobs : NativeTape.Reader.Jobs) (fresh : (List.map Prod.fst jobs).Nodup)
+  (t : Bits (NativeTape.Reader.table jobs).width) (w : V19StackProofCode.Word) :
+  V19HonestProofPlan.generate (V19HonestProofPlan.plan jobs) (List.ofFn t ++ w) =
+    V19RoutineProofSequence.chunk id (NativeTape.Reader.repliesTo ((NativeTape.Reader.table jobs).read t) jobs)
+OwfCommit.V19HonestProofReplyWire.reply {X : Type} {r n a b s d : X → ℕ} {u w : X → V19StackProofCode.Word}
+  {t : X → Transcript} {H : X → HonestOpening.Primitives} {S : (x : X) → TwoPhaseCommitment.CopySetup (H x) (n x)}
+  {T : (x : X) → TwoPhaseCommitment.TreeCode (H x) (n x) (a x) (b x) (s x) (d x)}
+  {z : (x : X) → Bits ((S x).receiverCoins (d x))} (input : V19RoutineProofCalc.Fits r u)
+  (D : V19HonestProofSetup.Ready r u S T) (R : V19HonestProofResponse.Source r u T)
+  (Z : V19RoutineProofCalc.Computes r u fun x => List.ofFn (z x)) (P : V19RoutineProofHistory.History r u t)
+  (M : V19RoutineProofCalc.Computes r u w) :
+  V19RoutineProofCalc.Computes r u fun x => (S x).replyWire (T x) (z x) (t x) (w x)
+def OwfCommit.V19HonestProofWire.Replies : BitProtocol → V19UniformWordMachine.Machine → Prop :=
+fun P M =>
+  ∀ (n : ℕ) (s : Bits (P.receiverCoins n)) (t : Transcript) (m : V19StackProofCode.Word),
+    V19HonestProofWire.RunsOn M n t false (List.ofFn s) m (P.reply n s t m)
+OwfCommit.V19HonestProofReceiver.receiver {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily d} (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  (C : V19IndexedWireHash.Code I) (W : V19FairTapeMachine.WidthCode d) :
+  ∃ Q, V19HonestProofWire.Replies (V19PublicTheorem.protocol I.wire f) Q
+'OwfCommit.V19HonestProofReceiver.receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19HonestProofProgress.step (m k p : ℕ) (y : Bits (k + m + 1)) (t : Transcript) :
+  V19HonestProofProgress.report (NativeHonestTree.process (m + 1) k p y t) =
+    V19HonestProofProgress.advance (V19HonestProofProgress.examine (k + m) p y t)
+      (V19HonestProofProgress.report (NativeHonestTree.process m k (p + 1) (Fin.tail y) (List.drop 2 t)))
+OwfCommit.V19HonestProofProcess.run {X : Type} {r m k p : X → ℕ} {u : X → V19StackProofCode.Word} {t : X → Transcript}
+  {y : (x : X) → Bits (k x + m x)} (input : V19RoutineProofCalc.Fits r u)
+  (M : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits m))
+  (K : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits k))
+  (A : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits p))
+  (Y : V19RoutineProofCalc.Computes r u fun x => List.ofFn (y x)) (P : V19RoutineProofHistory.History r u t) :
+  V19RoutineProofCalc.Computes r u fun x =>
+    V19HonestProofProgress.report (NativeHonestTree.process (m x) (k x) (p x) (y x) (t x))
+OwfCommit.V19HonestProofSpace.prefix_cost (l : List NativeHonestTree.Job) (t : Transcript) (i : ℕ) :
+  List.length
+      (V19HonestProofPhase.encode
+        (List.foldl V19HonestProofPhase.step (V19HonestProofPhase.State.live [] t) (List.take i l))) ≤
+    2 * List.length (V19RoutineProofTrace.record t) + 3 +
+      2 * List.length (V19RoutineProofSequence.serial V19HonestProofJob.task l)
+OwfCommit.V19HonestProofInterpreter.send {X : Type} {r : X → ℕ} {u : X → V19StackProofCode.Word} {t : X → Transcript}
+  {jobs : X → List NativeHonestTree.Job} (input : V19RoutineProofCalc.Fits r u)
+  (J : V19RoutineProofSequence.Data r u (fun x => V19HonestProofJob.task) jobs)
+  (P : V19RoutineProofHistory.History r u t) :
+  V19RoutineProofCalc.Computes r u fun x => NativeHonestTree.send (jobs x) (t x)
+OwfCommit.V19HonestProofInterpreter.completion {X : Type} {r : X → ℕ} {u : X → V19StackProofCode.Word}
+  {t : X → Transcript} {jobs : X → List NativeHonestTree.Job} (input : V19RoutineProofCalc.Fits r u)
+  (J : V19RoutineProofSequence.Data r u (fun x => V19HonestProofJob.task) jobs)
+  (P : V19RoutineProofHistory.History r u t) :
+  V19RoutineProofFind.Found r u (fun x => V19RoutineProofSequence.serial V19HonestProofJob.done) fun x =>
+    NativeHonestTree.completion (jobs x) (t x)
+'OwfCommit.V19HonestProofInterpreter.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19HonestProofTreeSender.open₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19HonestProofMachines.machines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19HonestProofEndpoint.commitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19RankProofEndpoint.argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19PadProofEndpoint.argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19LengthProofEndpoint.length_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19RejectProofEndpoint.argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19DecodeProofEndpoint.controller' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19CoherentProofCore.exactBranch {d : ℕ → ℕ} {f : FunctionFamily d} {F : NativeTargetHash.Family}
+  {I : V19PublicKey.Index F} (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  (C : V19IndexedWireHash.Code I) (W : V19FairTapeMachine.WidthCode d) (A : V19AdaptiveVerifierProgram.Program)
+  (J : GuessCircuitCost.Round) {r : ℕ} (ρ : ClassicalInteraction.JointOperator J.d r) :
+  ((V19RejectProofCode.program (V19CoherentProofCore.source hf C W A) J).circuit ⋯).matchedOutput
+      (ClassicalInteraction.jointToOperator ρ) =
+    ClassicalInteraction.jointToOperator
+      ((V19RejectProofColumns.actual A (V19PublicTheorem.protocol I.wire f) J).branch true ρ)
+'OwfCommit.V19CoherentProofCore.exactBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19CoherentProofNormalized.simulator {d : ℕ → ℕ} {f : FunctionFamily d} {F : NativeTargetHash.Family}
+  (I : V19PublicKey.Index F) (hf : V19PadProofNormalize.Secure f) (C : V19IndexedWireHash.Code I)
+  {R : ArgumentReduction.Relation} (front : DirectedHamiltonian.BinaryCompiler R) :
+  SourceSimulator.SecureWith
+      (V19TrafficArgument.views I (V19PadProofNormalize.normalized hf).g front.toReduction
+        (V19InputSizedVerifier.compactPrograms I (V19PadProofNormalize.normalized hf).g)
+        (V19MeasuredBranchSimulator.rounds (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g)
+          (V19RejectProofLink.generated I (V19PadProofNormalize.normalized hf).g
+            (V19CoherentProofCore.source ⋯ C (V19PadProofNormalize.normalized hf).code))))
+      (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g) id ∧
+    SourceSimulator.Polynomial id
+      (SourceSimulator.registerClock front.toReduction
+          (V19RejectProofLink.generated I (V19PadProofNormalize.normalized hf).g
+              (V19CoherentProofCore.source ⋯ C (V19PadProofNormalize.normalized hf).code)).clock).time
+'OwfCommit.V19CoherentProofNormalized.simulator' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19CoherentProofNormalized.argument {d : ℕ → ℕ} {f : FunctionFamily d} {F : NativeTargetHash.Family}
+  (I : V19PublicKey.Index F) (hf : V19PadProofNormalize.Secure f) (C : V19IndexedWireHash.Code I)
+  (target :
+    V19NativePreparedCommitment.InterpreterTarget V19UniformSender.interpreter
+      (V19SenderReflection.finiteFor I (V19PadProofNormalize.normalized hf).g V19UniformSender.interpreter)
+      (2 * (V19CHVIdealBound.calibration ⋯).constant))
+  (emitters : V19CheckedCommitment.Emitters I (V19PadProofNormalize.normalized hf).g) {R : ArgumentReduction.Relation}
+  (front : DirectedHamiltonian.BinaryCompiler R)
+  (opening :
+    ∀ (A : V19SharedOpeningProgram.Program R) (t : ℕ),
+      ∃ cap loss,
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          ∃ u,
+            V19OpeningProofHardware.Bounded cap u ∧
+              Nonempty
+                (V19OpeningProofHardware.Calls
+                  (V19UniformOpeningReduction.binarySource front.toReduction I.wire
+                    (V19PadProofNormalize.normalized hf).g A m)
+                  (V19UniformSender.interpreter.circuit
+                    (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g) u m)
+                  (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g) m
+                  (V19UniformPublicStop.live I.wire (V19PadProofNormalize.normalized hf).g
+                    (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g) m)
+                  (inversePower m loss) (inversePower m (loss + t + 1)))) :
+  V19TrafficArgument.Conclusion I (V19PadProofNormalize.normalized hf).g front.toReduction V19UniformSender.interpreter
+    (V19NPGenerator.install (V19SharedOpeningProgram.uniformFamily R) V19SharedOpeningProgram.uniformGenerators)
+    V19HonestProofTiming.Efficient (HonestArgumentCost.clocks front.toReduction (V19PadProofEndpoint.costs I hf C))
+    (V19InputSizedVerifier.compactPrograms I (V19PadProofNormalize.normalized hf).g)
+    (V19MeasuredBranchSimulator.rounds (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g)
+      (V19RejectProofLink.generated I (V19PadProofNormalize.normalized hf).g
+        (V19CoherentProofCore.source ⋯ C (V19PadProofNormalize.normalized hf).code)))
+    (SourceSimulator.registerClock front.toReduction
+        (V19RejectProofLink.generated I (V19PadProofNormalize.normalized hf).g
+            (V19CoherentProofCore.source ⋯ C (V19PadProofNormalize.normalized hf).code)).clock).time
+'OwfCommit.V19CoherentProofNormalized.argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19DecodeProofEndpoint.controller {X : Type} {r : X → ℕ} {u : X → V19StackProofCode.Word}
+  {t : X → V19AdaptiveVerifierQuery.Query} (A : V19AdaptiveVerifierProgram.Program)
+  (input : V19RoutineProofCalc.Fits r u) (bound : V19RoutineProofGrowth.Poly r fun x => (t x).round.size)
+  (R : V19RoutineProofCalc.Computes r u fun x => V19RoundInput.input (t x).round)
+  (T : V19RoutineProofCalc.Computes r u fun x => (t x).encode) :
+  V19DecodeProofLoad.Description r u fun x => V19DecodeProofEndpoint.loaded A (t x)
+OwfCommit.V19RejectProofEndpoint.argument {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d) (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  (C : V19IndexedWireHash.Code I) (W : V19FairTapeMachine.WidthCode d)
+  (target :
+    V19NativePreparedCommitment.InterpreterTarget V19UniformSender.interpreter
+      (V19SenderReflection.finiteFor I f V19UniformSender.interpreter) (2 * (V19CHVIdealBound.calibration ⋯).constant))
+  (emitters : V19CheckedCommitment.Emitters I f) {R : ArgumentReduction.Relation}
+  (front : DirectedHamiltonian.BinaryCompiler R)
+  (opening :
+    ∀ (A : V19SharedOpeningProgram.Program R) (t : ℕ),
+      ∃ cap loss,
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          ∃ u,
+            V19OpeningProofHardware.Bounded cap u ∧
+              Nonempty
+                (V19OpeningProofHardware.Calls (V19UniformOpeningReduction.binarySource front.toReduction I.wire f A m)
+                  (V19UniformSender.interpreter.circuit (V19PublicTheorem.protocol I.wire f) u m)
+                  (V19PublicTheorem.protocol I.wire f) m
+                  (V19UniformPublicStop.live I.wire f (V19PublicTheorem.protocol I.wire f) m) (inversePower m loss)
+                  (inversePower m (loss + t + 1))))
+  (D : V19RejectProofLink.Source)
+  (ok :
+    ∀ (A : V19AdaptiveVerifierProgram.Program),
+      V19RejectProofColumns.Correct (V19PublicTheorem.protocol I.wire f) (D A)) :
+  V19TrafficArgument.Conclusion I f front.toReduction V19UniformSender.interpreter
+    (V19NPGenerator.install (V19SharedOpeningProgram.uniformFamily R) V19SharedOpeningProgram.uniformGenerators)
+    V19HonestProofTiming.Efficient (HonestArgumentCost.clocks front.toReduction (V19RankProofEndpoint.costs I f hf C W))
+    (V19InputSizedVerifier.compactPrograms I f)
+    (V19MeasuredBranchSimulator.rounds (V19PublicTheorem.protocol I.wire f) (V19RejectProofLink.generated I f D))
+    (SourceSimulator.registerClock front.toReduction (V19RejectProofLink.generated I f D).clock).time
+OwfCommit.V19LengthProofEndpoint.length_preserving {d : ℕ → ℕ} {f : FunctionFamily d}
+  (hf : V19PadProofNormalize.Secure f) : Nonempty V19LengthProofEndpoint.Instance
+OwfCommit.V19PadProofEndpoint.argument {d : ℕ → ℕ} {f : FunctionFamily d} {F : NativeTargetHash.Family}
+  (I : V19PublicKey.Index F) (hf : V19PadProofNormalize.Secure f) (C : V19IndexedWireHash.Code I)
+  (target :
+    V19NativePreparedCommitment.InterpreterTarget V19UniformSender.interpreter
+      (V19SenderReflection.finiteFor I (V19PadProofNormalize.normalized hf).g V19UniformSender.interpreter)
+      (2 * (V19CHVIdealBound.calibration ⋯).constant))
+  (emitters : V19CheckedCommitment.Emitters I (V19PadProofNormalize.normalized hf).g) {R : ArgumentReduction.Relation}
+  (front : DirectedHamiltonian.BinaryCompiler R)
+  (opening :
+    ∀ (A : V19SharedOpeningProgram.Program R) (t : ℕ),
+      ∃ cap loss,
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          ∃ u,
+            V19OpeningProofHardware.Bounded cap u ∧
+              Nonempty
+                (V19OpeningProofHardware.Calls
+                  (V19UniformOpeningReduction.binarySource front.toReduction I.wire
+                    (V19PadProofNormalize.normalized hf).g A m)
+                  (V19UniformSender.interpreter.circuit
+                    (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g) u m)
+                  (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g) m
+                  (V19UniformPublicStop.live I.wire (V19PadProofNormalize.normalized hf).g
+                    (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g) m)
+                  (inversePower m loss) (inversePower m (loss + t + 1))))
+  (D :
+    V19PhaseProofEndpoint.Forward
+      (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire (V19PadProofNormalize.normalized hf).g)
+        (V19TrafficArgument.incoming I (V19PadProofNormalize.normalized hf).g)
+        (V19InputSizedVerifier.compactPrograms I (V19PadProofNormalize.normalized hf).g)))
+  (overlap :
+    ∀
+      (A :
+        (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire (V19PadProofNormalize.normalized hf).g)
+            (V19TrafficArgument.incoming I (V19PadProofNormalize.normalized hf).g)
+            (V19InputSizedVerifier.compactPrograms I (V19PadProofNormalize.normalized hf).g)).Verifier)
+      (J : GuessCircuitCost.Round),
+      ∃ L,
+        ∃ (fit : L.bits + 1 = (D.program A J).bits),
+          ‖1 -
+                V19SimProof.pathOverlap (V19InputSizedVerifier.compactTree I (V19PadProofNormalize.normalized hf).g A J)
+                  L (D.program A J) fit ⋯‖ ≤
+            ((1 / 2) ^ J.n) ^ 2 / 2) :
+  V19TrafficArgument.Conclusion I (V19PadProofNormalize.normalized hf).g front.toReduction V19UniformSender.interpreter
+    (V19NPGenerator.install (V19SharedOpeningProgram.uniformFamily R) V19SharedOpeningProgram.uniformGenerators)
+    V19HonestProofTiming.Efficient (HonestArgumentCost.clocks front.toReduction (V19PadProofEndpoint.costs I hf C))
+    (V19InputSizedVerifier.compactPrograms I (V19PadProofNormalize.normalized hf).g)
+    (V19MeasuredBranchSimulator.rounds (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g)
+      (V19PhaseProofEndpoint.generated D))
+    (SourceSimulator.registerClock front.toReduction (V19PhaseProofEndpoint.generated D).clock).time
+OwfCommit.V19RankProofEndpoint.argument {d : ℕ → ℕ} {F : NativeTargetHash.Family} (I : V19PublicKey.Index F)
+  (f : FunctionFamily d) (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  (C : V19IndexedWireHash.Code I) (W : V19FairTapeMachine.WidthCode d)
+  (target :
+    V19NativePreparedCommitment.InterpreterTarget V19UniformSender.interpreter
+      (V19SenderReflection.finiteFor I f V19UniformSender.interpreter) (2 * (V19CHVIdealBound.calibration ⋯).constant))
+  (emitters : V19CheckedCommitment.Emitters I f) {R : ArgumentReduction.Relation}
+  (front : DirectedHamiltonian.BinaryCompiler R)
+  (opening :
+    ∀ (A : V19SharedOpeningProgram.Program R) (t : ℕ),
+      ∃ cap loss,
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          ∃ u,
+            V19OpeningProofHardware.Bounded cap u ∧
+              Nonempty
+                (V19OpeningProofHardware.Calls (V19UniformOpeningReduction.binarySource front.toReduction I.wire f A m)
+                  (V19UniformSender.interpreter.circuit (V19PublicTheorem.protocol I.wire f) u m)
+                  (V19PublicTheorem.protocol I.wire f) m
+                  (V19UniformPublicStop.live I.wire f (V19PublicTheorem.protocol I.wire f) m) (inversePower m loss)
+                  (inversePower m (loss + t + 1))))
+  (D :
+    V19PhaseProofEndpoint.Forward
+      (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+        (V19InputSizedVerifier.compactPrograms I f)))
+  (overlap :
+    ∀
+      (A :
+        (V19CompactVerifier.Programs.toWire (V19TrafficCalendar.codec I.wire f) (V19TrafficArgument.incoming I f)
+            (V19InputSizedVerifier.compactPrograms I f)).Verifier)
+      (J : GuessCircuitCost.Round),
+      ∃ L,
+        ∃ (fit : L.bits + 1 = (D.program A J).bits),
+          ‖1 - V19SimProof.pathOverlap (V19InputSizedVerifier.compactTree I f A J) L (D.program A J) fit ⋯‖ ≤
+            ((1 / 2) ^ J.n) ^ 2 / 2) :
+  V19TrafficArgument.Conclusion I f front.toReduction V19UniformSender.interpreter
+    (V19NPGenerator.install (V19SharedOpeningProgram.uniformFamily R) V19SharedOpeningProgram.uniformGenerators)
+    V19HonestProofTiming.Efficient (HonestArgumentCost.clocks front.toReduction (V19RankProofEndpoint.costs I f hf C W))
+    (V19InputSizedVerifier.compactPrograms I f)
+    (V19MeasuredBranchSimulator.rounds (V19PublicTheorem.protocol I.wire f) (V19PhaseProofEndpoint.generated D))
+    (SourceSimulator.registerClock front.toReduction (V19PhaseProofEndpoint.generated D).clock).time
+OwfCommit.V19PadProofNormalize.exists_total {d : ℕ → ℕ} {f : FunctionFamily d} (hf : V19PadProofNormalize.Secure f) :
+  ∃ e g,
+    V19PadProofNormalize.Secure g ∧
+      Nonempty (V19FairTapeMachine.WidthCode e) ∧
+        (∀ (n : ℕ) (x y : Bits n), g n x = g n y → f n x = f n y) ∧
+          ∃ C,
+            C.eval = g ∧
+              ∀ (n : ℕ) (x : Bits n),
+                V19StackProofCompose.Outputs C.machine n (V19UniformInverter.inputWord n x) (List.ofFn (g n x))
+structure OwfCommit.V19LengthProofEndpoint.Instance : Type
+number of parameters: 0
+fields:
+  OwfCommit.V19LengthProofEndpoint.Instance.v : ℕ → ℕ
+  OwfCommit.V19LengthProofEndpoint.Instance.program : V19FairTapeMachine.WidthCode self.v
+  OwfCommit.V19LengthProofEndpoint.Instance.small : V19PooledInverterSynthesis.Polynomial self.v
+  OwfCommit.V19LengthProofEndpoint.Instance.increasing : StrictMono self.v
+  OwfCommit.V19LengthProofEndpoint.Instance.cube : ∀ (n : ℕ), (n + 1) ^ 3 ≤ self.v n
+  OwfCommit.V19LengthProofEndpoint.Instance.g : V19PadProofInput.Transform self.v self.v
+  OwfCommit.V19LengthProofEndpoint.Instance.evaluator : V19UniformWordMachine.Machine
+  OwfCommit.V19LengthProofEndpoint.Instance.total : ∀ (n : ℕ) (x : Bits (self.v n)),
+      V19StackProofCompose.Outputs self.evaluator n (V19UniformInverter.inputWord n x) (List.ofFn (self.g n x))
+  OwfCommit.V19LengthProofEndpoint.Instance.secure : V19LengthProofGame.OneWay self.g
+constructor:
+  OwfCommit.V19LengthProofEndpoint.Instance.mk (v : ℕ → ℕ) (program : V19FairTapeMachine.WidthCode v)
+    (small : V19PooledInverterSynthesis.Polynomial v) (increasing : StrictMono v) (cube : ∀ (n : ℕ), (n + 1) ^ 3 ≤ v n)
+    (g : V19PadProofInput.Transform v v) (evaluator : V19UniformWordMachine.Machine)
+    (total :
+      ∀ (n : ℕ) (x : Bits (v n)),
+        V19StackProofCompose.Outputs evaluator n (V19UniformInverter.inputWord n x) (List.ofFn (g n x)))
+    (secure : V19LengthProofGame.OneWay g) : V19LengthProofEndpoint.Instance
+OwfCommit.V19LengthProofGame.reduction {d v : ℕ → ℕ} (f : FunctionFamily d) (L : ∀ (n : ℕ), n ≤ v n)
+  (D : ∀ (n : ℕ), d n ≤ v n) (hd : V19PooledInverterSynthesis.Polynomial d) (C : V19FairTapeMachine.WidthCode v)
+  (P : V19FairTapeMachine.Code V19UniformInverter.backend v) :
+  ∃ A, ∀ (n : ℕ), V19LengthProofGame.success (V19LengthProofField.square f L D) P n ≤ inversionProbability f A.run n
+'OwfCommit.V19LengthProofGame.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19LengthProofTarget.target {d : ℕ → ℕ} (f : FunctionFamily d) (S : V19LengthProofSize.Size d)
+  (F : NativeTargetHash.Family) (hd : V19PooledInverterSynthesis.Polynomial d) (B : V19LengthProofTarget.Base f S F) :
+  NativeTargetHash.ClassicalTargetReduction F (V19FairTapeMachine.original V19UniformInverter.backend d) f
+'OwfCommit.V19LengthProofTarget.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19PadProofNormalize.exists_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19PadProofEndpoint.honest {d : ℕ → ℕ} {f : FunctionFamily d} {F : NativeTargetHash.Family}
+  (I : V19PublicKey.Index F) (hf : V19PadProofNormalize.Secure f) (C : V19IndexedWireHash.Code I) :
+  V19HonestProofTiming.Efficient (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g) ∧
+    PerfectlyCorrect (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g) ∧
+      ∀ (B : SenderSemantics),
+        StatisticallyHiding B.execution (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g)
+'OwfCommit.V19PadProofEndpoint.honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19PadProofEndpoint.commitment {d : ℕ → ℕ} {f : FunctionFamily d} {F : NativeTargetHash.Family}
+  (I : V19PublicKey.Index F) (hf : V19PadProofNormalize.Secure f) (C : V19IndexedWireHash.Code I)
+  (target :
+    V19NativePreparedCommitment.InterpreterTarget V19UniformSender.interpreter
+      (V19SenderReflection.finiteFor I (V19PadProofNormalize.normalized hf).g V19UniformSender.interpreter)
+      (2 * (V19CHVIdealBound.calibration ⋯).constant))
+  (emitters : V19CheckedCommitment.Emitters I (V19PadProofNormalize.normalized hf).g) :
+  V19HonestProofTiming.Efficient (V19PublicTheorem.protocol I.wire (V19PadProofNormalize.normalized hf).g) ∧
+    V19TrafficArgument.Commitment I (V19PadProofNormalize.normalized hf).g V19UniformSender.interpreter
+'OwfCommit.V19PadProofEndpoint.commitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19HonestProofEndpoint.commitment {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily d} (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  (C : V19IndexedWireHash.Code I) (W : V19FairTapeMachine.WidthCode d)
+  (target :
+    V19NativePreparedCommitment.InterpreterTarget V19UniformSender.interpreter
+      (V19SenderReflection.finiteFor I f V19UniformSender.interpreter) (2 * (V19CHVIdealBound.calibration ⋯).constant))
+  (emitters : V19CheckedCommitment.Emitters I f) :
+  V19HonestProofTiming.Efficient (V19PublicTheorem.protocol I.wire f) ∧
+    V19TrafficArgument.Commitment I f V19UniformSender.interpreter
+OwfCommit.V19HonestProofMachines.machines {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {f : FunctionFamily d} (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  (C : V19IndexedWireHash.Code I) (W : V19FairTapeMachine.WidthCode d) :
+  Nonempty (V19HonestProofWire.Implementation (V19PublicTheorem.protocol I.wire f))
+OwfCommit.V19HonestProofTreeSender.open₂ {X : Type} {r n a b s d : X → ℕ} {u : X → V19StackProofCode.Word}
+  {t : X → Transcript} {H : X → HonestOpening.Primitives}
+  {T : (x : X) → TwoPhaseCommitment.TreeCode (H x) (n x) (a x) (b x) (s x) (d x)} {z : (x : X) → Bits (s x)}
+  {f : (x : X) → (T x).First} (input : V19RoutineProofCalc.Fits r u) (L : V19HonestProofLoaded.Loaded r u T z)
+  (F : V19HonestProofGate.Encoded r u T f) (P : V19RoutineProofHistory.History r u t) :
+  V19RoutineProofCalc.Computes r u fun x => (T x).secondOpen (z x) (f x) (t x)
+'OwfCommit.V19HonestProofRead.first_parse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19HonestProofRead.second_parse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19HonestProofImage.from_owf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19HonestProofPrograms.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19RoutineProofInvoke.computes {X : Type} {r n : X → ℕ} {u v : X → V19StackProofCode.Word}
+  (M : V19UniformWordMachine.Machine) (input : V19RoutineProofCalc.Fits r u) (size : V19RoutineProofGrowth.Poly r n)
+  (ok : ∀ (x : X), V19StackProofCompose.Outputs M (n x) (u x) (v x)) : V19RoutineProofCalc.Computes r u v
+OwfCommit.V19RoutineProofLoop.iterate {X : Type} {r n : X → ℕ} {u : X → V19StackProofCode.Word}
+  {state : X → ℕ → V19StackProofCode.Word} (input : V19RoutineProofCalc.Fits r u)
+  (initStep : V19RoutineProofCalc.Computes r u fun x => state x 0)
+  (count : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n))
+  (step : V19RoutineProofLoop.Advances r n state) : V19RoutineProofCalc.Computes r u fun x => state x (n x)
+OwfCommit.V19RoutineProofWidth.uniform {w : ℕ → ℕ} (C : V19FairTapeMachine.WidthCode w) :
+  ∃ M, ∀ (n : ℕ), V19StackProofCompose.Outputs M n (V19StackProofUnary.ones n) (V19StackProofUnary.ones (w n))
+'OwfCommit.V19RoutineProofWidth.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwfCommit.V19CircuitProofXor.run_reference_entry (P : V19UniformWordMachine.Program) (m t k ref : ℕ) (input : List Bool)
+  (fits : input.length ≤ m) (z : Bits k) (a : Bits (V19CircuitProofXor.qubits P m t k)) (u v : Fin (2 ^ ref)) :
+  let q := V19CircuitProofXor.qubits P m t k;
+  SimulatorCost.run (V19CHVStartupWirePadding.padWord ref (V19CircuitProofXor.compile P m t k))
+      ((V19CHVStartupWirePadding.pairBasis q ref) ((V19FiniteGateSet.basis q) a, u))
+      ((V19CHVStartupWirePadding.pairBasis q ref)
+        ((V19FiniteGateSet.basis q) (V19CircuitProofXor.registers P m t k input z), v)) =
+    if u = v then
+      if
+          a =
+            V19CircuitProofXor.registers P m t k input fun j =>
+              z j ^^ V19ReversibleOWFReadout.evalResult k (P.run t input) j then
+        1
+      else 0
+    else 0
+OwfCommit.V19CircuitProofXor.resources {X : Type} {r m t k : X → ℕ} (P : V19UniformWordMachine.Program)
+  (M : V19RoutineProofGrowth.Poly r m) (T : V19RoutineProofGrowth.Poly r t) (K : V19RoutineProofGrowth.Poly r k) :
+  (V19RoutineProofGrowth.Poly r fun x => V19CircuitProofXor.qubits P (m x) (t x) (k x)) ∧
+    V19RoutineProofGrowth.Poly r fun x => List.length (V19CircuitProofXor.compile P (m x) (t x) (k x))
+OwfCommit.V19CircuitProofSchedule.encoding {m d k : ℕ} (N : V19ReversibleTransducerSchedule.Network m d k)
+  (arity : V19CircuitProofSchedule.Arity N) (fuel : ℕ) :
+  V19GateStream.encode (V19CircuitProofSchedule.block N fuel) =
+    V19GateStream.unary (V19ReversibleTransducerSchedule.size m d k fuel) ++
+            V19PhaseProofBits.traceBits false (V19CircuitProofSchedule.history N fuel) ++
+          V19PhaseProofBits.traceBits false (V19CircuitProofSchedule.result N fuel) ++
+        V19PhaseProofBits.traceBits true (V19CircuitProofSchedule.history N fuel) ++
+      [false, false, false]
+OwfCommit.V19CircuitProofEmit.uniform {X : Type} {r m n k t : X → ℕ} {u : X → V19StackProofCode.Word}
+  (input : V19RoutineProofCalc.Fits r u) (P : V19UniformWordMachine.Program)
+  (M : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits m))
+  (N : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits n))
+  (K : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits k))
+  (T : V19RoutineProofCalc.Computes r u (V19RoutineProofJoin.digits t))
+  (initial : (x : X) → Fin (V19ReversibleTransducerStep.width P (n x)) → List (V19ReversibleTransducerLogic.Test (m x)))
+  (arity : ∀ (x : X) (j : Fin (V19ReversibleTransducerStep.width P (n x))), ∀ v ∈ initial x j, v.literals.length ≤ 4)
+  (first :
+    V19CircuitProofPacket.Renders r u fun x =>
+      V19CircuitProofLogic.layer 0 (m x)
+        (V19CircuitProofSchedule.spare (m x) (V19ReversibleTransducerStep.width P (n x)) (k x) (t x)) (initial x)) :
+  V19RoutineProofCalc.Computes r u fun x =>
+    V19GateStream.encode
+      (V19CircuitProofSchedule.block (V19CircuitProofEmit.machineNet P (n x) (k x) (initial x)) (t x))
+OwfCommit.V19CircuitProofNative.of_owf {d : ℕ → ℕ} {f : FunctionFamily d}
+  (hf : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f)
+  (W : V19FairTapeMachine.WidthCode d) :
+  ∃ C G,
+    (∀ (n : ℕ),
+        ∃ out,
+          G.run n (V19StackProofUnary.ones n) = some out ∧
+            V19GateStream.decode out.output =
+              some
+                { qubits := V19ReversibleOWF.qubits C.machine n (d n), forward := V19ReversibleOWF.compile C n,
+                  matchPhase := [], zeroPhase := [] }) ∧
+      ∀ (n ref : ℕ) (x : Bits n) (z : Bits (d n)) (a : Bits (V19ReversibleOWF.qubits C.machine n (d n)))
+        (v w : Fin (2 ^ ref)),
+        let q := V19ReversibleOWF.qubits C.machine n (d n);
+        SimulatorCost.run (V19CHVStartupWirePadding.padWord ref (V19ReversibleOWF.compile C n))
+            ((V19CHVStartupWirePadding.pairBasis q ref) ((V19FiniteGateSet.basis q) a, v))
+            ((V19CHVStartupWirePadding.pairBasis q ref)
+              ((V19FiniteGateSet.basis q) (V19ReversibleOWF.registers C.machine n (d n) x z), w)) =
+          if v = w then if a = V19ReversibleOWF.registers C.machine n (d n) x fun j => z j ^^ f n x j then 1 else 0
+          else 0
+'OwfCommit.V19CircuitProofNative.of_owf' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure OwfCommit.V19IndexedWireHash.Code {F : NativeTargetHash.Family} (I : V19PublicKey.Index F) : Type
+number of parameters: 2
+fields:
+  OwfCommit.V19IndexedWireHash.Code.base : V19UniformWordMachine.Machine
+  OwfCommit.V19IndexedWireHash.Code.indexWidth : V19FairTapeMachine.WidthCode I.length
+  OwfCommit.V19IndexedWireHash.Code.inputWidth : V19FairTapeMachine.WidthCode F.input
+  OwfCommit.V19IndexedWireHash.Code.outputWidth : V19FairTapeMachine.WidthCode F.output
+  OwfCommit.V19IndexedWireHash.Code.computes : ∀ (n : ℕ) (key : Bits (I.length n)) (x : Bits (F.input n)),
+      ∃ out,
+        self.base.run n (V19IndexedWireHash.baseQuery n key x) = some out ∧
+          out.output = List.ofFn (F.hash n ((I.index n) key) x)
+constructor:
+  OwfCommit.V19IndexedWireHash.Code.mk {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+    (base : V19UniformWordMachine.Machine) (indexWidth : V19FairTapeMachine.WidthCode I.length)
+    (inputWidth : V19FairTapeMachine.WidthCode F.input) (outputWidth : V19FairTapeMachine.WidthCode F.output)
+    (computes :
+      ∀ (n : ℕ) (key : Bits (I.length n)) (x : Bits (F.input n)),
+        ∃ out,
+          base.run n (V19IndexedWireHash.baseQuery n key x) = some out ∧
+            out.output = List.ofFn (F.hash n ((I.index n) key) x)) :
+    V19IndexedWireHash.Code I
+OwfCommit.V19HashProofMachine.uniform {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  (C : V19IndexedWireHash.Code I) :
+  ∃ M,
+    ∀ (q : V19HashProofMachine.Query),
+      V19StackProofCompose.Outputs M (V19HashProofMachine.size q) (V19HashProofMachine.query q)
+        (I.wire.target q.n q.key q.data)
+OwfCommit.V19HashProofCoherent.honest {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  (C : V19IndexedWireHash.Code I) {d : ℕ → ℕ} (f : FunctionFamily d) (n : ℕ) {r₁ r₂ sender receiver : ℕ}
+  (T :
+    TwoPhaseCommitment.TreeCode ((V19Grid.schedule I.wire f).primitives n) ((V19Grid.schedule I.wire f).inputPred n) r₁
+      r₂ sender receiver)
+  (b : Bool) (t : Transcript) (slot : List.length t = r₁ + 1)
+  (s : Bits (((V19Grid.schedule I.wire f).setup n).senderCoins sender)) :
+  ((V19Grid.schedule I.wire f).setup n).sendWire T b s t =
+    (Option.map
+          (fun header =>
+            List.ofFn
+              (V19HashProofCoherent.value I n (List.ofFn header.2)
+                (List.ofFn (((V19Grid.schedule I.wire f).setup n).sigma s))))
+          (((V19Grid.schedule I.wire f).setup n).maskKey t)).getD
+      []
+OwfCommit.V19HashProofEndpoint.uniform {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  (C : V19IndexedWireHash.Code I) :
+  ∃ M G,
+    V19HashProofCoherent.Correct I M ∧
+      V19HashProofEndpoint.Generates I M G ∧
+        V19RoutineProofGrowth.Poly id (V19HashProofCoherent.wires I M) ∧
+          V19RoutineProofGrowth.Poly id fun n => List.length (V19HashProofCoherent.circuit I M n)
+OwfCommit.V19HashProofEndpoint.decoded {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  {M G : V19UniformWordMachine.Machine} (gen : V19HashProofEndpoint.Generates I M G) (n : ℕ) :
+  ∃ out,
+    G.run n (V19StackProofUnary.ones n) = some out ∧
+      V19GateStream.decode out.output = some (V19HashProofEndpoint.block I M n)
+OwfCommit.V19HashProofEndpoint.coherent {F : NativeTargetHash.Family} {I : V19PublicKey.Index F}
+  (C : V19IndexedWireHash.Code I) :
+  ∃ M G,
+    V19HashProofEndpoint.Generates I M G ∧
+      ∀ (n ref : ℕ) (key data : V19StackProofCode.Word) (z : Bits (F.outputWidth n))
+        (a : Bits (V19HashProofCoherent.wires I M n)) (u v : Fin (2 ^ ref)),
+        let q := V19HashProofCoherent.wires I M n;
+        SimulatorCost.run (V19CHVStartupWirePadding.padWord ref (V19HashProofEndpoint.block I M n).forward)
+            ((V19CHVStartupWirePadding.pairBasis q ref) ((V19FiniteGateSet.basis q) a, u))
+            ((V19CHVStartupWirePadding.pairBasis q ref)
+              ((V19FiniteGateSet.basis q) (V19HashProofCoherent.frame I M n key data z), v)) =
+          if u = v then
+            if
+                a =
+                  V19HashProofCoherent.frame I M n key data fun j =>
+                    z j ^^ V19HashProofCoherent.value I n key data j then
+              1
+            else 0
+          else 0
+'OwfCommit.V19HashProofEndpoint.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OwfCommit.V19NativePreparedCommitment.InterpreterTarget : {d : ℕ → ℕ} →
+  {F : NativeTargetHash.Family} →
+    {I : V19PublicKey.Index F} →
+      {f : FunctionFamily d} →
+        {M : ComputationModel d} →
+          (J : NativeSenderOpening.Interpreter) →
+            ((p : J.Program) → V19NativeCHVCompiler.Reflection J p) → ℕ+ → Type 1 :=
+fun {d} {F} {I} {f} {M} J reflection c =>
+  NativeTargetHash.ClassicalTargetReduction (V19UniformCollisionRegistration.interpreterHash I f J reflection c) M f
+structure OwfCommit.NativeTargetHash.ClassicalTargetReduction {d : ℕ → ℕ} (F : NativeTargetHash.Family)
+  (M : ComputationModel d) (f : FunctionFamily d) : Type 1
+number of parameters: 4
+fields:
+  OwfCommit.NativeTargetHash.ClassicalTargetReduction.Attack : Type
+  OwfCommit.NativeTargetHash.ClassicalTargetReduction.first : self.Attack → (n : ℕ) → PMF (Bits (F.input n))
+  OwfCommit.NativeTargetHash.ClassicalTargetReduction.second : self.Attack →
+      (n : ℕ) → F.Key n → Bits (F.input n) → PMF (Option (Bits (F.input n)))
+  OwfCommit.NativeTargetHash.ClassicalTargetReduction.simulate : F.Attack → self.Attack
+  OwfCommit.NativeTargetHash.ClassicalTargetReduction.simulate_first : ∀ (A : F.Attack) (n : ℕ),
+      self.first (self.simulate A) n = PMF.uniformOfFintype (Bits (F.input n))
+  OwfCommit.NativeTargetHash.ClassicalTargetReduction.simulate_second : ∀ (A : F.Attack) (n : ℕ),
+      self.second (self.simulate A) n = F.baseResponse A n
+  OwfCommit.NativeTargetHash.ClassicalTargetReduction.invert : ∀ (A : self.Attack) (k : ℕ),
+      (∃ᶠ (n : ℕ) in Filter.atTop, (↑(n + 1))⁻¹ ^ k ≤ (F.baseExperiment n (self.first A n) (self.second A n)) true) →
+        ∃ I j, ∃ᶠ (n : ℕ) in Filter.atTop, (↑(n + 1))⁻¹ ^ j ≤ inversionProbability f (M.run I) n
+constructor:
+  OwfCommit.NativeTargetHash.ClassicalTargetReduction.mk {d : ℕ → ℕ} {F : NativeTargetHash.Family}
+    {M : ComputationModel d} {f : FunctionFamily d} (Attack : Type) (first : Attack → (n : ℕ) → PMF (Bits (F.input n)))
+    (second : Attack → (n : ℕ) → F.Key n → Bits (F.input n) → PMF (Option (Bits (F.input n))))
+    (simulate : F.Attack → Attack)
+    (simulate_first : ∀ (A : F.Attack) (n : ℕ), first (simulate A) n = PMF.uniformOfFintype (Bits (F.input n)))
+    (simulate_second : ∀ (A : F.Attack) (n : ℕ), second (simulate A) n = F.baseResponse A n)
+    (invert :
+      ∀ (A : Attack) (k : ℕ),
+        (∃ᶠ (n : ℕ) in Filter.atTop, (↑(n + 1))⁻¹ ^ k ≤ (F.baseExperiment n (first A n) (second A n)) true) →
+          ∃ I j, ∃ᶠ (n : ℕ) in Filter.atTop, (↑(n + 1))⁻¹ ^ j ≤ inversionProbability f (M.run I) n) :
+    NativeTargetHash.ClassicalTargetReduction F M f
+'OwfCommit.V19CheckedCommitment.commitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.V19CheckedArgument.argument' depends on axioms: [propext, Classical.choice, Quot.sound]

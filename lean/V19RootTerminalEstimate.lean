@@ -58,7 +58,7 @@ theorem unbiased_at (precision : ℕ) (i : Copy I f n) (t : Transcript) (mask : 
     expectation (Quantum.law (estimateAt I f C n h sign precision (V19CommonPhysicalRoot.select I f C n i t mask ctrl)) ρ)
       (value (V19UniformEstimateCutoff.pairs precision)) =
       OpeningHybrid.born (V19GuessEffect.binaryEffect I f n (R I f) sign h (component I f n i) i t mask ctrl) ρ.density := by
-  simp only [estimateAt, V19CommonPhysicalRoot.select, dite_eq_left seen, dilation]
+  simp only [estimateAt, V19CommonPhysicalRoot.select, dite_eq_left (V19FiniteProofPadding.mem_mask (n := n) seen), dilation]
   rw [V19HeavySourceEstimate.estimator_unbiased, V19NativeGuessRepair.native_compression]
 
 end Small
@@ -195,7 +195,7 @@ theorem selected_terminal (precision : ℕ) (analysis : V19FiniteGateCompiler.Re
   have eq : G.initᴴ * G.accept * G.init = effect :=
     V19NativeGuessRepair.native_compression I f n (R I f) sign h comp i t mask ctrl
   rw [eq] at bound
-  simpa only [estimateAt, V19CommonPhysicalRoot.select, dite_eq_left seen, dilation, G] using bound
+  simpa only [estimateAt, V19CommonPhysicalRoot.select, dite_eq_left (V19FiniteProofPadding.mem_mask (n := n) seen), dilation, G] using bound
 
 variable {w v : ℕ} (L₁ : Layout C.memory w) (O₁ : Layout C.output w) (b₁ : Fin w)
   (L₂ : Layout (circuit C L₁ O₁ b₁).memory v) (O₂ : Layout (circuit C L₁ O₁ b₁).output v) (b₂ : Fin v)

@@ -1,0 +1,307 @@
+\section{Extracting preimages from partial openings}
+\label{src:section}
+
+At a source we record the private output and a short hash of $f_n(x)$,
+its \emph{fingerprint}. A record is \emph{positive} if its fingerprint
+matches that of a heavy image compatible with its label. If positive
+records often occur at two different private outputs, we can invert $f_n$
+without testing positivity (Corollary~\ref{src:record-inversion}).
+
+\subsection{Interactive hashing at a source}
+\label{src:model}
+
+Use the padded hashes and interactive hashing (IH) of Section~\ref{con:labels}.
+The sender's $k$-bit private output $z$ indexes the $q$-bit label $C_\tau(z)$,
+where $1\le k\le q$ and $M=2^k$. The transcript $\tau$ determines the injective
+map $C_\tau$. Padding makes every $q$-bit string a legal target.
+
+Fix the sender's uniform next-message circuits. The experiment retains its
+public parameters in classical registers, generates a protocol prefix, and runs
+IH at the selected source with the honest receiver. All parameter choices use
+the same $q,k$ and uniform polynomial-size circuits for opening and
+verification. A private simulation can be reversed on its retained workspace
+while preserving earlier real verifier records
+(Section~\ref{sec:preliminaries}).
+
+The extractor takes one state independent of the uniform target and leaves any
+reference untouched. Our inverter prepares this state by running the prefix with
+its prescribed coins, without quantum advice. Aborts count as failures.
+
+\subsection{Witness extraction after a partial measurement}
+
+The second opening may depend on coherence between first witnesses
+that give the same measurement outcome.
+
+A full opening $(z,x)$ for transcript $\tau$ has label $v=C_\tau(z)$ and witness
+$x\in\mathcal X$, possibly with auxiliary classical fields. Let
+$\varphi:\mathcal X\to\mathcal Y$ be efficiently measurable. Measuring
+$y=\varphi(x)$ preserves coherence within each fiber. Public validity is
+classical and commutes with the measurements of $z,y$. Fix a predicate
+$\Good:\bits^q\times\mathcal Y\to\bits$ independently of the target and
+transcript. An opening succeeds if it is publicly valid and $\Good(v,y)=1$.
+Success is constant once validity, $z$, and $y$ are fixed, even if $\Good$ is
+inefficient.
+
+After IH, run the opening circuit $O_\tau$ and measure validity, $z$, and $y$.
+Save the outcomes, uncompute the workspace for $\varphi$, apply an efficient
+unitary $R_\tau$, and measure the final full opening. Let $p$ be the probability
+that both openings succeed with distinct labels. The circuit never tests
+$\Good$.
+
+\begin{theorem}[Witness extraction after a partial measurement]\label{src:coarse-extraction}
+There is a universal positive integer $C_{\rm ext}$ with the following
+property. Consider any experiment of the above form satisfying
+Section~\ref{src:model}, with public inverse-polynomial $0<\varepsilon\leq p$.
+A uniform extractor takes one state independent of the uniform $q$-bit target
+$V$. On success it returns a transcript $\tau$ and full opening $(z,x)$. Let
+$\gamma$ be the probability that $C_\tau(z)=V$, verification passes, and
+$\Good(V,\varphi(x))=1$. Then
+\begin{equation}
+ \gamma\geq\frac{\varepsilon^2}{C_{\rm ext}Mq^2}.
+ \label{src:coarse-bound}
+\end{equation}
+The extractor never tests $\Good$ and runs in worst-case time polynomial in the
+circuit sizes, $q,M$, and $1/\varepsilon$.
+\end{theorem}
+
+\begin{proof}
+Return the transcript and private output with each witness. If $q=k$, IH has
+no rounds. The first opening succeeds with probability at least $p$, and an
+independent target matches its label with probability $1/M$. Reading that
+opening gives~\eqref{src:coarse-bound}. Now suppose $q>k$.
+
+Apply the extractor of Chevalier et al. to the relation on observed values
+\[
+ \mathbb W_v=\{y:\Good(v,y)=1\},\qquad \bot\notin\mathbb W_v.
+\]
+The sender returns $(y_0,z_0),(y_1,z_1)$, or failure on abort or a failed
+public check. Copying the intermediate outcomes to registers that control
+the continuation and deferring their
+measurement gives the joint output of~\cite[Definition~3.1]{CHV26}
+with the same two-opening probability $p$.
+
+The implemented extractor of~\cite[Construction~4.8 and
+Section~4.2.4]{CHV26} succeeds with probability
+$\Omega(\varepsilon^2/(Mq^2))$ in worst-case polynomial time.
+It calls the joint-output circuit only in the final step. If the indices
+differ and a label equals $V$, it returns the corresponding
+observed value. Modify this call to read a full witness.
+Abort on an invalid first opening. If its label is $V$, measure and return
+the full witness. Otherwise run the continuation with the witness unmeasured
+and return the final witness if it is valid and its label is $V$.
+
+Fix $V$, $\tau$, and the possibly subnormalized state before this call. On
+each valid first record with label $V$ and $\Good(V,y_0)=1$, measuring the
+full witness refines the record and succeeds on its entire weight. The
+original continuation contributes at most that weight. On a valid first
+record with any other label, the continuation is unchanged, so every
+original success at the second label is retained. This comparison holds for
+the state produced by the implemented extractor and leaves the reference
+untouched. To sample uniformly from the strategy indices in
+Construction~4.8 of~\cite{CHV26}, draw the minimum number of fair bits
+needed to encode an index and reject out-of-range values. This succeeds
+with probability at least $1/2$.
+Absorbing this factor into $C_{\rm ext}$ proves~\eqref{src:coarse-bound}.
+\end{proof}
+
+\subsection{Heavy source values and positive records}
+
+For $f_n:\{0,1\}^n\to\{0,1\}^{d_f(n)}$ and public integers
+$t,\Delta_1,\Delta_3\geq0$, put
+\begin{equation}
+ \ell=\max\{0,t-\Delta_1\},\qquad
+ \Lambda=2^{\Delta_1+\Delta_3},\qquad
+ H=\{y:\Pr[f_n(U_n)=y]\geq2^{-t-\Delta_3}\}.
+ \label{src:heavy-set}
+\end{equation}
+Call values in $H$ \emph{heavy} and all others \emph{light}. Assume
+$\Lambda,M,q=\poly(n)$. A label $v=(h,a)$ consists of a padded seed and
+$a\in\bits^\ell$. Hash a value of $f_n$ after zero extension if needed. For
+$\ell=0$ a uniform target is just a uniform seed. Here $q=q_*=Q(u)$ with
+$u=\max\{n,d_f(n)\}$, and $k=k_0$, so $M=2^{k_0}$. By the definition of $H$,
+\begin{equation}
+ |H|\leq\min\{2^n,2^{t+\Delta_3}\},\qquad
+ |H|2^{-\ell}\leq\Lambda,
+ \qquad 2^{\ell-t-\Delta_3}\geq\Lambda^{-1}.
+ \label{src:heavy-size}
+\end{equation}
+
+\begin{definition}[Heavy openings]\label{src:heavy-projectors}
+Fix a completed source transcript. Let $V_z$ project onto publicly valid full
+openings at private output $z$. Those whose value $f_n(x)$ belongs to $H$ are
+\emph{heavy openings}. Their diagonal projectors are
+\begin{equation}
+ \Pheavy_z=V_z\mathbf1_{\{f_n(x)\in H\}},
+ \qquad \Pheavy=\sum_z\Pheavy_z.
+ \label{src:heavy-projector}
+\end{equation}
+Write $\Pheavy_c$ for the sum over private outputs at source $c$. These
+projectors are used only in the analysis.
+\end{definition}
+
+For $v=(h,a)$ define
+\[
+ H_v=\{y\in H:h(y)=a\},\qquad Z(v)=|H_v|.
+\]
+For fixed $h,y$, a uniform $a$ equals $h(y)$ with probability $2^{-\ell}$. Thus
+a uniform target $V$ satisfies
+\begin{equation}
+ \E_V Z(V)=|H|2^{-\ell}\leq\Lambda.
+ \label{src:mean-bucket}
+\end{equation}
+
+After preparing the opening, independently sample a two-universal hash $g$ into
+a range of size $R$, a power of two. On acceptance record $z$, $g$, and
+$b=g(f_n(x))$. For $v=C_\tau(z)$ put
+\begin{equation}
+ \chi(v,g,b)=\mathbf1_{\{b\in g(H_v)\}}.
+ \label{src:positive-record}
+\end{equation}
+The record is \emph{positive} if $\chi=1$. A heavy opening is positive for every
+$g$. A light value can yield a positive record by a collision.
+
+\begin{lemma}[Fingerprint errors for a uniform target]
+\label{src:target-collision}
+Given a uniform target $V$, a computation may prepare successive openings.
+At each opening it decides whether to return it before drawing its fresh
+fingerprint seed $g$. This decision may use earlier records, public validity,
+and the current private output $z$. If it continues, the fingerprint may
+affect later openings. At a returned opening it reads the fingerprint and
+the full witness. The probability of returning a publicly valid opening of
+$V$ with a positive record and $f_n(x)\notin H$ is at most $\Lambda/R$,
+counting aborts as failures.
+\end{lemma}
+
+\begin{proof}
+Fix $V=v$ and the history up to the decision to return an opening.
+At this point the full opening can be measured before drawing $g$,
+since its measurement commutes with validity, $z$, and the fingerprint.
+For any resulting $y=f_n(x)\notin H$, two-universality gives
+\[
+ \Pr_g[g(y)\in g(H_v)]
+ \leq\sum_{y'\in H_v}\Pr_g[g(y)=g(y')]
+ \leq Z(v)/R.
+\]
+The histories on which an opening is returned have total conditional weight
+at most one. Averaging $Z(v)/R$ over uniform $v$ gives the claim
+by~\eqref{src:mean-bucket}.
+\end{proof}
+
+\subsection{Inversion from two positive records}
+
+We pass from a uniform IH target to an inversion challenge $Y=f_n(U_n)$.
+
+\begin{lemma}[Inversion from a heavy extracted value]\label{src:transfer}
+Suppose a uniform extractor returns a transcript and opening, or failure. On a
+uniform target $(h,a)$ it returns a publicly valid opening \emph{of that target}
+with $f_n(x)\in H$ with probability $\gamma$. If a uniform circuit prepares its
+input independently of the target and inversion challenge, a uniform inverter
+using only forward evaluation of $f_n$ succeeds with probability at least
+$\gamma/\Lambda$. The same bound holds when the circuit samples public
+parameters independently of the target and inversion challenge, with
+$\gamma$ averaged over the choices and $\Lambda\ge 2^{\Delta_1+\Delta_3}$
+for each choice.
+\end{lemma}
+
+\begin{proof}
+Let $s$ be the seed length and $F_{h,a}(x)$ the probability that the extractor
+opens its target $(h,a)$ validly with designated preimage $x$, summing over
+auxiliary fields. Such an opening has $h(f_n(x))=a$. Given $Y=f_n(U_n)$, sample
+$h$ uniformly and run the extractor on $(h,h(Y))$. Return $x$ exactly when
+public verification against the transcript passes, the label matches this
+target, and $f_n(x)=Y$. With $p_y=\Pr[f_n(U_n)=y]$,
+\begin{align*}
+ \operatorname{Inv}
+ &=2^{-s}\sum_h\sum_y p_y
+                  \sum_{x:f_n(x)=y}F_{h,h(y)}(x)\\
+ &\geq2^{-s-t-\Delta_3}
+       \sum_h\sum_{y\in H}\sum_{x:f_n(x)=y}F_{h,h(y)}(x)\\
+ &=2^{\ell-t-\Delta_3}\gamma\geq\gamma/\Lambda.
+\end{align*}
+Only the target depends on $Y$. The inverter never tests membership in $H$.
+For random public parameters, apply the bound conditionally and average.
+\end{proof}
+
+\begin{corollary}[Inversion from two positive records]
+\label{src:record-inversion}
+Fix $f_n,q,k$ and $M=2^k$. A uniform experiment samples a classical public index
+$\theta$ and generates its protocol prefix. Every choice has the same label and
+private-output lengths $q,k$. Let $\ell_\theta,H_\theta,\Lambda_\theta$ be as
+in~\eqref{src:heavy-set}, with a common public polynomial bound
+$\Lambda\geq\Lambda_\theta$.
+
+After IH at the selected source, prepare an opening and record $(z,g,b)$. Run an
+efficient continuation to prepare a second opening and record $(z',g',b')$. Each
+seed is fresh and drawn after its opening is prepared. The continuation has a
+known unitary dilation and preserves the source transcript and first record. Let
+$p_{\rm pair}$ be the unconditional probability of two accepted positive records
+with $z\ne z'$, including the choice of $\theta$ and all aborts.
+
+For every public inverse-polynomial $0<\varepsilon\leq p_{\rm pair}$,
+there is a uniform inverter, using only forward evaluation, with
+\begin{equation}
+ \operatorname{Inv}_{f_n}\geq
+ \frac{\varepsilon^2}{C_{\rm ext}\Lambda Mq^2}-\frac1R.
+ \label{src:record-inversion-bound}
+\end{equation}
+Its worst-case time is polynomial in the experiment's circuit sizes,
+$q,M$, and $1/\varepsilon$. Its initial state and protocol prefix are
+generated without using the inversion challenge.
+
+Consequently, for any fixed public inverse-polynomial threshold
+$\varepsilon_0$, if
+\begin{equation}
+ R\geq\frac{2C_{\rm ext}\Lambda Mq^2}{\varepsilon_0^2},
+ \label{src:record-threshold}
+\end{equation}
+then one-wayness of $f_n$ implies $p_{\rm pair}<\varepsilon_0$ for all
+sufficiently large input lengths, for this choice of fingerprint range.
+\end{corollary}
+
+\begin{proof}
+Retain $\theta$ in a classical register and parse $v=(h,a)$ according to it. Put
+$H_{\theta,v}=\{y\in H_\theta:h(y)=a\}$. Include $x$ and the current seed $g$ in
+each witness. Use Theorem~\ref{src:coarse-extraction} with observed value
+\[
+ \varphi(x,\theta,g)=(\theta,g,g(f_n(x)))
+\]
+and predicate
+\[
+ \Good(v,(\theta,g,b))=\mathbf1_{\{b\in g(H_{\theta,v})\}}.
+\]
+The relation is fixed before IH. The measurement of $z,\varphi$ gives the
+first record, and reading the second full witness preserves its record.
+Since $q,k$ are common, Theorem~\ref{src:coarse-extraction} applies once
+to the sender controlled by $\theta$ with joint success $p_{\rm pair}$.
+The probability of returning a valid opening of the uniform target with a
+positive record therefore satisfies
+\[
+ \gamma_{\rm pos}\geq\frac{\varepsilon^2}{C_{\rm ext}Mq^2}.
+\]
+The extractor returns at the first valid target match or, after a valid
+mismatch, at a valid second match. At either opening the validity and index
+measurements commute with its fingerprint, so the decision to return can
+precede that seed. All IH rewinding precedes these openings.
+Conditional on $\theta$, Lemma~\ref{src:target-collision} bounds the
+probability of a positive light return by $\Lambda_\theta/R\le\Lambda/R$.
+Thus the probability of a valid heavy return, averaged over $\theta$, is at
+least $\gamma_{\rm pos}-\Lambda/R$. Lemma~\ref{src:transfer} gives
+\[
+ \operatorname{Inv}_{f_n}
+ \geq\frac{\gamma_{\rm pos}-\Lambda/R}{\Lambda}
+ \geq\frac{\varepsilon^2}{C_{\rm ext}\Lambda Mq^2}-\frac1R.
+\]
+For the last assertion, use the fixed parameter
+$\varepsilon=\varepsilon_0$. If $p_{\rm pair}\geq\varepsilon_0$ at
+infinitely many lengths, then~\eqref{src:record-threshold} makes the
+same uniform inverter's success at those lengths at least
+\[
+ \frac{\varepsilon_0^2}{2C_{\rm ext}\Lambda Mq^2},
+\]
+contradicting one-wayness.
+\end{proof}
+
+Section~\ref{recsrc:section} fixes a source and two iterations before IH. At
+those iterations the source index is normally a fresh uniform choice first used
+after preparing the opening. Prescribing both choices leaves the other coins,
+including the fingerprint seeds, distributed as this corollary requires.

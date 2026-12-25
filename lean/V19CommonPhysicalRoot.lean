@@ -1,3 +1,4 @@
+import V19FiniteProofPadding
 import V19HeavyPhysicalRoot
 import V19HeavyCommonWorkspace
 import V19HeavyNativeReadout
@@ -247,7 +248,7 @@ private abbrev A := V19Grid.schedule I.wire f
 private abbrev R := V19Abort.rule I.wire f
 abbrev Copy := Fin ((A I f).copies.count n)
 private abbrev cut (i : Copy I f n) := OwfCommit.V19RootCoverage.cut I f n i
-abbrev Context := (i : Copy I f n) × ↥(masks C (A I f) n (R I f) (cut I f n i))
+abbrev Context := (i : Copy I f n) × ↥(V19FiniteProofPadding.mask n (masks C (A I f) n (R I f) (cut I f n i)))
 
 set_option maxHeartbeats 1200000 in
 set_option maxRecDepth 1800 in
@@ -290,7 +291,7 @@ def nativeFamily : Option (Context I f C n) → Instrument (Option (Bits (F.widt
       q.val.1 q.val.2.1 q.val.2.2
 
 def select (i : Copy I f n) (t : Transcript) (mask : Message) (ctrl : C.Control) : Option (Context I f C n) :=
-  if h : (t,mask,ctrl) ∈ masks C (A I f) n (R I f) (cut I f n i)
+  if h : (t,mask,ctrl) ∈ V19FiniteProofPadding.mask n (masks C (A I f) n (R I f) (cut I f n i))
   then some ⟨i,⟨(t,mask,ctrl),h⟩⟩ else none
 
 local notation "N₀" => (nativeFamily I f C n normal L sign positive)
@@ -300,7 +301,7 @@ theorem selected_native (i : Copy I f n) (t : Transcript) (mask : Message) (ctrl
     (reached : (t,mask,ctrl) ∈ masks C (A I f) n (R I f) (cut I f n i)) :
     N₀ (select I f C n i t mask ctrl) =
       V19PrivateRootTrial.instrument I f C (R I f) n i normal L sign positive t mask ctrl := by
-  simp only [select,dite_eq_left reached,nativeFamily]
+  simp only [select,dite_eq_left (V19FiniteProofPadding.mem_mask (n := n) reached),nativeFamily]
 
 variable (slots ref : ℕ) [NeZero slots] (reference : Fin ref)
 

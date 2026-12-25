@@ -1,0 +1,88 @@
+OwfCommit.V19AdaptiveInstructionSelectorDictionary.initialized_invalid (q : ℕ)
+  (p : Bits (V19AdaptiveInstructionSelectorDictionary.width q))
+  (outside :
+    V19AdaptiveInstructionSelectorDictionary.count q ≤
+      ↑((V19FiniteGateSet.basis (V19AdaptiveInstructionSelectorDictionary.width q)) p)) :
+  have E := ProverResponseLaw.insert (V19AdaptiveInstructionLayer.sector q p);
+  SimulatorCost.run (V19AdaptiveInstructionSelectorDictionary.word q) * E = E
+OwfCommit.V19AdaptiveInstructionSelectorDictionary.block_with_reference (q r : ℕ)
+  (a b : Fin (V19AdaptiveInstructionSelectorDictionary.count q)) (ρ : Operator (2 ^ q * r)) :
+  have U := RewindCircuit.extend r (SimulatorCost.run (V19AdaptiveInstructionSelectorDictionary.word q));
+  have Ea :=
+    RewindCircuit.extend r
+      (ProverResponseLaw.insert
+        (V19AdaptiveInstructionLayer.sector q ((V19AdaptiveInstructionSelectorDictionary.key q) a)));
+  have Eb :=
+    RewindCircuit.extend r
+      (ProverResponseLaw.insert
+        (V19AdaptiveInstructionLayer.sector q ((V19AdaptiveInstructionSelectorDictionary.key q) b)));
+  have A := RewindCircuit.extend r (SimulatorCost.step ((V19AdaptiveInstructionLayerDictionary.instructions q).get a));
+  have B := RewindCircuit.extend r (SimulatorCost.step ((V19AdaptiveInstructionLayerDictionary.instructions q).get b));
+  U * (Ea * ρ * Matrix.conjTranspose Eb) * Matrix.conjTranspose U =
+    Ea * (A * ρ * Matrix.conjTranspose B) * Matrix.conjTranspose Eb
+OwfCommit.V19AdaptiveControlledWord.block_with_reference {q : ℕ} (branches : Bool → V19OpeningControlledGate.Word q)
+  (r : ℕ) (a b : Bool) (ρ : Operator (2 ^ q * r)) :
+  have U := RewindCircuit.extend r (SimulatorCost.run (V19AdaptiveControlledWord.word branches));
+  have Ea := RewindCircuit.extend r (ProverResponseLaw.insert (V19OpeningNativeControl.encoding a));
+  have Eb := RewindCircuit.extend r (ProverResponseLaw.insert (V19OpeningNativeControl.encoding b));
+  have A := RewindCircuit.extend r (SimulatorCost.run (branches a));
+  have B := RewindCircuit.extend r (SimulatorCost.run (branches b));
+  U * (Ea * ρ * Matrix.conjTranspose Eb) * Matrix.conjTranspose U =
+    Ea * (A * ρ * Matrix.conjTranspose B) * Matrix.conjTranspose Eb
+OwfCommit.V19AdaptiveMismatchReset.failure_branch (d : ℕ) {r : ℕ} (ρ : JointOperator d r) :
+  KrausEquality.referenceAction (V19AdaptiveMismatchReset.slice d) ρ =
+    (V19AdaptiveVerifierTree.failureCall d).apply () ρ
+OwfCommit.V19AdaptiveFairDraw.bits_weight (d w : ℕ) {r : ℕ} (x : Bits w) (ρ : JointOperator d r) :
+  (V19AdaptiveFairDraw.bits d w).apply x ρ = (2 ^ w)⁻¹ • ρ
+OwfCommit.V19AdaptiveVerifierTree.matchedTree_branch (A : V19AdaptiveVerifierProgram.Program) (P : BitProtocol)
+  (J : GuessCircuitCost.Round) {r : ℕ} (z : Bool) (ρ : JointOperator J.d r) :
+  (V19AdaptiveVerifierTree.matchedTree A P J).apply z ρ =
+    (V19AdaptiveVerifierProgram.native.matchedInstrument A P J.n J.h J.graph J.d J.i).branch z ρ
+OwfCommit.V19AdaptiveOpcodeExecution.executes {q m : ℕ} (p : Bits m)
+  (s : SimulatorCost.Step V19FiniteGateSet.gates (2 ^ q)) (tail : Message)
+  (starts : List.ofFn p = V19GateStream.encodeStep (V19GateStream.rawStep s) ++ tail) :
+  SimulatorCost.run (V19AdaptiveOpcodeExecution.word q m) *
+      ProverResponseLaw.insert (V19AdaptiveInstructionLayer.sector q p) =
+    ProverResponseLaw.insert (V19AdaptiveInstructionLayer.sector q p) * SimulatorCost.step s
+OwfCommit.V19NativeGateValidation.native_all_dimensions (H : V19SharedOpeningProgram.Hardware) (n d : ℕ)
+  (query : Message) :
+  have m := H.gates.fuel n;
+  V19NativeGateValidation.accepts m (V19NativeGateValidation.minimum m d) (V19NativeGateValidation.output H n query) =
+    (V19GateStreamPaddingOpening.load H n d query).isSome
+OwfCommit.V19GatePayloadHeaderExecution.accepted_forward {input : Message} {b : V19GateStream.Block}
+  (ok : V19GateStream.decode input = some b) (s : ℕ) {m : ℕ} (fits : List.length input ≤ m) :
+  SimulatorCost.run (V19GatePayloadHeaderExecution.word (b.qubits + s) m) *
+      ProverResponseLaw.insert
+        (V19GatePayloadHeaderExecution.stored (b.qubits + s) (V19AdaptiveGatePayload.bytes m input)
+          (V19AdaptivePhysicalStream.zeros m)) =
+    ProverResponseLaw.insert
+        (V19GatePayloadHeaderExecution.stored (b.qubits + s) (V19AdaptiveGatePayload.bytes m input)
+          (V19AdaptivePhysicalStream.zeros m)) *
+      SimulatorCost.run (V19CHVStartupWirePadding.padWord s b.forward)
+OwfCommit.V19DirectedStatementEdge.statement_entry {R : ArgumentReduction.Relation}
+  (C : V19UniformDirectedCompiler.Compiler R) (n m : ℕ) (x : Message)
+  (fits : List.length (V19UniformDirectedCompiler.statementInput n x) ≤ m)
+  (e : HamiltonianProtocol.Edge (C.toBinary.toReduction.target n x).vertices) (rail : Bits 2)
+  (a : Bits (V19DirectedStatementEdge.width C.statements (n + List.length x) m)) :
+  SimulatorCost.run (V19DirectedStatementEdge.word C.statements (n + List.length x) m ↑(↑e).1 ↑(↑e).2)
+      ((V19FiniteGateSet.basis (V19DirectedStatementEdge.width C.statements (n + List.length x) m)) a)
+      ((V19FiniteGateSet.basis (V19DirectedStatementEdge.width C.statements (n + List.length x) m))
+        (V19DirectedStatementEdge.initial C.statements (n + List.length x) m
+          (V19UniformDirectedCompiler.statementInput n x) rail)) =
+    if
+        a =
+          V19DirectedStatementEdge.initial C.statements (n + List.length x) m
+            (V19UniformDirectedCompiler.statementInput n x)
+            (V19DirectedStatementEdge.changed rail ((C.toBinary.toReduction.target n x).graph e)) then
+      1
+    else 0
+OwfCommit.V19ReversibleOWF.of_owf {d : ℕ → ℕ} {f : FunctionFamily d}
+  (h : IsPostQuantumOWF (V19FairTapeMachine.original V19UniformInverter.backend d) f) :
+  ∃ C,
+    (V19PooledInverterSynthesis.Polynomial fun n => List.length (V19ReversibleOWF.compile C n)) ∧
+      ∀ (n : ℕ) (x : Bits n) (z : Bits (d n)) (a : Bits (V19ReversibleOWF.qubits C.machine n (d n))),
+        SimulatorCost.run (V19ReversibleOWF.compile C n)
+            ((V19FiniteGateSet.basis (V19ReversibleOWF.qubits C.machine n (d n))) a)
+            ((V19FiniteGateSet.basis (V19ReversibleOWF.qubits C.machine n (d n)))
+              (V19ReversibleOWF.registers C.machine n (d n) x z)) =
+          if a = V19ReversibleOWF.registers C.machine n (d n) x fun j => z j ^^ f n x j then 1 else 0

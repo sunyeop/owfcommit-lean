@@ -1,0 +1,114 @@
+import V19ResponderProofFingerprint
+import V19HonestProofRecorded
+import V19RoutineProofGather
+
+/-! Check all source rows and recover both coordinates of a successful input. -/
+namespace OwfCommit.V19ResponderProofCell
+
+open V19StackProofCode V19StackProofUnary V19StackProofCompose
+open V19RoutineProofCalc V19RoutineProofFlush V19RoutineProofGrowth V19RoutineProofRelease
+open V19RoutineProofJoin V19RoutineProofMul V19RoutineProofSub V19RoutineProofChoose
+open V19RoutineProofLoop V19RoutineProofPair V19RoutineProofSlice V19RoutineProofCompare
+open V19RoutineProofTable V19RoutineProofBit
+open V19CircuitProofPacket (cat)
+open V19HonestProofBits (len width)
+open V19FlowProofPlan (Plan Bounded)
+open V19ScheduleProofPlan (bytes)
+open V19DecodeProofList (Commands)
+open V19DecodeProofLoad (gatesOf)
+open V19RoutineProofPredicate (branch natLt)
+open V19RoutineProofSum (numEq)
+open V19CircuitProofTable (source room)
+open scoped Classical
+noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 1100000
+set_option backward.isDefEq.respectTransparency false
+open V19ResponderProofLabel (Reading Seed code read)
+open V19ResponderProofFingerprint (yes no)
+open V19FiniteGateSet (basis)
+open V19FairTapeMachine (WidthCode)
+open V19PublicKey (Index)
+open V19PadProofNormalize (Secure)
+open V19TargetProofSchedule (Num)
+open V19RoutineProofHistory (History)
+open V19RoutineProofPredicate (natEq transfer)
+open V19HonestProofBits (both)
+open InteractiveHashing (decodeBits)
+open V19HonestProofClassical (evaluate)
+open V19UniformInverter (ClassicalCode)
+open V19CircuitProofTable (extended lift)
+open V19RoutineProofGather (every)
+
+variable {X : Type} {r n : X → ℕ} {u : X → Word} {a : X → Word × Word}
+
+abbrev Value (n : ℕ) := Fin (V19ProtectedMiss.indicesAt n) × Bits n
+
+def decode (n : ℕ) (p : Word × Word) : Option (Value n) :=
+  (decodeBits (V19Parameters.output n 0) p.1).bind fun z =>
+    (decodeBits n (p.2.take n)).map fun x => (PermutationDecoder.binary _ z,x)
+
+theorem test (input : Fits r u) (N : Num r u n)
+    (U : Computes r u (fun x => (a x).1)) (V : Computes r u (fun x => (a x).2)) :
+    Computes r u (fun x => [(decode (n x) (a x)).isSome]) := by
+  have T := V19HonestProofCompute.out input N (number input 0)
+  apply (both input (natEq input (len input U) T)
+    (natEq input (len input (take input V N)) N)).output
+  intro x
+  unfold decode decodeBits
+  split_ifs <;> simp_all
+
+theorem fields {p : Word × Word} {m : ℕ} {x : Value m} (ok : decode m p = some x) :
+    p.1 = List.ofFn ((basis (V19Parameters.output m 0)).symm x.1) ∧
+    p.2.take m = List.ofFn x.2 := by
+  unfold decode at ok
+  obtain ⟨i,hi,h⟩ := Option.bind_eq_some_iff.mp ok
+  obtain ⟨v,hv,rfl⟩ := Option.map_eq_some_iff.mp h
+  rw [show (basis (V19Parameters.output m 0)) =
+      PermutationDecoder.binary _ from V19NPFastBinary.binary_eq _]
+  simp only [Equiv.symm_apply_apply]
+  exact ⟨TwoPhaseCommitment.CopySetup.decodeBits_word hi,TwoPhaseCommitment.CopySetup.decodeBits_word hv⟩
+
+theorem data {v : ∀ x, Value (n x)} (input : Fits r u) (N : Num r u n)
+    (U : Computes r u (fun x => (a x).1)) (V : Computes r u (fun x => (a x).2))
+    (ok : ∀ x, decode (n x) (a x) = some (v x)) :
+    Computes r u (fun x => List.ofFn ((basis (V19Parameters.output (n x) 0)).symm (v x).1)) ∧
+    Computes r u (fun x => List.ofFn (v x).2) :=
+  ⟨U.output (fun x => (fields (ok x)).1),
+    (take input V N).output (fun x => (fields (ok x)).2)⟩
+
+variable {d : ℕ → ℕ} {f : FunctionFamily d}
+
+theorem image (hf : Secure f) (W : WidthCode d) (input : Fits r u) (N : Num r u n)
+    {v : ∀ x, Bits (n x)} (V : Computes r u (fun x => List.ofFn (v x))) :
+    Computes r u (fun x => List.ofFn (f (n x) (v x))) := by
+  obtain ⟨C,agree⟩ := hf.computable
+  change ClassicalCode d at C
+  change C.eval = f at agree
+  rw [← agree]
+  exact evaluate C input V (V19RoutineProofWidth.invoke W input N)
+
+variable {m : X → ℕ} {t : X → Transcript}
+
+def entry (n m : ℕ) (t : Transcript) (len : t.length = m) (i : Fin m) :=
+  decode n (t.get (Fin.cast len.symm i))
+
+theorem check (len : ∀ x, (t x).length = m x) (input : Fits r u)
+    (N : Num r u n) (M : Num r u m) (T : History r u t) :
+    Computes r u (fun x => [decide (∀ i, (entry (n x) (m x) (t x) (len x) i).isSome = true)]) := by
+  let p := fun i : Range m => i.1
+  have fit := room input M
+  have G : History (source m r) (extended m u) (fun i => t (p i)) :=
+    (V19RoutineProofPair.tail fit).seq (T.restrict p)
+  let l := fun i : Range m => Fin.cast (len (p i)).symm i.2
+  obtain ⟨U,V⟩ := V19RoutineProofHistory.read (i := l) fit G (V19CircuitProofTable.index input M)
+  have H := test (a := fun i => (t (p i)).get (l i)) fit (lift input M N) U V
+  apply (every input M (b := fun x i => (entry (n x) (m x) (t x) (len x) i).isSome) H).output
+  intro x
+  apply congrArg (fun b => [b])
+  apply Bool.eq_iff_iff.mpr
+  simp [List.all_eq_true,List.mem_ofFn]
+
+end
+end OwfCommit.V19ResponderProofCell
+

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve the exact bytes of the inputs and logs in the verification record.
+lean/** -text !eol
+verification/** -text !eol
+*.pdf binary

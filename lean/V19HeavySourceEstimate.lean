@@ -1,3 +1,4 @@
+import V19RestoreProofChannel
 import V19HeavySourceRepairLaw
 import V19NativeGuessRepair
 import V19RetainedWorkspace
@@ -469,14 +470,15 @@ end
 
 end Layout
 
-/-- The only reported label is the number of repetitions. Ancillas
-are discarded after cleanup, while the main register remains available. -/
+/-- The only reported label is the number of repetitions. Decode the
+initialized sector exactly. If cleanup runs out of time outside that
+sector, output a fixed blank state and keep the same score. -/
 def estimator (G : V19PhysicalReadout.Dilation d) (pairs : ℕ) :
     Instrument (Option (Fin (2*(pairs+1)+1))) d :=
   let P : Projection _ := ⟨Layout.P G,Layout.P_adjoint G,Layout.P_squared G⟩
   let Q : Projection _ := ⟨Layout.Q G,Layout.Q_adjoint G,Layout.Q_squared G⟩
   RecorderMarginals.readout
-    (surround (OutputChannel.discard d (3*G.workspace)) (Layout.J G) (Layout.J_iso G)
+    (surround (V19RestoreProofChannel.channel (Layout.J G) (Layout.J_iso G)) (Layout.J G) (Layout.J_iso G)
       (workEstimator P Q pairs))
     fun h => some ⟨repetitions (2*(pairs+1)) true h,
       Nat.lt_succ_of_le (repetitions_le _ _ _)⟩
@@ -514,7 +516,7 @@ theorem estimator_unbiased (G : V19PhysicalReadout.Dilation d) (pairs : ℕ) (ρ
       OpeningHybrid.born (G.initᴴ * G.accept * G.init) ρ.density := by
   let P : Projection (d*(3*G.workspace)) := ⟨Layout.P G,Layout.P_adjoint G,Layout.P_squared G⟩
   let Q : Projection (d*(3*G.workspace)) := ⟨Layout.Q G,Layout.Q_adjoint G,Layout.Q_squared G⟩
-  let drop := OutputChannel.discard d (3*G.workspace)
+  let drop := V19RestoreProofChannel.channel (Layout.J G) (Layout.J_iso G)
   let read := fun h : Fin (2*(pairs+1)) → Bool =>
     some (⟨repetitions (2*(pairs+1)) true h,Nat.lt_succ_of_le (repetitions_le _ _ _)⟩ :
       Fin (2*(pairs+1)+1))

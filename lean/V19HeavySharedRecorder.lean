@@ -1,3 +1,4 @@
+import V19FiniteProofPadding
 import V19HeavyPrefixWorkspace
 import V19HeavyRetainedTrial
 import V19HeavyWorkspaceSender
@@ -24,7 +25,7 @@ variable (normal : (A I f).normal n = true) {Ω E : Type} [Fintype Ω] [Fintype 
   (positive : 1 ≤ n) (L : V19InstrumentReflection.Implementation C) (negate : Bool)
   (blank : Fin C.memory) (W : ℕ) [NeZero W]
 
-abbrev Context := Option (Σ i : Copy I f n, SourcePrefix I f C n normal i)
+abbrev Context := Option (Σ i : Copy I f n, ↥(V19FiniteProofPadding.source n (tree C (A I f) n (V19Abort.rule I.wire f) (V19FreshParent.sourceCut I.wire f n normal i))))
 
 def family : Context I f C n normal → Instrument (V19HeavyFreshTrial.Opened I f n) C.memory
   | none => V19TrialDilation.halt none C.memory
@@ -33,7 +34,7 @@ def family : Context I f C n normal → Instrument (V19HeavyFreshTrial.Opened I 
 local notation "F₀" => family I f C n normal factory positive L negate blank W
 
 def select (i : Copy I f n) (t : Transcript) (ctrl : C.Control) : Context I f C n normal :=
-  if h : (t,ctrl) ∈ tree C (A I f) n (V19Abort.rule I.wire f) (V19FreshParent.sourceCut I.wire f n normal i)
+  if h : (t,ctrl) ∈ V19FiniteProofPadding.source n (tree C (A I f) n (V19Abort.rule I.wire f) (V19FreshParent.sourceCut I.wire f n normal i))
   then some ⟨i,⟨(t,ctrl),h⟩⟩ else none
 
 def instrument (i : Copy I f n) (t : Transcript) (ctrl : C.Control) :=
@@ -56,7 +57,7 @@ theorem supported_law (i : Copy I f n) (t : Transcript) (c : C.Control)
       Quantum.law (V19HeavyPreparation.instrument I f C n normal factory positive L negate blank W i t c) ρ := by
   unfold instrument
   rw [atPrefix_law]
-  simp only [select,dite_eq_left reached,family]
+  simp only [select,dite_eq_left (V19FiniteProofPadding.mem_source (n := n) reached),family]
 
 /-- Use a single lifted sender for all copies, without choosing a reachable
 prefix. Every lookup acts on its actual memory dimension. -/

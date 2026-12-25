@@ -1,0 +1,107 @@
+import V19AfterProofChecked
+import V19AfterProofNative
+import V19CampaignProofReach
+import V19FinishProofNative
+
+/-! Finish a selected query using the public clock and the actual
+checked controller. Only reachable post-job coordinates are used. -/
+namespace OwfCommit.V19AfterProof
+
+open ClassicalInteraction
+open V19PublicKey (Index)
+open V19UniformSender (Program width memory)
+open V19TailProofCode (Point point)
+open V19FlowProofPlan (Plan)
+open V19RecordProofConcrete (parameters)
+open V19RecordProofNative (slice)
+open V19RecordProofSetup (rel)
+export V19AfterProofNative (live)
+export V19AfterProofReport (report_pull)
+export V19AfterProofChecked (final_of_tracks)
+open V19CHVPrefixExecution (Schedule Pick Coord Tape target)
+open V19CHVWireOracle (completeProgram)
+open V19SlotProofValid (start)
+export V19AfterProofSize (ticks limit ticks_code limit_code limit_poly pre_le post_le pre_length post_length)
+open V19AfterProofPad (pad_live)
+export V19AfterProofRun (dim jobs run stop length bounded serves jobs_serves)
+open V19ResponderProofLink (Live Final)
+open V19MarkedDecomposition (componentCopies)
+open V19SelectedSourceIH (copyStart)
+open scoped Classical
+noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 4500
+set_option backward.isDefEq.respectTransparency false
+attribute [local irreducible] V19Grid.schedule V19ResponderProofLink.Final
+  V19ResponderProofEmbed.route V19CHVSharedTerminal.checkedProgram V19MotionProof.Restricts
+  V19FinishProof.focus V19ResponderProofSubset.Tracks V19FinishProof.endpoint
+  V19CampaignProofTag.report
+
+variable {d : ℕ → ℕ} {F : NativeTargetHash.Family} {I : Index F} {f : FunctionFamily d}
+    {n : ℕ} (h : (V19Grid.schedule I.wire f).normal n = true) (sign : Bool) (a : ℕ)
+    (P : BitProtocol) (A : Program) (b k left right : ℕ)
+    (c : Fin ((V19Grid.schedule I.wire f).componentsPred n+1))
+    (j : Fin ((V19Grid.schedule I.wire f).repetitionsPred n+1))
+    {contexts : ℕ}
+
+local notation "S" => V19Grid.schedule I.wire f
+local notation "G" => parameters I f n h sign a P A
+local notation "X" => (((G).setup b).input b).native
+local notation "i" => componentCopies S n c j
+local notation "stage" => copyStart I.wire f n i
+local notation "entry" => start (p := width A n) rfl left right
+local notation "R₀" => rel G b (slice entry) stage
+local notation "bound" => V19Parameters.output n 0 + V19SourceExtraction.pivots n (d n) ≤ k
+
+open V19CampaignProofTag (report)
+open V19CampaignProofReach (tracks)
+open V19FinishProof (endpoint Works Scheme)
+open V19RecordProofSetup (installed)
+
+include h in
+theorem start_lt (idx : Fin ((S).copies.count n)) :
+    copyStart I.wire f n idx < (V19PublicTheorem.protocol I.wire f).rounds n := by
+  change idx.val * (S).copies.span n <
+    (if (S).normal n then (S).copies.count n * (S).copies.span n else 1)
+  rw [ite_eq_left h]
+  exact Nat.mul_lt_mul_of_pos_right idx.isLt (Nat.zero_lt_succ _)
+
+variable (ctx : PMF (Fin contexts)) (v : (Schedule (normal := h) c j ctx).Context)
+    (pick : Pick ((((parameters I f n h sign a P A).setup b).input b).native)) (τ : Tape n (d n)) (q : Point)
+    {z t : ℕ}
+
+local notation "label₀" => target (b := b) c j ctx v
+
+theorem final (E : Point → Plan (Option (Bits n)) (dim A n left right) k)
+    (short : (point q).length ≤ z) (fuel : A.gates.fuel n ≤ k) (cap : bound)
+    (last : ∀ x, (point x).length ≤ limit A I f n z →
+      Final R₀ (E x) t (endpoint G b c j ctx v.1 pick τ x label₀)) :
+    Final R₀ (run A I f n k left right i pick.site q E) (ticks I f n+t)
+      (report X c j ctx v (some (pick,τ,q))) := by
+  have pre := live h sign a P A b k left right c j v.1 pick q fuel cap
+  refine final_of_tracks G b c j ctx v pick τ q
+    (U := jobs A I f n k left right i pick.site q) (s := ticks I f n)
+    (t := t) (R := R₀) (stop E) (tracks G b entry stage stage pre) rfl ?_
+  rintro x ⟨hist,_,eq⟩
+  exact last x (V19AfterProofRun.length A I f n k left right i pick.site q short hist eq)
+
+local notation "Q₀" => installed G b
+
+theorem verified
+    (E : Point → Scheme (Bits n) (Q₀).padded (Q₀).estimates
+      (2^V19SourceExtraction.fingerprintBits (d n) b) (dim A n left right) k)
+    (short : (point q).length ≤ z) (fuel : A.gates.fuel n ≤ k) (cap : bound)
+    (duration : ∀ x, (point x).length ≤ limit A I f n z → (E x).time (Q₀).T = t)
+    (works : ∀ x, (point x).length ≤ limit A I f n z →
+      Works G b c j ctx v.1 pick τ x label₀ (slice entry) (E x)) :
+    Final R₀ (run A I f n k left right i pick.site q (fun x => (E x).plan pick))
+      (ticks I f n+t) (report X c j ctx v (some (pick,τ,q))) := by
+  refine final h sign a P A b k left right c j ctx v pick τ q _ short fuel cap ?_
+  intro x size
+  rw [← duration x size]
+  exact V19FinishProof.ready G b c j ctx v.1 pick τ x label₀ (slice entry) (E x)
+    stage (start_lt h i) (works x size)
+
+end
+end OwfCommit.V19AfterProof

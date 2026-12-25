@@ -1,0 +1,206 @@
+\section{Security definitions and hash families}
+\label{sec:preliminaries}
+
+The construction uses pairwise-independent hashing to extract randomness
+and target collision resistance (TCR) to prevent substitution of the first-phase string.
+
+\subsection{Notation and one-way functions}
+
+The security parameter is $n$. Logarithms are base two unless written
+$\ln$, and $[a]=\{1,\ldots,a\}$ for positive integers $a$. For finite
+nonempty $S$, $U_S$ denotes its uniform distribution and $x\leftarrow S$
+a draw from it. We abbreviate $U_{\bits^n}$ to $U_n$ and write
+$y\leftarrow\mathcal A(x)$ for the output of $\mathcal A$ on $x$.
+A function $\mu:\N\to\mathbb R_{\ge0}$ is negligible if
+$\mu(n)<1/p(n)$ eventually for every positive polynomial $p$.
+Quantum polynomial time (QPT) means uniform quantum computation in
+worst-case polynomial time.
+
+For classical distributions $X,Y$, we use the statistical (total variation) distance
+$\TV(X,Y)=\frac12\sum_z|\Pr[X=z]-\Pr[Y=z]|$ and collision probability
+$\CP(X)=\sum_x\Pr[X=x]^2$.
+
+\begin{definition}[Post-quantum one-way function]
+\label{def:owf}
+Let $f=\{f_n:\bits^n\to\bits^{d_f(n)}\}_{n\ge1}$ be a family
+computable by a deterministic polynomial-time algorithm, where $d_f$
+is polynomially bounded. For a QPT algorithm $\mathcal I$, consider
+the experiment
+\[
+ x\leftarrow\bits^n,\qquad x'\leftarrow\mathcal I(1^n,f_n(x)),
+\]
+and define its inversion probability by
+\[
+ \Inv_f(\mathcal I;n)=
+ \Pr\bigl[f_n(x')=f_n(x)\bigr].
+\]
+The probability is over the input and $\mathcal I$'s coins and
+measurements. The family is one-way against quantum adversaries if
+this probability is negligible for every QPT $\mathcal I$. An abort or an output outside
+$\bits^n$ counts as failure.
+\end{definition}
+
+\subsection{Commitment security against quantum adversaries}
+
+The trace distance between states $\rho,\sigma$ is
+$\frac12\norm{\rho-\sigma}_1$, where $\norm{\cdot}_1$ is the trace norm.
+An effect $0\le P\le I$ accepts $\rho$ with probability $\Tr(P\rho)$.
+We represent each branch by a subnormalized positive operator whose
+trace gives its probability.
+
+Honest parties and all messages are classical. An adversary may keep
+quantum memory. In a private simulation, coherent dilations store
+each classical message in orthogonal basis states of a separate register.
+Subsequent operations
+preserve the recorded blocks. Reversing the simulation can undo its
+own messages while preserving the verifier's record of the real interaction.
+
+Statistical guarantees include any reference initially independent of
+the honest party's fresh coins. In computational reductions a uniform
+QPT algorithm generates the initial state, reference, and preceding
+transcript. Subsequent operations leave the reference untouched.
+
+\paragraph{Circuit access.}
+The reversible evaluation $U_f\ket{x,z}=\ket{x,z\oplus f_n(x)}$ is
+self-adjoint. To control it, compute $f_n(x)$ in a fresh register,
+conditionally XOR it into the target, and clear the register with a
+second forward call. Given the adversary's uniform circuit description,
+the reduction can control and reverse its private dilations gate by
+gate. These operations exclude the external verifier and its transcript.
+
+A predicate on classical openings denotes its diagonal projector,
+restricted to the valid-opening space when specified.
+
+\begin{definition}[Statistical hiding]
+\label{def:hiding}
+Let $\rho^b_{RE}(n)$ be the state after an honest commitment to $b\in\bits$.
+Register $R$ holds the receiver's workspace, transcript, and abort flag,
+and $E$ its untouched reference. Both experiments start in the same state.
+The protocol is statistically hiding if some negligible $\varepsilon$
+satisfies, for every possibly unbounded $R^*$ and every allowed initial state,
+\[
+ \frac12\norm{\rho^0_{RE}(n)-\rho^1_{RE}(n)}_1\le\varepsilon(n).
+\]
+\end{definition}
+
+With fresh sender coins, this bound applies in each of polynomially
+many sessions, conditional on the preceding history, even when the
+receiver retains its state.
+
+We use Unruh's collapse-binding experiment~\cite{Unruh16} with a
+classical commitment transcript and uniform quantum adversaries.
+
+\begin{definition}[Collapse-binding]
+\label{def:collapse}
+Let $S^*$ be a QPT sender and $D$ a QPT distinguisher. For
+$\gamma\in\bits$, let $\mathsf{G}_\gamma(n)$ run as follows.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item After the honest receiver and $S^*$ generate a classical transcript
+$c$, the sender prepares message, opening, and private registers $B,W,Q$.
+\item The challenger checks the opening coherently and measures validity.
+On rejection it outputs $0$ and halts.
+\item If $\gamma=1$, it measures $B$ in the computational basis.
+\item It gives $B,W,Q,c$ to $D$ and outputs $D$'s bit.
+\end{enumerate}
+The protocol is collapse-binding if, for every such pair $(S^*,D)$,
+\[
+ \left|\Pr[\mathsf{G}_0(n)=1]-\Pr[\mathsf{G}_1(n)=1]\right|
+\]
+is negligible in $n$.
+\end{definition}
+
+The verifier keeps a copy of $c$ in both experiments, and the challenger
+leaves $W$ unmeasured.
+
+For the analysis, write the projector onto accepted openings to bit $b$ as
+\[
+ V_b(c)=\ket b\!\bra b_B\otimes
+       \ind{\text{the opening }W\text{ is accepted for }(c,b)},
+ \qquad V=V_0+V_1.
+\]
+The state $\rho$ before verification includes $c$. Both $V_b$ and the
+distinguisher's acceptance effect $E$ act within each transcript block.
+Put $\rho_{\mathrm{valid}}=V\rho V$. The signed difference
+$d=\Pr[\mathsf{G}_0(n)=1]-\Pr[\mathsf{G}_1(n)=1]$ is
+\begin{equation}
+ d=\Tr E\left(\rho_{\mathrm{valid}}
+       -V_0\rho_{\mathrm{valid}}V_0-V_1\rho_{\mathrm{valid}}V_1\right).
+ \label{eq:collapse-gap}
+\end{equation}
+The trace averages over $c$ and retains the probability of acceptance.
+Rejection contributes zero to the difference.
+
+The distinguisher's acceptance test gives a reflection that can change
+the opened bit~\cite[Claim~30]{DAS23}~\cite[Appendix~B]{DupuisEtAl26}.
+\begin{lemma}[Changing the opened bit]
+\label{lem:reflection}
+Let $\alpha=\Tr(V\rho)$. Then $|d|\le\alpha/2$. Dilate $E$ to a
+projector using a private register and set $\mathcal R=I-2E$.
+Check validity, measure the opened bit, and apply $\mathcal R$.
+The probability of then accepting the opposite bit is
+\[
+ p_{\rm tr}=\sum_{b=0}^1
+ \Tr\bigl(V_{1-b}\mathcal R V_b\rho V_b\mathcal R^\dagger V_{1-b}\bigr)
+ \ \ge\ \frac{4d^2}{\alpha},
+\]
+with the right side defined as zero when $\alpha=0$.
+\end{lemma}
+\begin{proof}
+Purify $\rho$ while leaving its reference untouched. Put $\psi_b=V_b\psi$,
+$a=\langle\psi_1,E\psi_0\rangle$, and $u_b=\norm{V_{1-b}\mathcal R\psi_b}$.
+Then $d=2\Re a$, $\alpha=\sum_b\norm{\psi_b}^2$, and $p_{\rm tr}=\sum_b u_b^2$.
+Since $\psi_0\perp\psi_1$ and $E$ is Hermitian, for each $b$ we have
+$2|a|=|\langle\psi_{1-b},\mathcal R\psi_b\rangle|\le\norm{\psi_{1-b}}u_b$.
+Adding the two bounds and applying Cauchy--Schwarz gives
+\[
+ 2|d|\le\norm{\psi_1}u_0+\norm{\psi_0}u_1\le\sqrt{\alpha p_{\rm tr}}.
+\]
+As $\mathcal R$ is unitary and each $V_{1-b}$ is a projection,
+$p_{\rm tr}\le\alpha$. Both claims follow, including when $\alpha=0$.
+\end{proof}
+
+Section~\ref{sec:compiler} applies this reflection to the final test
+of the repeated commitment.
+
+\subsection{Pairwise-independent hashing}
+
+Let $\mathcal H=\{h_s:\bits^u\to\bits^a\}_{s\in\mathcal S}$ be a hash
+family with a uniformly sampled seed $S\leftarrow\mathcal S$.
+The family is two-universal if, for all distinct $x,x'\in\bits^u$,
+\[
+ \Pr_{S\leftarrow\mathcal S}[h_S(x)=h_S(x')]\le2^{-a}.
+\]
+It is pairwise independent if, for all distinct $x,x'\in\bits^u$ and
+all $y,y'\in\bits^a$,
+\[
+ \Pr_{S\leftarrow\mathcal S}
+       [h_S(x)=y\ \land\ h_S(x')=y']=2^{-2a}.
+\]
+Pairwise independence implies two-universality.
+
+\begin{lemma}[Pairwise-independent affine Toeplitz hashing]\label{src:hashing}
+For $v,\alpha\ge1$, choose independent uniform bits
+$s_{1-v},\ldots,s_{\alpha-1}$ and $b\in\F_2^\alpha$. Index rows and
+columns from zero and put $T_{ij}=s_{i-j}$. The family
+$h_{s,b}(x)=Tx+b$ is pairwise independent and uses $v+2\alpha-1$
+seed bits. At $\alpha=0$ use the empty seed and empty output.
+Every bit string of the prescribed length is a legal seed.
+Independent unused seed bits preserve these guarantees.
+\end{lemma}
+\begin{proof}
+For $x\ne x'$ let $j$ be the least nonzero coordinate of $d=x-x'$.
+Row $i$ of $Td$ equals
+$s_{i-j}+\sum_{\ell>j}d_\ell s_{i-\ell}$.
+Condition on the seed bits outside the consecutive indices
+$-j,\ldots,\alpha-1-j$. In row order the remaining map is triangular
+with unit diagonal, hence $Td$ is uniform on $\F_2^\alpha$.
+The independent translation $b$ makes $Tx+b$ uniform even given $Td$.
+The two outputs are therefore jointly uniform. Matrix multiplication
+uses uniformly generated Boolean circuits and can be evaluated reversibly
+by retaining the seed and input. The empty-output case is immediate.
+\end{proof}
+
+Section~\ref{con:labels} pads the Toeplitz seed to form the private
+input to interactive hashing. Comparing candidate outputs requires only
+two-universality, while the one-bit mask uses pairwise independence.
+All seeds are fresh and independent of the honest receiver's challenges.

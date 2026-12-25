@@ -1,0 +1,181 @@
+\subsection{Recording first-phase strings at the root}
+\label{sec:parent-recording}
+\label{par:plan}
+
+The reduction builds $\mathcal L$ from strings returned by $\mathcal C_\omega$.
+As in Dupuis et al.~\cite[Algorithm~4]{DupuisEtAl26}, it estimates a success
+probability, records an outcome, and repairs the state. Only the proof uses
+$S_\omega$.
+
+Fix $\omega$ and write $\mathcal C=\mathcal C_\omega$. A successful reflection
+returns an $N$-bit string $\sigma$ and failure returns $\bot$. Let
+$U_{\mathcal C}$ dilate the circuit and $O_y$ project onto output $y$.
+Run the circuit, compare with $y$, and reverse to implement
+$\Pi_y=U_{\mathcal C}^\dagger O_y U_{\mathcal C}$, including for $\bot$.
+Each trial uses fresh workspace. Repair applies the observed outcome's
+projector to the same registers. The original continuation
+acts trivially on them.
+
+Fix the sender, distinguisher, and one copy. Use the circuits and effects of
+Construction~\ref{recsrc:raw-plan}. By~\eqref{eq:suffix-identity}, running
+$\mathcal H$ to finish the first-phase commitments, including the root mask,
+gives
+\begin{equation}
+ P_0=\mathcal H^*\left(\bigoplus_\omega P_\omega\right).
+ \label{par:score-identity}
+\end{equation}
+At the sources run the recorder of Theorem~\ref{recsrc:learner} with $U_W$
+and $P_0$. It stops after its last estimate, before the next call to $U_W$,
+with an expected loss of at most $\zeta_{\mathrm{leaf}}$ in guessing
+probability. Its records fix at most one candidate index per source.
+
+Now run $\mathcal H$ with fresh honest coins. Propagating the source sets
+through its transcript $\omega$ gives the candidate root outputs $S_{\rm
+root,\omega}$. Applying the public mask gives the candidate strings
+$S_\omega=p_1\oplus S_{\rm root,\omega}$.
+
+For any state and source sets fixed before $\mathcal H$,
+Lemma~\ref{stat:causal-count} gives
+\begin{equation}
+ \E|S_\omega|\le B_0.
+ \label{par:root-mean}
+\end{equation}
+Here $B_0=32$, and the expectation is over that interaction.
+
+Choose $N_*$ privately and uniformly from $\{0,\ldots,W-1\}$. At iteration $j$,
+estimate $P_\omega$. If $j=N_*$, return the state and the list $\mathcal L$ from
+earlier iterations. Otherwise finish the measurement and repair in $\mathcal
+A_\omega$, appending the string on success.
+
+The private history retains all outcomes, estimates, and auxiliary records. The
+list holds at most $W-1$ accepted strings and may contain repeats. Membership
+and hash images refer to the strings appearing in it.
+
+\begin{lemma}[Acceptance outside the root candidate set]
+\label{par:lookahead-identity}
+Run all $W$ iterations in a virtual process that ignores the stopping rule.
+Let $\mu_j$ be the unconditional probability that $\mathcal C_\omega$ returns
+a string outside $S_\omega$ after the estimate at $j$, and put
+$\bar\mu=W^{-1}\sum_{j=0}^{W-1}\mu_j$. For $q_{\mathrm{leaf}}$ in
+Theorem~\ref{recsrc:learner},
+\begin{equation}
+ \bar\mu\le q_{\mathrm{leaf}}+\eps_{\rm fin}.
+ \label{par:mu-bound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the state returned at the sources, $U_W$ simulates a fresh $\mathcal H$
+and runs $j$ root cycles for an independent uniform $j$. It then estimates
+$P_\omega$ and calls $\mathcal C_\omega$. At fixed $j$ this trial agrees
+with the virtual process, including earlier repairs and failures. Its chance
+of returning a string outside $S_\omega$ is $\mu_j$, averaging to $\bar\mu$.
+
+Let $\Phi$ be the tree formula of Corollary~\ref{stat:raw-cut}. Whenever a valid
+opening satisfies $\Phi(k_1,\ldots,k_r)$, its string belongs to $S_\omega$ by
+construction. By Theorem~\ref{recsrc:learner}, $\bar\mu$ is therefore at most
+$q_{\mathrm{leaf}}$ plus the probability of acceptance with
+$\Phi(\Pheavy_1,\ldots,\Pheavy_r)=0$. Each call fixes its first-phase opening
+before fresh second-phase coins, even after an earlier repair.
+Corollary~\ref{stat:raw-cut} thus bounds the latter probability by $\eps_{\rm
+fin}$.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\subsection{What the list covers and how much recording costs}
+
+To bound the chance that the next string is missing, count first occurrences. To
+bound the cost of recording, group the strings outside $S_\omega$ and compare
+this measurement with the actual one.
+
+\begin{theorem}[Recording a list of first-phase strings]
+\label{par:actual-list}
+Before receiving this copy's TCR key, the reduction produces a list $\mathcal L$
+of at most $W-1$ first-phase strings. On the state after its last estimate of
+$P_\omega$, a fresh call to $\mathcal C_\omega$ satisfies
+\begin{equation}
+ \Pr[\mathcal C_\omega\text{ accepts and returns }\sigma\notin \mathcal L]
+       \le\kappa:=B_0/W+\bar\mu.
+ \label{par:kappa}
+\end{equation}
+For estimation tolerance $\eta_p$, almost-projectivity error $\delta_p$, and
+repair cutoff $N_p$, put
+\begin{align}
+ a_{B_0}&=2\eta_p+2\left[(B_0+2)
+             (\delta_p+N_p^{-1})+4\sqrt{\delta_p}\right],
+ &e_p&=\eta_p+2\delta_p.
+ \label{par:parent-charge}
+\end{align}
+Compared with guessing immediately after the first-phase commitments at the
+sources, the expected loss in success probability is at most
+\begin{equation}
+ \zeta=\zeta_{\mathrm{leaf}}+(W-1)a_{B_0}+W\bar\mu+e_p.
+ \label{par:zeta}
+\end{equation}
+The bounds include all classical histories. For polynomial $W,N_p$ and
+inverse-polynomial estimator accuracies, the worst-case running time is
+polynomial.
+\end{theorem}
+
+\begin{proof}
+In the virtual process let $\mathcal L_j$ be the list before iteration $j$. Let
+$\mathsf{New}_j$ indicate acceptance outside $\mathcal L_j$, and $O_j$
+acceptance outside $S_\omega$. Each new string inside $S_\omega$ accounts for a
+distinct member, so on every path
+\begin{equation}
+ \sum_{j=0}^{W-1}\mathsf{New}_j
+       \le |S_\omega|+\sum_{j=0}^{W-1}O_j.
+ \label{par:distinct-count}
+\end{equation}
+At the uniform stopping iteration the chance that the next trial returns an
+unlisted string is $W^{-1}\sum_j\Pr[\mathsf{New}_j]$, including the empty list
+at $j=0$. Averaging~\eqref{par:distinct-count} and using~\eqref{par:root-mean}
+proves~\eqref{par:kappa}.
+
+For the loss bound at iteration $j$, first condition on the classical history
+before estimation. This fixes $S_\omega$. Keep each outcome in
+$S_\omega\cup\{\bot\}$ separate and group the others. The grouped measurement
+has at most $|S_\omega|+2$ outcomes on this history.
+Lemma~\ref{recsrc:repair-interface} applies with the same estimator and cutoff
+even if the grouped projector is inefficient.
+
+For the saved estimate and observed $y$, repair uses the partition only
+through $\Pi_y\otimes\ket0\!\bra0_J$ for a fresh register
+$J$~\cite[Section~4.3]{CMSZ22}. Both partitions use the same other projector
+and cutoff. On a candidate string or failure they therefore give the same
+subnormalized state and repair. Averaging over the histories,
+the other outcomes have probability $\mu_j$ after estimation. As
+$0\le P_\omega\le I$, they contribute at most $\mu_j$ to either guessing
+probability. The actual repairs thus cost at most $\mu_j$ more.
+
+The virtual process retains every outcome, so the marginal distribution of
+$S_\omega$ at iteration $j$ is still the one in~\eqref{par:root-mean}.
+Since $b_K$ in~\eqref{recsrc:repair-failure} is affine and increasing in $K$,
+$\E b_{|S_\omega|+2}\le b_{B_0+2}$. Thus $a_{B_0}$ bounds the expected loss
+for the grouped measurement. Restricting these nonnegative bounds to histories
+where the actual cycle runs can only decrease their total weight.
+
+At most $W-1$ full cycles run. Summing the probabilities that they return a
+string outside $S_\omega$ costs at most
+$W\bar\mu$, the sum over all virtual iterations. Only the final root estimate
+costs an extra $e_p$. The last source estimate is already included in
+$\zeta_{\mathrm{leaf}}$, and~\eqref{par:score-identity} shows that $\mathcal H$
+preserves expected guessing success between stages. This gives~\eqref{par:zeta}.
+
+The actual procedure uses only the observed outcome's projector, and the
+cutoffs in Construction~\ref{recsrc:raw-plan} give worst-case polynomial time.
+\end{proof}
+
+Combining~\eqref{recsrc:miss-bound} and~\eqref{par:mu-bound} gives
+\begin{equation}
+ \bar\mu\le
+ \frac{\bar r r}{T}+T p_{\mathrm{pair}}+\eps_{\rm fin}.
+ \label{par:finite-mu}
+\end{equation}
+Here $p_{\mathrm{pair}}$ uses $U_W$ in~\eqref{recsrc:pair-probability}. For
+fixed inverse-polynomial $\tau>0$ and $R\ge2C_{\rm ext}\Lambda Mq^2/\tau^2$,
+Corollary~\ref{src:record-inversion} gives $p_{\mathrm{pair}}<\tau$ for all
+sufficiently large lengths under one-wayness. The reduction can now choose
+its target before receiving the key. Sampling one of $W$ padded list
+positions selects each listed string with probability at least $1/W$,
+as required in Theorem~\ref{cmp:stopped}.

@@ -1,0 +1,17 @@
+test_omitted_module (test_kernel.DependencyAudit.test_omitted_module) ... ok
+test_private_gap (test_kernel.DependencyAudit.test_private_gap) ... ok
+test_project_axiom (test_kernel.DependencyAudit.test_project_axiom) ... ok
+test_transitive_axiom (test_kernel.DependencyAudit.test_transitive_axiom) ... ok
+test_unsafe (test_kernel.DependencyAudit.test_unsafe) ... ok
+test_valid (test_kernel.DependencyAudit.test_valid) ... ok
+test_digest_tracks_proofs_and_checks (test_verify.Manifest.test_digest_tracks_proofs_and_checks) ... ok
+test_invalid_roots (test_verify.Manifest.test_invalid_roots) ... ok
+test_invalid_reports (test_verify.Reports.test_invalid_reports) ... ok
+test_invalid_requests (test_verify.Reports.test_invalid_requests) ... ok
+test_module_count (test_verify.Reports.test_module_count) ... ok
+test_valid_reports (test_verify.Reports.test_valid_reports) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 29.190s
+
+OK

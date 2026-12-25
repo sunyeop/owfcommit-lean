@@ -1,4 +1,5 @@
 import InstrumentComposition
+import V19SlotProofUnitary
 import V19ReadInstrument
 import V19SourceAbort
 
@@ -54,12 +55,13 @@ def halt (x : X) (d : ℕ) : Instrument X d where
 abbrev init (I : Instrument X d) :=
   InstrumentDilation.zeroEmbedding d (InstrumentDilation.blank I)
 
-/-- The algebraic forward unitary of the actual finite Kraus program. -/
-abbrev forward (I : Instrument X d) := InstrumentDilation.unitary I
+/-- Swap the blank and recorded subspaces and fix their common orthogonal complement.
+The choice is explicit because the repair loop also acts on a nonblank register. -/
+abbrev forward (I : Instrument X d) := V19SlotProofUnitary.unitary I
 
 theorem forward_initialized (I : Instrument X d) :
     (forward I : Operator (d * InstrumentDilation.workspace I)) * init I =
-      InstrumentDilation.embed I := InstrumentDilation.unitary_initialized I
+      InstrumentDilation.embed I := V19SlotProofUnitary.unitary_initialized I
 
 /-- The inverse returns to the same initialized subspace before the word
 is measured or reset. -/

@@ -1,0 +1,488 @@
+\section{Statistical properties of the two-phase tree}
+\label{stat:section}
+
+For some threshold choice, each phase produces a nearly uniform root
+output given the receiver's view (Theorem~\ref{stat:hiding}). For binding, we count
+the first-phase root outputs compatible with a few prescribed source
+outputs (Lemma~\ref{stat:causal-count}). If the leaves opening to
+heavy values fail the tree's recursive threshold condition, the second
+phase is unlikely to admit two distinct root outputs (Lemma~\ref{stat:all-support}).
+Several witnesses may open a single output.
+
+We weight branches by their probabilities in the full experiment.
+Aborts contribute zero to candidate counts, opening-set sizes, and
+collision quantities. For a classical output $X$ and transcript $V$,
+write $\CP^{1/2}(X)=\sqrt{\CP(X)}$ and average
+$\sqrt{\CP(X\mid V=v)}$ over $v\leftarrow V$~\cite[Definition~6.3]{HaitnerEtAl09}.
+For the subdistribution of completed executions this gives
+\[
+ \CP^{1/2}(X\mid V)=
+ \sum_{v\text{ completed}}\sqrt{\sum_x\Pr[X=x,V=v]^2}.
+\]
+
+
+\Needspace{10\baselineskip}
+\subsection{Extraction and density of hash labels}
+
+\begin{lemma}[Seeded extraction and label density]\label{stat:seeded}
+Let $(X,V)$ describe completed executions and $S$ be a fresh uniform
+seed for a pairwise-independent hash with $\alpha$ output bits and
+$q$-bit labels. Put $A=\CP^{1/2}(X\mid V)$ and let $(V,U_q)$ have
+the same $V$ marginal with $U_q$ independent. Then
+\begin{align}
+ A\le2^{-(\alpha+3)/2}
+ &\ \Longrightarrow\
+ \CP^{1/2}((S,h_S(X))\mid V)\le2^{-(q-1)/2},
+ \label{stat:hash-mrc}\\
+ \TV((V,S,h_S(X)),(V,U_q))
+ &\le \tfrac12\sqrt{2^\alpha-1}\,A .
+ \label{stat:averaged-lhl}
+\end{align}
+The distance bound includes any quantum state independent of $(X,S)$
+given $V$. For fixed $B$, the labels $(s,h_s(x))$ over all seeds $s$
+and $x\in B$ have density at most $2^{-\alpha}|B|$.
+\end{lemma}
+\begin{proof}
+Write $p_v(x)=\Pr[X=x,V=v]$, $m_v=\sum_xp_v(x)$ and
+$a_v^2=\sum_x p_v(x)^2$. Let $r_v$ be the vector of joint
+probabilities of $V=v$ and the seeded hash label.
+Pairwise independence gives
+\[
+ \|r_v-m_v U_q\|_2^2=\|r_v\|_2^2-2^{-q}m_v^2
+     =2^{-q}(2^\alpha-1)a_v^2 .
+\]
+Since $\sum_v m_v\le1$ and $\sum_v a_v=A$, the triangle inequality yields
+$\sum_v\|r_v\|_2\le2^{-q/2}(1+2^{\alpha/2}A)$, proving
+\eqref{stat:hash-mrc} since $1+2^{-3/2}<\sqrt2$.
+Cauchy--Schwarz gives
+$\tfrac12\sum_v\|r_v-m_vU_q\|_1\le\tfrac12\sqrt{2^\alpha-1}\,A$.
+Appending the conditional quantum state is a channel controlled by $V$.
+For the density bound, each seed contributes at most $|B|$ distinct values.
+\end{proof}
+
+Fix a set $\Gamma\subseteq\{0,1\}^q$ of density $\rho$ before starting
+$\mathsf{IH}_{q,k'}$. With an honest receiver and any sender, the public
+bijection $C$ satisfies
+\begin{align}
+ \E|C^{-1}(\Gamma)|
+ &<24+2^{k'+1}\rho, \label{stat:ih-count}\\
+ \Pr[|C^{-1}(\Gamma)|\ge2]
+ &\le\min\{1,c_{\rm IH}q^4\sqrt{2^{k'}\rho}\}.
+ \label{stat:ih-two}
+\end{align}
+Here $c_{\rm IH}\ge1$ is absolute. The first inequality follows from
+the bound $\max\{24,2^{k'+1}\rho\}$ in~\cite[Lemma~6.10]{HaitnerEtAl09}
+and the second from~\cite[Lemma~3.7]{HaitnerEtAl09}. Both depend only
+on the classical transcript. From any conditional sender/reference
+state, an unbounded classical sender can reproduce the quantum sender's
+message probabilities at every history, so the same bounds hold.
+
+The hiding bound of~\cite[Lemma~6.9]{HaitnerEtAl09} is
+\begin{equation}\label{stat:ih-mrc}
+ \CP^{1/2}(d\mid V,W)
+ \le 2^{(q-k')/2}\CP^{1/2}(Z\mid W),
+\end{equation}
+where $Z$ is the sender's input label, $d$ its private output index,
+$W$ the receiver's prior classical information, and $V$ its new view.
+A uniform label independent of $W$ gives an exactly uniform output
+given the transcript~\cite[Lemma~3.5]{HaitnerEtAl09}. We account for
+quantum memory in~\eqref{stat:factorization}.
+
+\subsection{Choosing the thresholds}
+
+Phase one uses entropy in the function value. Phase two uses the
+entropy left in the preimage after that value is revealed. We choose
+one set of inputs for each phase so that together they cover the domain.
+The next lemma chooses thresholds for which their overlap reaches
+constant probability at level $L$.
+
+\begin{lemma}[Amplifying overlap across tree levels]\label{stat:grid}
+For every function $f_n$, some choice of $t,\beta_1,\ldots,\beta_L$ in
+the public grid gives two sets $\Gamma_{1,j},\Gamma_{2,j}$ that cover
+the input space at each level $0\le j\le L$. Under independent uniform
+source inputs,
+\[
+ \Pr[\Gamma_{1,j}\cap\Gamma_{2,j}]
+ \ge\min\{2^j/n,\delta\}.
+\]
+In particular their level-$L$ intersection has probability at least $\delta$.
+\end{lemma}
+\begin{proof}
+Use the dyadic partition of~\cite[Lemma~6.13]{HaitnerEtAl09}.
+Put $p_y=\Pr[f_n(U_n)=y]$. The sets
+\[
+ A_1=\{y:p_y\ge1/2\},\qquad
+ A_t=\{y:2^{-t}\le p_y<2^{-t+1}\}\quad(2\le t\le n)
+\]
+partition the image. Choose a bucket of probability at least $1/n$,
+write $t$ for its index, and put
+\[
+ \Gamma_{1,0}=\{x:p_{f_n(x)}<2^{-t+1}\},\qquad
+ \Gamma_{2,0}=\{x:p_{f_n(x)}\ge2^{-t}\},
+\]
+with $\Gamma_{1,0}$ the whole domain when $t=1$. These sets cover
+the domain and their intersection has mass at least $1/n$.
+
+For the induction step take seven independent inputs from the preceding
+level and put $a=\Pr[\Gamma_2^c]$, $c=\Pr[\Gamma_1\cap\Gamma_2]$.
+The count of inputs outside $\Gamma_2$ never exceeds the count in
+$\Gamma_1$. The threshold sets
+$\Gamma'_1=\{\#\Gamma_1\ge j+1\}$ and
+$\Gamma'_2=\{\#\Gamma_2\ge 7-j\}$ therefore cover the product for
+every $0\le j\le6$. Their overlap is the difference of the two binomial
+cumulative probabilities at $j$. Differentiating that cumulative
+probability with respect to its parameter gives the overlap as
+\[
+  7\int_a^{a+c} B_{6,j}(u)\,du,\qquad
+  B_{m,j}(u)=\binom mj u^j(1-u)^{m-j}.
+\]
+Take $h=\min\{c,\delta/2\}$ and choose $j$ so the midpoint $a+h/2$
+lies in $I_j=[j/7,(j+1)/7]$. One half of $[a,a+h]$ lies in $I_j$,
+since $h\le1/28<1/7$. The other lies in $I_j$ enlarged by $1/56$
+on either side and clipped to $[0,1]$. On each interval $B_{6,j}$ takes
+its minimum at an endpoint by unimodality. Substitution for $j=0,1,2,3$
+and reflection for $j=4,5,6$ give minima over all $j$ of $34560/7^6>7/24$
+on the original intervals and $15\cdot25^2\cdot31^4/56^6>7/25$ on the
+enlarged ones. Thus the overlap is at least
+$7h(7/24+7/25)/2\ge 2h=\min\{2c,\delta\}$.
+Iterating from overlap at least $1/n$ proves the claim.
+\end{proof}
+
+Seven is the smallest arity for this uniform doubling guarantee. For
+arity $m\le6$ take $a=(1-c)/2$ and let $c$ decrease to zero.
+By the binomial derivative formula the largest overlap, divided by $c$,
+converges to
+$m\binom{m-1}{\lfloor(m-1)/2\rfloor}2^{1-m}\le15/8<2$.
+
+\subsection{Statistical hiding of the tree}
+
+The receiver may carry quantum memory across children. We first show
+how their collision bounds combine.
+
+\begin{lemma}[A product bound for interleaved commitments]
+\label{stat:product}
+Consider finitely many honest classical protocols with independent
+private inputs and tapes. Each sender uses only its input, tape, and
+local transcript. Suppose that in protocol $i$ alone, against any
+receiver, the private output given the transcript has $\CP^{1/2}$ at
+most $a_i$. A receiver whose initial quantum state and reference are
+independent of these inputs and tapes may interleave sessions in any
+order their rules allow. The tuple of private outputs given the full
+transcript then has $\CP^{1/2}$ at most $\prod_i a_i$.
+\end{lemma}
+\begin{proof}
+Let $X_i$ be sender $i$'s input and tape, with joint prior
+$\prod_i p_i(x_i)$. For a global transcript $t$, let $t_i$ be its
+projection onto session $i$ and $w_i(t_i\mid x_i)$ the product of the
+sender's message likelihoods there. The receiver/reference state at
+$(x,t)$ factors as
+\begin{equation}\label{stat:factorization}
+ \rho_{x,t,QE}
+   =\left(\prod_i p_i(x_i)w_i(t_i\mid x_i)\right)
+       \mathcal K_t(\rho_{QE}).
+\end{equation}
+Fixing $t$ specifies the classical inputs and outputs of every receiver
+instrument. Their composition $\mathcal K_t$ is independent of the
+senders' inputs and tapes, even after summing over unobserved receiver
+outcomes. Given any $t$ of positive probability, the posterior on
+inputs and tapes is therefore a product of local posteriors and is
+independent of the receiver/reference state.
+
+At a terminal local history $h_i$, write $r_i(h_i)$ for the square root
+of the private output's conditional collision probability, or zero on
+abort. At any history let $V_i(h_i)$ be the supremum of the expected
+terminal $r_i$ over receiver continuations. This quantity need not be
+efficiently computable. Initially $V_i\le a_i$, and at termination
+$V_i=r_i$.
+
+The product $\prod_i V_i(t_i)$ is a nonnegative supermartingale.
+Given the global history, \eqref{stat:factorization} gives the next
+honest message its local conditional distribution. A receiver action,
+even one chosen using quantum memory, is a valid randomized continuation
+and cannot increase $V_i$ in expectation. The other factors stay fixed,
+and global abort sets the payoff to zero. At termination the posterior
+factors, so the product equals the square root of the joint output's
+conditional collision probability. Taking expectations proves the bound.
+\end{proof}
+
+\begin{lemma}[Collision bounds at a node]
+\label{stat:weak-hiding}
+Choose the thresholds from Lemma~\ref{stat:grid}. For input uniform on
+$\Gamma_{1,j}$, the $k_j$-bit first-phase output given the receiver's
+transcript satisfies $\CP^{1/2}\le2^{-(k_j-1)/2}$. For input uniform on
+$\Gamma_{2,j}$ the same bound holds in phase two after every complete
+valid first opening in its support, for every receiver continuation.
+The receiver and reference may start in any joint state independent of
+the honest inputs and tapes.
+\end{lemma}
+\begin{proof}
+We induct from the sources, following~\cite[Lemma~6.13]{HaitnerEtAl09}.
+
+At a source, each of the two covering sets has mass at least $1/n$. If $a_1>0$, then
+\[
+ \CP(f_n(U_{\Gamma_{1,0}}))
+ \le n2^{-t+1}\le2^{-(a_1+3)}.
+\]
+The last inequality follows from $d_1=2L+4$, so
+Lemma~\ref{stat:seeded} and~\eqref{stat:ih-mrc} give the first-phase bound.
+If $a_1=0$, the full label is exactly uniform.
+
+A complete first opening fixes $y$ and has the same likelihood for each
+of its preimages. Thus $x$ is uniform on the fiber, which on $\Gamma_{2,0}$
+has at least $2^{n-t}$ points. If $a_2>0$, then $d_2\ge3$ meets the
+extraction premise. If $a_2=0$, the input label and hence the private
+output are uniform.
+
+At a parent with child output length $k'$ and threshold $v$, condition
+on which children belong to the covering set for this phase. Their
+inputs and tapes remain independent. Selected children satisfy the
+induction bound and the others have $\CP^{1/2}\le1$. The schedule
+respects each child's local rules, so Lemma~\ref{stat:product} bounds
+the first-phase output tuple by $2^{-(v+1)(k'-1)/2}$. Averaging over
+membership patterns preserves this bound by convexity of the Euclidean norm.
+
+In phase two, the complete first opening fixes the child openings,
+their outputs, and the parent seed. The remaining parent transcript has
+the same likelihood for all compatible secrets. Thus the posterior
+still factors by~\eqref{stat:factorization}, even given the membership
+pattern. Apply the induction hypothesis after each selected child's
+first opening and Lemma~\ref{stat:product} to bound the second tuple
+by $2^{-(D-v)(k'-1)/2}$. In either phase the three-bit slack in the
+parent hash length permits extraction. Interactive hashing then gives
+the claimed $2^{-(k_j-1)/2}$.
+\end{proof}
+
+\begin{theorem}[Statistical hiding for a threshold choice]
+\label{stat:hiding}
+For every $f_n$, some threshold choice hides in both phases against any
+quantum receiver using classical messages. In each phase the root
+output and receiver's view before masking have trace distance at most
+\[
+ \eps_h(n)=e^{-\delta^2 N/32}+2^{-3N/2}
+\]
+from the same view with an independent uniform $N$-bit output on
+completed branches. Both states retain the abort flag and all branch
+probabilities. The second-phase view includes the complete first
+opening, averaged with its original probability. Changing the masked
+message thus costs at most $2\eps_h(n)$ in trace distance in either phase.
+\end{theorem}
+\begin{proof}
+Choose the earlier grid coordinates from Lemma~\ref{stat:grid}, put
+$p=\Pr[\Gamma_{1,L}]$, and choose
+\[
+ \beta=\lfloor N(p-\delta/2)\rfloor .
+\]
+Since $\delta\le p\le1$, this is one of the public final thresholds.
+The second covering set $\Gamma_{2,L}$ has probability at least
+$1-p+\delta$.
+Put
+\[
+ \gamma_1=\lceil(p-\delta/8)N\rceil,\qquad
+ \gamma_2=\lceil(1-p+7\delta/8)N\rceil .
+\]
+For phase $e\in\{1,2\}$, let $G_e$ be the event that at least
+$\gamma_e$ children have inputs in $\Gamma_{e,L}$. Hoeffding's inequality
+gives $\Pr[\neg G_e]\le e^{-\delta^2N/32}$.
+Condition on $G_e$. Apply Lemma~\ref{stat:product} given each membership
+pattern and average. For the child output tuple $X$ and the preceding
+classical view $V$, we obtain
+\[
+ \CP^{1/2}(X\mid V)\le2^{-\gamma_e(k-1)/2}.
+\]
+In phase two this holds after each complete first opening in the
+conditional support, hence also on average.
+
+The root hash lengths satisfy
+\[
+ \gamma_1(k-1)-\alpha_1\ge\delta Nk/24-N,\qquad
+ \gamma_2(k-1)-\alpha_2\ge\delta Nk/24-k-N.
+\]
+Both lower bounds are at least $3N$, because $\delta k\ge120$ and
+$k\le n\le N$. Lemma~\ref{stat:seeded} therefore bounds the
+distance between the real root label and an independent uniform label,
+with the same preceding view, by
+\[
+ \eta_e\le\frac12\,
+    2^{-(\gamma_e(k-1)-\alpha_e)/2}
+ \le\frac12\,2^{-3N/2}.
+\]
+By~\eqref{stat:factorization}, the receiver and reference are independent
+of the inputs given $V$, so appending their state preserves the bound.
+Append identical abort branches and run interactive hashing at the root.
+Contractivity bounds the resulting trace distance by $\eta_e$.
+
+Call the resulting states $\rho$ and $\widetilde\rho$, for real and
+uniform labels respectively. Let $\mathcal U$ replace the root output
+on completed branches by an independent uniform $N$-bit string,
+preserving the receiver/reference marginal and abort branches.
+Interactive hashing on a uniform label gives
+$\mathcal U(\widetilde\rho)=\widetilde\rho$. Thus
+\[
+ \frac12\|\rho-\mathcal U(\rho)\|_1
+ \le\frac12\|\rho-\widetilde\rho\|_1
+      +\frac12\|\mathcal U(\widetilde\rho)-\mathcal U(\rho)\|_1
+ \le2\eta_e\le2^{-3N/2}.
+\]
+Thus the comparison state preserves the receiver's actual marginal,
+even when changing the input label changes the transcript. Removing the conditioning on $G_e$
+adds at most $\Pr[\neg G_e]$ by linearity of $\mathcal U$. The total
+is $\eps_h(n)$, averaged in phase two over the original distribution
+of first openings. A uniform root output gives identical masked states
+for either message, so the triangle inequality gives $2\eps_h(n)$.
+\end{proof}
+
+\subsection{Counting first-phase root outputs}
+
+Fix an honest receiver and a malicious sender. We use the same count
+in both phases. At a parent of arity $m$, allow $J$ choices of $w$
+unrestricted children, fixed before their commitments. For each choice,
+the remaining children must output from lists whose expected sizes are
+at most $32$ given every preceding history and conditional sender/reference state.
+An unrestricted child has at most $2^{k'}$ outputs, where $k'$ is the
+child output length. The children finish in sequence, so iterated
+expectation bounds the expected number of allowed tuples for each
+choice by $32^{m-w}2^{wk'}$. Once the children finish, the lists are
+fixed before the parent's first challenge. By Lemma~\ref{stat:seeded}, the
+density $\rho$ of the resulting labels, over all seeds, satisfies
+\begin{equation}\label{stat:list-density}
+ \E\rho\le J32^{m-w}2^{wk'-\alpha}.
+\end{equation}
+At an internal node both phases use $\alpha=(w+1)(k'-1)-3$ for the
+respective choice of $w$ below. The output has $k_j=k'-37$ bits.
+By~\eqref{stat:ih-count}, the expected size of the parent list is less
+than $24+2^{3-4w}J\le32$ whenever $J\le\binom7w\le 2^{4w}$.
+This bound holds after every history at the start of the subtree.
+
+\begin{lemma}[Expected number of candidate outputs at the root]
+\label{stat:causal-count}
+Set $B_0=32$. After the sources finish their first commitments, fix at
+most two indices per source using the preceding classical history and
+private recording outcomes. At a parent, allow child tuples with at
+most its threshold number of entries outside the child sets. Include
+each index whose label can be formed from such a tuple and some seed.
+Let $S_{\rm native}$ contain the resulting unmasked root outputs and
+$S_\sigma$ the corresponding committed strings. For every history
+at the time the source sets are fixed and every conditional quantum state,
+\[
+ \E|S_{\rm native}|<25\le B_0,\qquad
+ \E|S_\sigma|\le B_0,\qquad
+ S_\sigma=p_1\oplus S_{\rm native}.
+\]
+The expectations average over the remaining internal and root
+commitments, even when the sender chooses the mask adaptively.
+\end{lemma}
+\begin{proof}
+The source lists have size at most two. At a parent with threshold $v$,
+allow each of the $\binom mv$ choices of $w=v$ unrestricted positions.
+Starting after the source commitments and applying the internal bound
+in postorder gives mean list size at most $32$ at every child of the root.
+For the root label density $\rho_1$, use $\binom N\beta\le2^N$
+in~\eqref{stat:list-density} to get
+\begin{equation}\label{stat:root-density-first}
+ \E\rho_1\le
+ 2^{-\alpha_1}2^N32^{N-\beta}2^{\beta k}
+ \le2^{6N+1-\delta Nk/3}.
+\end{equation}
+The root's IH output length is $N$, so~\eqref{stat:ih-count} yields
+\[
+ \E|S_{\rm native}|
+ <24+2^{7N+2-\delta Nk/3}<25 ,
+\]
+since $\delta k\ge120$. XOR with any mask preserves the set size.
+\end{proof}
+
+\subsection{When the second-phase output is unique}
+
+A function value with few preimages restricts the labels its source
+can open. We track this restriction up the tree.
+Section~\ref{src:section} handles values with many preimages using
+one-wayness.
+
+\begin{lemma}[Probability of two distinct valid root outputs]
+\label{stat:all-support}
+Set the auxiliary parameter
+\[
+ \Delta_3=d_2+k_0+2=O(\log n).
+\]
+A revealed source value $y$ is \emph{light} if
+$|f_n^{-1}(y)|<2^{n-t-\Delta_3}$ and \emph{heavy} otherwise.
+At a source $v$, let $B_v$ contain the first-phase openings with a
+light value. At a parent $v$, an opening belongs to $B_v$ if more than
+the threshold number of child openings belong to their respective sets.
+
+Fix a valid complete first-phase opening in $B_{\rm root}$, any
+conditional joint quantum state of the sender and reference, and any
+subsequent sender strategy. The probability that the second-phase
+transcript admits openings to two distinct root outputs is at most
+\[
+ \eps_{\rm fin}(n)=
+ \min\left\{1,\ c_{\rm IH}q_{\mathrm{root}}^4
+       2^{(6N+1-k-\delta Nk/3)/2}\right\}
+ =2^{-\Omega(N\log n)} .
+\]
+This probability uses fresh receiver coins and includes adaptive
+aborts. It counts every output with a valid witness.
+\end{lemma}
+\begin{proof}
+Fix a light source value $y$ in the complete first-phase opening, and let
+$O_0$ be the full set of outputs admitted by its public second-phase
+opening relation. The labels obtained from $f_n^{-1}(y)$
+over all seeds form a fixed set of density at most
+$|f_n^{-1}(y)|2^{-a_2}\le2^{\Delta_2-\Delta_3}$.
+The expected-count bound~\eqref{stat:ih-count} gives
+\[
+ \E|O_0|<24+2^{k_0+1+\Delta_2-\Delta_3}
+          \le24+\tfrac12<25<32.
+\]
+The fixed set precedes the source challenges, so the bound holds after
+every preceding history for every conditional sender/reference state.
+If $a_2=0$, then $n-t\le d_2<\Delta_3$ and a light fiber must be
+empty, giving $O_0=\varnothing$.
+
+At a parent of arity $m$ and threshold $v$, a first opening in its set
+identifies at least $v+1$ children in their respective sets.
+Keep the first $v+1$ of these and allow all outputs at the other
+$w=m-v-1$ positions. This is one choice of unrestricted positions.
+At internal nodes $\alpha_2=(w+1)(k'-1)-3$, so the same internal bound
+propagates the mean of $32$ from the light sources. At the root
+$B_{\rm root}$ is empty if $\beta=N$. Otherwise~\eqref{stat:list-density}
+with $J=1$ bounds the density $\rho_2$ of valid root labels by
+\begin{equation}\label{stat:root-density-second}
+ \E\rho_2\le
+ 2^{-\alpha_2}32^{\beta+1}2^{k(N-\beta-1)}
+ \le2^{5N+1-k-\delta Nk/3}.
+\end{equation}
+Let $O_{\rm root}$ be the set of valid second-phase root outputs.
+Conditioning on the child transcripts fixes the label set. Applying
+\eqref{stat:ih-two} and then Jensen's inequality gives
+\[
+ \Pr[|O_{\rm root}|\ge2]
+ \le c_{\rm IH}q_{\mathrm{root}}^4\E\sqrt{2^N\rho_2}
+ \le c_{\rm IH}q_{\mathrm{root}}^4
+       2^{(6N+1-k-\delta Nk/3)/2}.
+\]
+Truncate at one. The asymptotic bound follows from $k=\Theta(\log n)$,
+$N\ge n$, and $q_{\mathrm{root}}=Q(Nk)$ polynomially bounded.
+\end{proof}
+
+\begin{corollary}[Heavy sources in openings to opposite bits]\label{stat:raw-cut}
+In branch~2, let $\Pheavy_i$ indicate that the first-phase opening at
+source $i$ reveals a heavy value. Define $\Phi$ recursively by requiring
+at least $m-v$ children to satisfy their formulas at a parent of arity
+$m$ and threshold $v$. The probability that
+$\Phi(\Pheavy_1,\ldots,\Pheavy_r)=0$ and the second-phase transcript
+admits valid openings to both bits is at most $\eps_{\rm fin}$. Each
+valid opening supplies a preimage of every revealed source value.
+\end{corollary}
+\begin{proof}
+For a valid first opening, $\Phi$ fails exactly on $B_{\rm root}$.
+Openings to opposite bits under the same mask $p_2$ require distinct
+root outputs. Lemma~\ref{stat:all-support} bounds this event for each
+such first opening before the fresh second-phase challenges. Averaging
+gives the claim. Verification checks $f_n(x_i)=y_i$ at every source
+(Section~\ref{con:native}).
+\end{proof}
+
+It remains to handle openings whose heavy leaves satisfy $\Phi$.
+We next ask what the reduction must measure to learn which index
+a leaf opening uses.

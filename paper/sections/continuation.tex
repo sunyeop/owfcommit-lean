@@ -1,0 +1,17 @@
+To measure the cost of recording, choose one of the two collapse-binding
+games uniformly. On a valid opening, guess $\mathsf G_0$ if the
+distinguisher outputs 1 and $\mathsf G_1$ otherwise. On rejection,
+guess uniformly. For signed gap $d$ in~\eqref{eq:collapse-gap}, the
+chance of guessing correctly is $\operatorname{val}_P=1/2+d/2$.
+
+At public history $h$, let $P_h$ be the effect for a correct guess when the
+original protocol continues from $h$. Its success probability on $\rho$ is
+$\Tr(P_h\rho)$. If the next original step has branches $\mathcal A_{h,h'}$, then
+\begin{equation}
+ P_h=\sum_{h'}\mathcal A_{h,h'}^*(P_{h'}).
+ \label{eq:suffix-identity}
+\end{equation}
+This identity holds on states disturbed by recording. The original test uses
+fresh work registers and acts trivially on the recorder's saved data. Since
+$\operatorname{val}_P=1/2+d/2$, a loss of at most $\zeta$ in guessing
+probability costs at most $2\zeta$ in the signed gap.

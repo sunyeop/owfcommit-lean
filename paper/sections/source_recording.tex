@@ -1,0 +1,378 @@
+\Needspace{7\baselineskip}
+\section{Recording collision targets before key generation}
+\label{recsrc:section}
+
+Before receiving the TCR key, the reduction records private outputs and
+fingerprints at the sources, then strings at the root. It will choose its
+target from the root list. The source records must precede the verifier's
+real challenges at the internal nodes, yet cover openings that arise after
+the root measurements and repairs. Each source trial therefore simulates
+the remaining first-phase commitments and a random number of root cycles
+before inspecting an opening.
+
+\subsection{Continuation probabilities and state repair}
+
+\input{sections/continuation}
+
+At the current history write $P$ for the original continuation effect. Estimate
+$\Tr(P\rho)$ before measuring an opening, then use the estimate and observed
+outcome to repair the state.
+
+\begin{lemma}[Value estimation and state repair]\label{recsrc:repair-interface}
+For $\eta,\delta_{\mathrm{est}}>0$, $\mathsf{ValEst}(P)$ outputs
+$p\in[-1/2,3/2]$ with $\E p=\Tr(P\rho)$~\cite[Definition~4.6 and
+Lemma~4.9]{CMSZ22}. It is $(\eta,\delta_{\mathrm{est}})$-almost projective,
+so successive estimates differ by more than $\eta$ with probability at most
+$\delta_{\mathrm{est}}$.
+
+Estimate $P$, perform a projective measurement with at most $K$ outcomes, and
+repair using the estimate, the outcome, and integer cutoff $N_{\rm
+rep}\ge1$~\cite[Section~4.3 and Lemma~4.10]{CMSZ22}. A fresh estimate differs
+from the first by more than $2\eta$ with probability at most
+\begin{equation}
+ b_K=K(\delta_{\mathrm{est}}+N_{\mathrm{rep}}^{-1})
+                                      +4\sqrt{\delta_{\mathrm{est}}}.
+ \label{recsrc:repair-failure}
+\end{equation}
+Repair makes $O(N_{\mathrm{rep}})$ calls to the estimator and the projector
+for the observed outcome. The expected losses in continuation success
+probability for a full cycle and for an estimate alone are bounded,
+respectively, by
+\begin{equation}
+ e_{\mathrm{cycle}}=2\eta+2b_K,
+ \qquad e_{\mathrm{term}}=\eta+2\delta_{\mathrm{est}}.
+ \label{recsrc:repair-cost}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Dilate the continuation test to $U$ on a fresh register $J$. For
+$V=U^\dagger\Pi_{\rm acc}U$, we have $P=\bra{0}_J V\ket{0}_J$. Initialize $F$ in
+$\ket{s}=(\ket0+\ket1)/2+\ket2/\sqrt{2}$ and use the projectors
+\[
+ A=I\oplus 0\oplus V,\qquad
+ B=\ket{s}\!\bra{s}_F\otimes\ket0\!\bra0_J\otimes I.
+\]
+The blocks of $A$ correspond to $F=0,1,2$. On the initialized subspace $BAB$
+acts as $I/4+P/2$, with spectrum in $[1/4,3/4]$.
+The estimator of~\cite[Lemma~4.9]{CMSZ22} alternates the two measurements and
+returns $2u-1/2$, where $u$ is the fraction of equal consecutive outcomes
+in its estimation steps, starting with $B=1$. With the fixed polynomial
+cutoff, this estimate has mean $\Tr(P\rho)$ and is almost projective.
+Discard $F,J$ to obtain the estimator on the original
+registers, or retain them in a dilation and use fresh registers next time. Both
+projectors preserve protected classical data and untouched references.
+
+Let $p$ be the first estimate and $p'$ a fresh estimate after repair. They
+differ by at most $2\eta$ except with probability $b_K$, and always by at
+most two. Thus $\E p'\geq\E p-2\eta-2b_K$. By unbiasedness, $\E p$ is the
+success probability before the cycle and $\E p'$ the probability after it.
+For an estimate alone use almost-projectivity with $\eta,\delta_{\rm est}$.
+\end{proof}
+
+\subsection{Recording private outputs at the sources}
+\label{recsrc:procedure}
+
+At a source, record $z$ and $g(f_n(x))$. A short fingerprint keeps the number of
+outcomes polynomial even if $f_n$ has exponentially many values.
+
+Start after the first-phase commitments at all $r\ge1$ sources of one copy.
+Their verifier transcripts are fixed. For each public choice
+$\theta=(t,\beta_1,\ldots,\beta_L,\beta)$ we have $r=ND^L$, where $N=N(n)$ is
+the TCR input length. A sampled public index carries its prescribed probability.
+
+Let $U$ be a uniform circuit that prepares a tuple of source openings. At a
+specified point public acceptance $A$ certifies a witness with preimage register
+$x_c$ at each source. There $A$, the private-output measurements, and the
+heavy-opening projectors of Definition~\ref{src:heavy-projectors} commute. The
+circuit may run private simulations on an entangled state. It has no access to
+the recorder's stopping iteration. We specify $U$ in
+Construction~\ref{recsrc:raw-plan}.
+
+At each call to $U$, reversible wire swaps put the designated opening in the
+same register for both measurements. Retain the displaced contents and earlier
+workspace.
+
+Let $\bar r=2^{\lceil\log_2r\rceil}$ and take powers of two $T,R$ for the number
+of iterations and fingerprint range size.
+\begin{enumerate}
+\item Choose $N_{\rm stop}$ privately and uniformly from $\{0,\ldots,T-1\}$. At
+iteration $j$, run $\mathsf{ValEst}(P)$ and save its estimate. If $j=N_{\rm
+stop}$, return the state and all earlier records.
+\item Otherwise run $U$. Once it has prepared the openings, draw $J$ uniformly
+from $\{1,\ldots,\bar r\}$ and an independent fresh two-universal hash $g$ into
+$\{1,\ldots,R\}$. For $J=c\le r$ measure
+\[
+ (z_c,g(f_n(x_c)))\quad\text{on public acceptance},
+ \qquad \bot\quad\text{otherwise}.
+\]
+A dummy index has only outcome $\bot$.
+\item Save $J,g$ and the measured pair or failure. Uncompute auxiliary
+evaluations, reverse $U$ on the same workspace, and use the saved estimate and
+outcome to repair for $P$ as in Lemma~\ref{recsrc:repair-interface}.
+\end{enumerate}
+For fixed $J,g$ there are at most $MR+1$ outcomes. These coins could be drawn
+before estimation and kept private until needed, so the repair bound counts no
+additional outcomes for the seeds.
+
+To implement a successful outcome's projector, run $U$, check acceptance,
+compare the private output and fingerprint with the saved pair, and reverse the
+computation. For failure check rejection, or use the identity for a dummy
+source. Repair must use the same padded registers as the original measurement,
+even if earlier work registers have changed. It never tests positivity.
+
+In the virtual process all $T$ cycles run. Given $N_{\rm stop}=j$, the
+actual recorder returns the virtual state and records just after the estimate
+at $j$. A fresh call to $U$ on that state therefore averages over all $T$
+positions.
+
+Known dilations retain copies of private outcomes. Tracing out the copies
+recovers the measured process, while the extractor can still reverse its private
+computations and preserve the real verifier's records.
+
+\subsection{Coverage of heavy source openings}
+
+To bound the chance of missing a heavy opening, count pairs of positive records
+at distinct private outputs of one source.
+
+For $C_{\tau_c}(z)=(h_{c,z},a_{c,z})$ put
+\[
+ H_{c,z}=\{y\in H:h_{c,z}(y)=a_{c,z}\}.
+\]
+An accepted record $(z,g,b)$ is positive when
+\begin{equation}
+ \chi(c,z,g,b)=\mathbf1_{\{b\in g(H_{c,z})\}}=1.
+ \label{recsrc:proxy}
+\end{equation}
+This is a predicate of the protected transcript and record. Every accepted heavy
+opening gives a positive record for every seed. A light opening may do so by a
+collision. Failure is never positive.
+
+Before source IH, draw independent uniform slots $i,j\in\{0,\ldots,T-1\}$
+and a source $c\in[\bar r]$. Abort if $i\ge j$ or $c>r$. Run the virtual
+recorder through $j$ with $J_i=J_j=c$, keeping the choices private until
+their use. All other indices and both fingerprint seeds are drawn as usual.
+Write $\chi_i,\chi_j$ for the positivity indicators and $z_i,z_j$ for the
+recorded outputs. The pair experiment succeeds with probability
+\begin{equation}
+ p_{\mathrm{pair}}=\Pr[\chi_i=\chi_j=1,\ z_i\ne z_j],
+ \label{recsrc:pair-probability}
+\end{equation}
+counting aborts as failures. Only the analysis tests positivity.
+
+For each source $c$ and iteration $j$, define
+\begin{equation}
+ S_{c,j}=
+ \{\text{first positive output at source $c$ before $j$, if any}\}.
+ \label{recsrc:candidate-set}
+\end{equation}
+The previous records and transcript fix this empty or singleton set before the
+estimate at $j$.
+
+Let $\rho_j$ be the state after that estimate and $U$, averaged over all
+histories with their original weights. With $A$ denoting public acceptance, put
+\begin{equation}
+ q_j=\sum_{c=1}^r
+ \Tr\!\left[
+   A\Pheavy_c\mathbf1_{\{z_c\notin S_{c,j}\}}\rho_j
+ \right].
+ \label{recsrc:progress-mass}
+\end{equation}
+Within each history $S_{c,j}$ is fixed and the opening predicates commute. The
+sum can exceed one because one opening may contribute at several sources.
+
+\begin{theorem}[What the source records cover]\label{recsrc:learner}
+The procedure returns at most $T-1$ records and the state after its last
+estimate. Set $S_c=S_{c,N_{\rm stop}}$. For a fresh call to $U$ on that state,
+the sum over sources of the probabilities of an accepted heavy opening outside
+$S_c$ satisfies
+\begin{equation}
+ q_{\mathrm{leaf}}\le
+ \frac{\bar r r}{T}+T p_{\mathrm{pair}}.
+ \label{recsrc:miss-bound}
+\end{equation}
+Let $k_c$ indicate that source $c$'s private output belongs to $S_c$. For any
+monotone Boolean formula $\Phi$, if the probability of acceptance with
+$\Phi(\Pheavy_1,\ldots,\Pheavy_r)=0$ is at most $\eps_{\rm fin}$, the
+probability of acceptance with $\Phi(k_1,\ldots,k_r)=0$ is at most
+\begin{equation}
+ q_{\mathrm{leaf}}+\eps_{\rm fin}.
+ \label{recsrc:coverage-bound}
+\end{equation}
+The original continuation's expected success probability decreases by at most
+\begin{equation}
+ \zeta_{\mathrm{leaf}}\le
+ (T-1)e_{\mathrm{cycle}}+e_{\mathrm{term}},
+ \qquad K=MR+1,
+ \label{recsrc:value-bound}
+\end{equation}
+with the bounds of Lemma~\ref{recsrc:repair-interface}. Each $S_c$ has size at
+most one and is fixed before the real first-phase coins at the internal nodes
+and root. For a public mixture with common parameters, average
+$p_{\mathrm{pair}}$ over that mixture, including failures.
+\end{theorem}
+
+\begin{proof}
+Let $X_j$ indicate a positive record outside $S_{c,j}$ at the selected real
+source $c$. Every heavy opening counted by $q_j$ yields one for every seed when
+its source is selected. By uniform selection,
+\[
+ \E X_j\ge q_j/\bar r.
+\]
+
+Let $D_{\mathrm{pair}}$ count pairs $i<j$ of positive records at the same
+source with distinct outputs in the ordinary virtual process. On each path
+\[
+ \sum_{j=0}^{T-1}X_j\le r+D_{\mathrm{pair}}.
+\]
+Each source supplies at most one first positive record. Pair every later record
+counted by $X_j$ with its source's first. These pairs have distinct later
+indices even if their outputs recur. Two independent uniform slots hit a
+pair counted by $D_{\mathrm{pair}}$ with probability $\E D_{\mathrm{pair}}/T^2$.
+For each $i<j$, such a pair requires $J_i=J_j$, an event of probability
+$1/\bar r$. Conditional on equality, the common index is uniform and all
+other coins have their ordinary law, exactly as in~\eqref{recsrc:pair-probability}.
+Thus
+\begin{equation}
+ \E D_{\mathrm{pair}}=\frac{T^2}{\bar r}p_{\mathrm{pair}}.
+ \label{recsrc:pair-coupling}
+\end{equation}
+
+At the independent stopping iteration $j$ the returned state has the virtual
+distribution after estimation, with sets $S_{c,j}$. Thus
+\[
+ q_{\mathrm{leaf}}
+   =\frac1T\sum_jq_j
+   \le\frac{\bar r}{T}\E\sum_jX_j
+   \le\frac{\bar r r}{T}+T p_{\mathrm{pair}},
+\]
+proving~\eqref{recsrc:miss-bound}, including $T=1$ with empty pair sum.
+
+By monotonicity, every accepted opening satisfies
+\[
+ \mathbf1_{\{\Phi(\Pheavy)=1,\ \Phi(k)=0\}}
+ \le\sum_c\Pheavy_c\mathbf1_{\{z_c\notin S_c\}}.
+\]
+If no heavy source is missed, $\Pheavy_c\le k_c$ at every source, and applying
+$\Phi$ preserves the inequality. Adding the probability of acceptance outside
+$\Phi(\Pheavy)$ gives~\eqref{recsrc:coverage-bound}.
+
+All records precede the real first-phase coins at the internal nodes and root.
+For fixed source and seed, Lemma~\ref{recsrc:repair-interface} bounds the loss
+in each of at most $T-1$ cycles with $MR+1$ outcomes by $e_{\rm cycle}$. The
+last estimate costs $e_{\rm term}$, giving~\eqref{recsrc:value-bound}.
+
+The counting and sampling identities hold for each public choice. Averaging with
+its prescribed weight gives the mixed bound.
+\end{proof}
+
+The records have polynomial length. Lemma~\ref{stat:causal-count} allows
+up to two candidates per source, so it applies to these sets.
+
+\subsection{Simulating the root trials at the sources}
+
+State repair preserves continuation success up to the loss above, but may change
+which openings occur. To bound missed openings after the root measurements, the
+source circuit simulates those measurements through a uniform iteration.
+
+Consider $s$ sequential copies of Construction~\ref{cmp:protocol} committing to
+the same bit. Global verification requires a valid witness for that bit in every
+copy. Fix the sender's opening circuit and distinguishing effect $E$. Using its
+projective dilation, implement $\mathcal R=I-2E$ without touching the verifier's
+transcripts.
+
+\begin{lemma}[Source witnesses in a successful reflection]
+\label{cmp:raw-certificate}
+At the end of copy $i$'s first-phase commitment, let $\omega$ be its history. An
+efficient circuit $\mathcal C_{i,\omega}$ privately completes the protocol with
+$e_i=2$ and honest branch choices in the remaining copies, then runs the
+reflection of Lemma~\ref{lem:reflection} on the global opening. If the initial
+and reflected openings verify for opposite bits, it returns copy $i$'s
+first-phase string $\sigma_i$. At final verification the opening registers then
+contain a preimage at every source in that copy. All earlier real verifier
+records remain fixed. The simulated first-phase opening and second-phase
+transcript stay fixed during reflection and can be undone only by reversing
+their private preparation.
+\end{lemma}
+
+\begin{proof}
+Draw the TCR key, receive the hash value, set $e_i=2$, and verify the
+first-phase opening. Draw fresh second-phase challenges and simulate the
+remaining copies with the original receiver. Save each classical message. Check
+global validity, measure the bit $b$, apply $\mathcal R$, and test for a valid
+opening of $1-b$. The reflection preserves the saved bit and messages. On
+success expose the final registers without measuring the full witness.
+
+Both openings in copy $i$ refer to the same first-phase opening. It fixes each
+leaf's $y$, first hash seed and private output, the internal labels, the root
+coordinates, and the mask. Final verification checks $f_n(x)=y$ at every leaf,
+the second hash data, and the internal and root equations, including the root IH
+label. These are the witnesses required by Corollary~\ref{stat:raw-cut}.
+
+A failed check returns $\bot$. Even after earlier repairs, each trial fixes the
+first-phase opening before drawing its second-phase coins. Its polynomial-size
+dilation can be reversed without changing any preceding real message.
+\end{proof}
+
+Suppress $i$ for the selected copy. After its first-phase source commitments,
+let $\mathcal H$ finish the internal nodes and root, producing transcript
+$\omega$ including mask $p_1$. Let $P_0$ and $P_\omega$ be the effects for a
+correct guess in the original protocol before and after $\mathcal H$. Both use
+the receiver's fair branch coin. Only the trial $\mathcal C_\omega=\mathcal
+C_{i,\omega}$ fixes $e_i=2$.
+
+Fix a power of two $W$ and the estimation and repair parameters at the root. One
+root cycle $\mathcal A_\omega$ estimates $P_\omega$, saves the estimate, and
+runs $\mathcal C_\omega$ with fresh private coins. Record its string $\sigma$ or
+failure $\bot$, reverse the trial on the same workspace, and repair for the
+saved estimate and outcome. The effect $P_\omega$ acts trivially on all private
+records. This defines the root cycle before any source recording.
+
+\Needspace{10\baselineskip}
+\begin{construction}[Preparing the source openings]\label{recsrc:raw-plan}
+With the circuits and parameters above, let $U_W$ dilate this private procedure
+after the first-phase source commitments.
+\begin{enumerate}
+\item Run $\mathcal H$ with fresh honest coins, saving $\omega$ including $p_1$.
+\item Draw $j_{\rm root}$ privately and uniformly from $\{0,\ldots,W-1\}$.
+\item Run $j_{\rm root}$ cycles $\mathcal A_\omega$ on this transcript.
+\item Estimate $P_\omega$ and run $\mathcal C_\omega$ through final
+verification. Accept if this call succeeds.
+\end{enumerate}
+On acceptance the last trial supplies the source witnesses for the
+fingerprint measurement. Reversing $U_W$ can undo the simulated internal
+and root transcripts, which stay fixed during the cycles. The earlier real
+source transcripts remain fixed throughout.
+\end{construction}
+
+Finite cutoffs bound the size of $U_W$. Each trial and estimate uses fresh
+workspace and retains earlier registers. The dilation keeps orthogonal copies of
+private outcomes, recovering the measured process when they are traced out. The
+later real $\mathcal H$ uses fresh honest coins and its transcript stays fixed.
+
+\paragraph{Applying the source extractor.}
+With $U_W$ fixed before the source recorder starts, we can now specify the two
+circuits used in IH extraction.
+
+For~\eqref{recsrc:pair-probability}, choose the public variant, copy, source
+$c$, and iterations $i,j$ before the selected IH interaction. Abort for a dummy
+source or $i\ge j$. Run the prefix once independently of the target and retain
+its verifier records. Supply its state and the sender's known next-message
+circuits to the extractor.
+
+The first opening circuit finishes the other source commitments and runs the
+virtual recorder through the fingerprint at $i$, leaving its witness unmeasured.
+The continuation reverses the preparation, performs the intermediate estimates,
+repairs, and trials, and measures a full opening just after the fingerprint at
+$j$. Both iterations choose source $c$ when the index is needed. Other indices
+are uniform and independent, and both fingerprint seeds are drawn after their
+respective openings are prepared.
+
+Reversing $U_W$ on its retained workspace can undo simulated $\mathcal H$
+messages. It leaves real source transcripts and the first fingerprint record
+fixed. The known dilations of intermediate measurements thus give the circuits
+required by Theorem~\ref{src:coarse-extraction}.
+
+On each accepted opening, positivity~\eqref{recsrc:proxy} is precisely the
+fingerprint predicate of Corollary~\ref{src:record-inversion}. Its inversion
+bound therefore applies to $p_{\mathrm{pair}}$, including all prefix failures.

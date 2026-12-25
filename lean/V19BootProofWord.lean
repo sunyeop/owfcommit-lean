@@ -1,0 +1,73 @@
+import V19BootProofScript
+import V19BridgeProofBlock
+import V19CoherentProofPad
+import V19DrawProofInit
+
+/-! The observed Kraus matrices of a typed gate block are precisely the
+restrictions of its initialized columns to each environment label. -/
+namespace OwfCommit.V19BootProofWord
+
+open ClassicalInteraction Matrix SimulatorCost V19FiniteGateSet
+open V19SharedOpening (Word)
+open V19CHVStartupWirePadding (pairBasis pairBasis_apply)
+open V19DecodeProofWalk (Steps)
+open ProverInstruments (State Action)
+open V19MeasuredGateError (kraus)
+open V19BridgeProofBlock (word)
+open V19BridgeProofPad (slice)
+open V19BootProofScript (Script probe History)
+open V19RecorderInstrument (measured)
+open V19CoherentProofPad (zeros unzero)
+open ProverResponseLaw (insert)
+open scoped Classical
+set_option quotPrecheck false
+set_option maxHeartbeats 850000
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 2000
+noncomputable section
+
+open private OwfCommit.NativeResponseSectors.multiply_insert from NativeResponseSectors
+open private OwfCommit.V19OpeningCommonLayoutPadding.inner_product from V19OpeningCommonLayoutPadding
+
+def position (p : ℕ) {e : ℕ} (i : Fin (2^e)) : Fin (2^p) ↪ Fin (2^(p+e)) where
+  toFun a := pairBasis p e (a,i)
+  inj' _ _ h := congrArg Prod.fst ((pairBasis p e).injective h)
+
+theorem position_bits (p : ℕ) {e : ℕ} (i : Fin (2^e)) (j : Fin (2^p)) :
+    List.ofFn ((basis _).symm (position p i j)) =
+      List.ofFn ((basis _).symm j) ++ List.ofFn ((basis _).symm i) := by
+  simp [position,List.ofFn_fin_append]
+
+theorem position_zero (p e : ℕ) (j : Fin (2^p)) :
+    List.ofFn ((basis _).symm (position p (e := e) 0 j)) =
+      List.ofFn ((basis _).symm j) ++ List.replicate e false := by
+  rw [position_bits,unzero]
+  exact congrArg (List.append _) (List.ofFn_const _ _)
+
+private theorem cast_run {a b : ℕ} (h : a=b) (g : List (Step gates a)) (i j : Fin b) :
+    run (h ▸ g : List (Step gates b)) i j =
+      run g (Fin.cast h.symm i) (Fin.cast h.symm j) := by subst b; rfl
+
+theorem columns (p e : ℕ) (g : Steps (p+e)) (i : Fin (2^e)) (a b : Fin (2^p)) :
+    kraus (2^p) (2^e) (word p e g).columns i a b =
+      (run g * insert (position p (e := e) 0)) (position p i a) b := by
+  refine (slice (word p e g) i a b).trans ?_
+  change (run (word p e g).gates * insert (word p e g).blank) _ _ = _
+  rw [OwfCommit.NativeResponseSectors.multiply_insert,OwfCommit.NativeResponseSectors.multiply_insert]
+  change run ((pow_add 2 p e) ▸ g : List (Step gates (2^p * 2^e)))
+    (finProdFinEquiv (a,i)) (finProdFinEquiv (b,0)) = _
+  rw [cast_run,OwfCommit.V19OpeningCommonLayoutPadding.inner_product,
+    OwfCommit.V19OpeningCommonLayoutPadding.inner_product]
+  rfl
+
+theorem position_eq {p e : ℕ} (i j : Fin (2^e)) (a b : Fin (2^p)) :
+    position p i a = position p j b ↔ a = b ∧ i = j := by
+  simp [position, (pairBasis p e).injective.eq_iff,-pairBasis_apply]
+
+theorem gate_count (p e : ℕ) (g : Steps (p+e)) : (word p e g).gates.length = g.length := by
+  have cast {a b : ℕ} (h : a=b) (g : List (Step gates a)) :
+      (h ▸ g : List (Step gates b)).length = g.length := by subst b; rfl
+  exact cast (pow_add 2 p e) g
+
+end
+end OwfCommit.V19BootProofWord

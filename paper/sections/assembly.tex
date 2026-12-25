@@ -1,0 +1,192 @@
+\subsection{Reducing an attack on the XOR to one share}
+\label{sec:assembly}
+
+For each threshold choice $\theta$, the sender commits to one share
+in $s$ copies (Section~\ref{con:full-protocol}). We apply Theorem~\ref{cmp:stopped}
+to a randomly chosen share.
+
+\begin{lemma}[Attacking a random share]
+\label{lem:xor-hybrid}
+Combine $G$ components by XOR and verify them as in
+Section~\ref{con:full-protocol}. Put $\bar G=2^{\ceil{\log G}}$.
+A global signed gap $d$ gives an efficient attack that samples a component
+index uniformly from $[\bar G]$ and has signed gap $d/\bar G$, counting
+verification failures.
+\end{lemma}
+\begin{proof}
+Let $\rho_{\mathrm{valid}}$ be the subnormalized globally valid state. The verified
+registers contain shares $b_j$ whose parity equals the claimed message
+bit on the valid subspace. Let $Z_j$
+multiply a basis state by $(-1)^{b_j}$ and define
+$\rho_0=\rho_{\mathrm{valid}}$ and
+$\rho_j=Z_j\cdots Z_1\rho_{\mathrm{valid}}Z_1\cdots Z_j$ for $j\ge1$.
+All $Z_j$ commute with verification. Writing $\mathcal E_j$ for dephasing
+share $j$ and $\mathcal E_{\rm par}$ for dephasing the parity of all
+shares gives
+\begin{align}
+ \rho_{\mathrm{valid}}-\mathcal E_{\rm par}(\rho_{\mathrm{valid}})
+ &=\frac{\rho_0-\rho_G}{2}
+   =\sum_{j=1}^G\bigl(\rho_{j-1}-\mathcal E_j(\rho_{j-1})\bigr).
+ \label{eq:xor-telescope}
+\end{align}
+Sample $j\in[\bar G]$ before the interaction and reject padding indices.
+Use the actual receiver at component $j$ and simulate the others,
+keeping $j$ private from the sender. Check all openings. Rejection
+contributes zero, and on acceptance the challenger's check at $j$
+preserves the state. Apply the first $j-1$ phase flips, submit share
+$j$, and use the original distinguisher's acceptance effect $E$ when
+the challenger returns the registers. For this index the attack's gap is
+the trace of $E$ against the $j$th summand of~\eqref{eq:xor-telescope}.
+Averaging gives $d/\bar G$.
+\end{proof}
+
+\subsection{Choosing the recording parameters}
+
+Suppose an attack on the XOR scheme has absolute gap at least $n^{-c}$
+at infinitely many lengths, for some fixed positive integer $c$. Choose
+the distinguisher or its complement so that its signed gap is positive
+on an infinite subsequence. By Lemma~\ref{lem:xor-hybrid}, the attack
+on the random share then has signed gap at least
+$d_0=n^{-c}/\bar G$, where $G=nD^L(N+1)$.
+Each variant has $r=ND^L$ sources, $M=2^{k_0}$ possible private outputs
+at a source, and label length $q_*=Q(u)$. Lemma~\ref{stat:causal-count}
+bounds the expected number of root candidates by $B_0=32$.
+
+We bound the two recording errors for a uniformly sampled copy by
+$o(b)$, where $b=(d_0/\bar s)^2$. For $x\ge1$, write
+$\powceil(x)=2^{\lceil\log_2 x\rceil}$. Choose the root and source
+iteration bounds as follows.
+\begin{equation}
+ W=\powceil\!\left(\frac{(n+1)(B_0+1)}{b}\right),\qquad
+ T=\powceil\!\left(\frac{(n+1)W\bar r r}{b}\right).
+ \label{eq:budget-source}
+\end{equation}
+With $\Delta_3=d_2+k_0+2$ as in Lemma~\ref{stat:all-support},
+$\Lambda=2^{d_1+\Delta_3}$ bounds every variant's $2^{\Delta_1+\Delta_3}$.
+Choose the pair threshold and fingerprint range
+\begin{equation}
+ \tau=\frac{1}{\powceil((n+1)WT/b)},\qquad
+ R=\powceil\!\left(\frac{2C_{\rm ext}\Lambda Mq_*^2}{\tau^2}\right).
+ \label{eq:budget-fingerprint}
+\end{equation}
+For both recorders use $J=\max\{T,W\}$ and $K=\max\{MR+1,B_0+2\}$ as
+upper bounds on the number of cycles and the expected number of coarse
+outcomes. At both levels set $\eta=N_{\rm rep}^{-1}$ and
+$\delta_{\rm est}=N_{\rm rep}^{-2}$, where
+\begin{equation}
+ N_{\rm rep}=\powceil\!\left(\frac{(n+1)(J+1)(K+1)}{b}\right).
+ \label{eq:budget-leaf-repair}
+\end{equation}
+All counts and inverse tolerances are polynomially bounded and computable
+in polynomial time for fixed $c$. These choices determine the root
+recorder, then $U_W$ of Construction~\ref{recsrc:raw-plan} and the source
+recorder. Their simulated continuations run the original protocol.
+
+\begin{lemma}[Recording errors for the random share and copy]
+\label{lem:finite-budget}
+Sample the padded share index of Lemma~\ref{lem:xor-hybrid} and an
+independent uniform copy index in $[\bar s]$. For each real copy $i$,
+take the ensemble $\Sigma_i$ of Theorem~\ref{cmp:stopped} with its
+original weight. Padding, aborts and earlier stops contribute zero.
+Write $\bar\mu_{\rm mix}=\bar s^{-1}\sum_{i=1}^s\bar\mu_i$, and define
+$\kappa_{\rm mix},\zeta_{\rm mix}$ likewise, averaging over the share
+index throughout. Under one-wayness, $\kappa_{\rm mix}$ and
+$\zeta_{\rm mix}$ are both $o(b)$.
+\end{lemma}
+\begin{proof}
+For this mixture, generate the prefix up to the selected source IH without
+using the inversion challenge. Its opening circuits complete the source
+commitments and run the pair experiment of~\eqref{recsrc:pair-probability}.
+All parameters, including $\tau$, are fixed before evaluating $p_{\rm pair}$.
+If $p_{\rm pair}\ge\tau$ at infinitely many lengths,
+Corollary~\ref{src:record-inversion} would give one uniform inverter
+with inverse-polynomial success at those lengths. Thus $p_{\rm pair}<\tau$
+eventually.
+
+The bound~\eqref{par:finite-mu} is linear in $p_{\rm pair}$, so for
+this same mixture
+\[
+ W\bar\mu_{\rm mix}\le W\bar r r/T+WTp_{\rm pair}+W\eps_{\rm fin}
+             \le 2b/(n+1)+W\eps_{\rm fin}.
+\]
+Here $\eps_{\rm fin}=2^{-\Omega(N\log n)}$ by Lemma~\ref{stat:all-support}.
+Since $W$ is polynomial and $b$ inverse polynomial, the right side is
+$o(b)$. Also $B_0/W\le b/(n+1)$, so~\eqref{par:kappa} gives
+$\kappa_{\rm mix}=o(b)$.
+
+By~\eqref{recsrc:repair-failure} and~\eqref{recsrc:repair-cost}, at
+either level the expected loss from at most $J$ coarse cycles and one
+final estimate is $O((J+1)(K+1)/N_{\rm rep})=O(b/(n+1))$.
+The additional loss for strings outside the root candidate set is at
+most $W\bar\mu_{\rm mix}$ by~\eqref{par:zeta}. Hence
+$\zeta_{\rm mix}=o(b)$ as well.
+\end{proof}
+
+\subsection{Proof of the commitment theorem}
+
+\begin{proof}[Theorem~\ref{thm:main}]
+\emph{Correctness.} The public verification equations in
+Section~\ref{con:section}, the affine interactive-hashing constraints,
+and the mask equations in the bit-commitment transformation all hold
+for an honest execution.
+
+\emph{Statistical hiding.} Theorem~\ref{stat:hiding} and
+Lemma~\ref{cmp:hiding} give negligible hiding error for one grid
+member, including its $s$ repetitions. Give the receiver all other
+shares. They are independent of the bit, and their parity determines
+how that bit is masked in the remaining share. The sessions before
+this share prepare the receiver's initial state. Those after it act on
+the resulting view and cannot increase the trace distance.
+
+\emph{Collapse-binding.} For the random share, the indexed form of
+Theorem~\ref{cmp:stopped} bounds its signed gap by
+\begin{equation}
+ 2^{-s-1}+\tfrac12\sqrt{\bar s W\Adv_{\TCR}(\mathcal B)+\bar s\kappa_{\rm mix}}
+              +2\bar s\zeta_{\rm mix}.
+ \label{eq:final-compiler-budget}
+\end{equation}
+The uniform adversary $\mathcal B$ works at parameter $n$, so its TCR
+advantage is negligible by Lemma~\ref{lem:tcr-native}, including its
+quantum side information. Thus $\bar s W\Adv_{\TCR}(\mathcal B)=o(d_0^2)$.
+By Lemma~\ref{lem:finite-budget}, $\bar s\kappa_{\rm mix}=o(d_0^2)$
+and $\bar s\zeta_{\rm mix}=o(d_0)$ since $b=(d_0/\bar s)^2$.
+Finally $2^{-s-1}=o(d_0)$ because $s=\omega(\log n)$.
+The bound~\eqref{eq:final-compiler-budget} is therefore $o(d_0)$,
+contradicting the gap of at least $d_0$ on the chosen subsequence.
+\end{proof}
+
+\begin{corollary}[Commitments to polynomial-length strings]
+\label{cor:strings}
+Sequentially committing to the bits of a polynomial-length message gives
+statistical hiding and collapse-binding for the whole message, with
+verification performed before the challenge measurement, under the same
+assumption and model.
+\end{corollary}
+\begin{proof}
+For binding, sample a bit position from the padded index set before
+the commitments. Use the actual receiver there and simulate the others.
+Check all openings and dephase the preceding message bits. In one game
+the challenger also dephases the selected bit. It returns the witness in
+both games. The gaps for successive positions telescope since dephasing every bit
+dephases the whole message. Padding indices contribute zero. For hiding,
+switch the bits of the two equal-length messages one at a time while
+retaining the receiver's workspace.
+\end{proof}
+
+\subsection{Protocol and reduction costs}
+
+At lengths using the tree, each of $G=nD^L(N+1)$ variants repeats $s=L^2$ base protocols with
+$r=ND^L$ sources, giving a total of
+\[
+ sGr=L^2 n N(N+1)D^{2L}
+\]
+source instances, with $D^{2L}=7^{2\lceil\log n\rceil}
+<49n^{2\log_2 7}$. A node with $v$-bit hash input and $k'$-bit private
+output uses $7v-k'$ interactive-hashing rounds. Including the
+universal one-way hash, computation and communication are polynomial.
+For source extraction,
+$M=2^{\max\{1680,L\}+37L}$ is the number of possible source outputs
+that enter the extraction bound. For $L\ge1680$ it equals
+$2^{38L}<2^{38}n^{38}$. The recording iteration bounds $T,W$,
+fingerprint range size $R$, and repair iteration bound $N_{\rm rep}$
+are costs of the security reduction.

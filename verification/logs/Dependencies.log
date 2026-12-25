@@ -1,0 +1,3 @@
+Verified 87111 distinct declarations in 2435 project modules. Scanned 87441 entries, including 27496 private and 969 structure entries. Checked 524 compiler copies separately. Visited 149991 distinct constants. Axioms [propext,
+ Classical.choice,
+ Quot.sound].

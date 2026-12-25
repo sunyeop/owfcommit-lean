@@ -1,0 +1,63 @@
+\subsection{Committing to a bit}
+\label{con:bit-protocol}
+
+After seeing the sender's hash, the receiver requests either a masked
+bit or a first-phase opening~\cite[Protocol~7.2]{HaitnerEtAl09}.
+
+\begin{construction}[Bit commitment for a fixed threshold choice]
+\label{cmp:protocol}
+The sender holds $b\in\bits$, and both parties know $\theta$.
+
+\noindent\emph{Commit.}
+\begin{enumerate}
+ \item The sender samples $\sigma\leftarrow\bits^N$ and commits to it in the
+       first phase, ending with $p_1$.
+ \item The receiver sends a fresh TCR key $K$. The sender replies with
+       $y=H_{n,K}(\sigma)$.
+ \item The receiver sends an independent uniform branch index $e\in\{1,2\}$.
+       \begin{itemize}[leftmargin=*]
+       \item For $e=1$, the sender samples $h$ from the pairwise-independent
+             family of Lemma~\ref{src:hashing} with $N$-bit inputs and
+             one-bit outputs. It sends the full seed and $p=b\oplus h(\sigma)$.
+       \item For $e=2$, the sender opens the first phase. The receiver
+             checks the complete opening and $H_{n,K}(\sigma)=y$. If it
+             accepts, the sender commits to $b$ in the second phase,
+             ending with $p_2$.
+       \end{itemize}
+\end{enumerate}
+
+\noindent\emph{Open.}
+In branch $e=1$, the sender sends $(b,\sigma)$. The receiver accepts
+exactly when $H_{n,K}(\sigma)=y$ and $b\oplus h(\sigma)=p$.
+In branch $e=2$, the sender sends $b$ and the complete second-phase
+opening. The receiver checks the recursive openings against the
+recorded transcripts and verifies the second mask.
+\end{construction}
+
+In particular, the sender fixes $p_1$ before learning $K$ and fixes
+$y$ before learning the branch.
+
+\subsection{Repetition and XOR sharing}
+\label{con:full-protocol}
+
+Repetition amplifies binding for each threshold choice. Sharing the bit
+across choices preserves hiding if any one of them hides~\cite[Claims
+7.19 and 8.1]{HaitnerEtAl09}. Let $\Theta_n$ be the public grid in
+Section~\ref{con:parameters}, with $G=|\Theta_n|$. The sender samples
+$(b_\theta)_{\theta\in\Theta_n}$ uniformly subject to
+$b=\bigoplus_{\theta\in\Theta_n}b_\theta$. For each $\theta$, the parties run
+\begin{equation}
+ s(n)=\max\{1,\lceil\log n\rceil^2\}
+ \label{eq:repetition-count}
+\end{equation}
+sequential copies of Construction~\ref{cmp:protocol} on the same
+$b_\theta$. These copies form one component, and the parties run the
+components in lexicographic order. The sender opens every copy. The
+receiver verifies each opening, agreement on the share within each
+component, and the XOR equation.
+
+Any polynomial-time computable, polynomially bounded $s=\omega(\log n)$
+also suffices. The chance that all $s$ branch choices miss the event in
+Theorem~\ref{cmp:stopped} is at most $2^{-s}$, negligible
+for~\eqref{eq:repetition-count}.
+

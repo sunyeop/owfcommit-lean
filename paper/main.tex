@@ -1,0 +1,90 @@
+\documentclass[runningheads,envcountsect,envcountsame,orivec]{llncs}
+% Use scalable Computer Modern fonts available in a standard TeX installation.
+\usepackage[OT1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs,array,longtable,enumitem}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Statistically Hiding Commitments from Any Post-Quantum One-Way Function},pdfauthor={Sunyeop Kim},pdfsubject={Classical protocols against uniform quantum adversaries}}
+% Navigation for the full version, without a printed table of contents.
+\setcounter{tocdepth}{2}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\spnewtheorem{construction}[theorem]{Construction}{\bfseries}{\rmfamily}
+\spnewtheorem{assumption}[theorem]{Assumption}{\bfseries}{\rmfamily}
+% Keep the start of each formal statement together in the full version.
+\BeforeBeginEnvironment{definition}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{theorem}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{lemma}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{corollary}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{construction}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{assumption}{\Needspace{6\baselineskip}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\mid #2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\negl}{\operatorname{negl}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CP}{\operatorname{CP}}
+\newcommand{\Pheavy}{\Pi^{\mathrm{H}}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Adv}{\operatorname{Adv}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\powceil}{\operatorname{pow2ceil}}
+\newcommand{\QPT}{\mathsf{QPT}}
+\newcommand{\OWF}{\mathsf{OWF}}
+\newcommand{\TCR}{\mathsf{TCR}}
+\newcommand{\IH}{\mathsf{IH}}
+\newcommand{\ind}[1]{\mathbf 1_{#1}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+
+\title{Statistically Hiding Commitments from Any Post-Quantum One-Way Function}
+\titlerunning{Statistically Hiding Commitments from Post-Quantum One-Way Functions}
+\author{Sunyeop Kim}
+\authorrunning{Sunyeop Kim}
+\institute{}
+\date{}
+
+\begin{document}
+\raggedbottom
+\maketitle
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/overview}
+\input{sections/preliminaries}
+\input{sections/tcr}
+\input{sections/construction}
+\input{sections/statistics}
+\input{sections/source}
+\input{sections/source_recording}
+\input{sections/parent_recording}
+\input{sections/compiler}
+\input{sections/assembly}
+\input{sections/zero_knowledge}
+\label{main:lastpage}
+\input{sections/references}
+\end{document}

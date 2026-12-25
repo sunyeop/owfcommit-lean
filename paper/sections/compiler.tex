@@ -1,0 +1,167 @@
+\section{Security of the commitment scheme}
+\label{sec:compiler}
+
+One threshold choice suffices for hiding. We prove binding for every
+choice.
+
+\Needspace{10\baselineskip}
+\subsection{Hiding when the receiver chooses the branch}
+
+\begin{lemma}[Hiding after the bit-commitment transformation]
+\label{cmp:hiding}
+Write $N=N(n)$ and $g=g(n)$ for the hash input length and compression gap.
+Suppose that, before the mask is sent, the joint state of the base
+protocol's first-phase private output and the receiver's view is $\eps_1$-close to
+the same view together with an independent uniform private output. Suppose
+also that the second phase hides the message with error $\eps_2$ in the
+experiment that includes the complete first-phase opening and retains the
+probabilities of all branches.
+Then the bit-commitment protocol has hiding error at most
+\begin{equation}
+ 2\eps_1+\eps_2+2^{-g(n)/2}.
+ \label{cmp:hiding-bound}
+\end{equation}
+The bound holds against quantum receivers that choose the key
+and branch adaptively.
+\end{lemma}
+
+\begin{proof}
+Bound the two classical branches with their original weights. To bound
+the contribution from $e=1$, replace the first-phase private output by an independent uniform
+string before the sender computes $p_1$. Generating the mask, key and
+hash value and retaining the view on $e=1$ defines a trace-nonincreasing
+map. The replacement costs at most $\eps_1$ for each bit.
+
+In the resulting experiment $p_1$ masks $\sigma$ with an independent
+uniform string. Just before the sender announces the hash value,
+$\sigma$ is therefore independent of the receiver's view and chosen key. For every legal key,
+Lemma~\ref{lem:tcr-privacy} bounds the distance between the two bit
+experiments by $2^{-g(n)/2}$ given $Y=H_{n,K}(\sigma)$ and the fresh
+hash used to mask the bit. The receiver chooses $e$ after seeing $Y$,
+before learning this independent hash seed. Retaining only the $e=1$
+branch can only decrease the distance.
+
+For $e=2$, the full first opening in the real experiment is independent
+of $b$. A receiver in the base protocol can choose the key from its
+first view, then use $\sigma$ from the opening to compute the hash value and
+simulate the branch choice. It continues exactly on $e=2$, so the second-phase hiding bound
+contributes at most $\eps_2$, including the probability of continuing.
+Adding the two contributions gives~\eqref{cmp:hiding-bound}.
+\end{proof}
+
+Theorem~\ref{stat:hiding} gives $\eps_1=\eps_h$ for the first private
+output and $\eps_2=2\eps_h$ for the second masked message. Thus the
+bit-hiding error is at most $4\eps_h+2^{-g(n)/2}$, negligible since
+$g(n)\ge n$. Switching the bit in one copy at a time costs at most $s$
+times this error, even when the receiver keeps its quantum memory.
+
+\subsection{Binding after repetition}
+
+Fix the opening circuit, the verifier of all $s$ copies, and the final
+distinguisher. Before the honest receiver samples the key $K_i$ in
+copy $i$, the reduction records a list $\mathcal L_i$ of at most $W-1$
+first-phase strings by Theorem~\ref{par:actual-list}. The sender
+announces $y_i$, then the receiver chooses a fair branch $e_i$ as in
+Haitner et al.~\cite[Protocol~7.2]{HaitnerEtAl09}. Define the event
+\begin{equation}
+ E_i=
+ \{e_i=1,\ y_i\in H_{n,K_i}(\mathcal L_i)\}
+ \ \cup\
+ \{e_i=2,\ y_i\notin H_{n,K_i}(\mathcal L_i)\}.
+ \label{cmp:safe}
+\end{equation}
+Once the key, hash value, and private list are fixed, exactly one branch gives $E_i$.
+On $E_i$ with $e_i=1$, any listed string $a$ hashing to $y_i$ determines
+the bit $p_i\oplus h_i(a)$. A valid opening of the opposite bit gives a
+different string with the same hash. On $E_i$ with $e_i=2$, every
+accepted first-phase opening lies outside $\mathcal L_i$.
+
+Let $I$ be the first index $i$ for which $E_i$ occurs, with $I=\infty$
+if none occurs. The reduction stops recording at $I$ and runs the remaining protocol
+and final test from its current state. Let $\Sigma_i$ be the
+subnormalized ensemble when recording starts in copy $i$, aborting if
+recording stopped earlier or the protocol halted. In
+Theorem~\ref{par:actual-list} applied to $\Sigma_i$, $\kappa_i$ bounds
+the probability that the next branch-2 trial accepts an unlisted string,
+and $\zeta_i$ bounds the decrease in the test's probability of guessing
+whether the bit was measured. Both include the probability of reaching
+copy $i$.
+
+\begin{theorem}[Collapse-binding after repetition]\label{cmp:stopped}
+Fix a final test with signed distinguishing gap $d$ in the original
+experiment on $s$ copies. Put $\bar s=2^{\lceil\log s\rceil}$. There
+is a uniform TCR adversary $\mathcal B$ with quantum side information
+such that
+\begin{equation}
+ d\ \le\ 2^{-s-1}
+   +\frac12\sqrt{\bar s W\Adv_{\TCR}(\mathcal B)
+                         +\sum_{i=1}^s\kappa_i}
+   +2\sum_{i=1}^s\zeta_i .
+ \label{cmp:compiler-bound}
+\end{equation}
+The assertion holds also for a uniformly sampled public protocol index
+with common polynomial bounds. The TCR adversary works at the original
+security parameter $n$, with $N(n)$-bit targets.
+\end{theorem}
+
+\begin{proof}
+Write $d_{\rm stop}$ for the signed gap with this stopping rule. Without
+recording the test guesses correctly with probability $1/2+d/2$, counting
+a fair guess on rejection. On $\Sigma_i$, recording lowers the remaining
+test's guessing probability by at most $\zeta_i$. Summing these losses
+using~\eqref{eq:suffix-identity} gives
+\begin{equation}
+ d\le d_{\rm stop}+2\sum_{i=1}^s\zeta_i .
+ \label{cmp:score-transfer}
+\end{equation}
+Complete histories with $I=\infty$ have total mass at most $2^{-s}$,
+by successive conditioning on the fair branch coins. Their absolute
+gap is at most half that mass by Lemma~\ref{lem:reflection}. Aborted
+histories have zero gap.
+
+Keep the histories with $I\le s$ in a classical register with their
+original weights, including the sampled public index if present. Write
+$d_{\rm hit}$ for their signed gap. Both
+verification and the final test act separately on each history. Check
+all openings, measure only the bit, apply the test's reflection, and check
+for a valid opening of the opposite bit. Let $r_1,r_2$ be the probabilities
+of this transition on the two branches $e_I=1,2$. Applying
+Lemma~\ref{lem:reflection} to the direct sum of the retained states, whose
+total valid mass is at most one, gives
+\begin{equation}
+ |d_{\rm hit}|\le \frac12\sqrt{r_1+r_2}.
+ \label{cmp:reflection-mass}
+\end{equation}
+
+If $I=i$ and $e_i=2$, the circuit of
+Lemma~\ref{cmp:raw-certificate} can run the same continuation and
+reflection from the recorded state by forcing branch~2. Each successful
+transition counted in $r_2$ also has $y_i\notin H_{n,K_i}(\mathcal L_i)$
+and gives this circuit an accepted unlisted string. Thus
+$r_2\le\sum_i\kappa_i$.
+
+To bound $r_1$, sample $i$ uniformly from $[\bar s]$, generate $\Sigma_i$,
+and record the list. Pad it to $W$ positions with a dummy string, sample
+a position uniformly, and announce its string $a$ as the TCR target before
+receiving the key. For a padding index $i$ or an aborted prefix, announce
+a dummy target and fail. Use the challenge key in copy $i$ and sample
+the remaining honest coins. Continue only for a real list position with
+$e_i=1$ and $H_{n,K_i}(a)=y_i$. On final acceptance measure the bit $b$.
+If $b\ne p_i\oplus h_i(a)$, read $\sigma_i$ immediately. Otherwise apply
+the reflection and read $\sigma_i$ on a valid opening of $1-b$.
+Either read gives a string distinct from $a$ with hash value $y_i$.
+
+On a history counted by $r_1$ with $I=i$, at least one list position
+matches $y_i$. The position is private and the key is sampled independently
+of the announced target, so each position still has probability $1/W$
+on that history. For each matching position an immediate read succeeds
+on the whole valid branch, while the reflected read succeeds on the
+transition itself. Averaging over the position and $i$ gives
+$r_1\le\bar s W\Adv_{\TCR}(\mathcal B)$. Substitution
+in~\eqref{cmp:score-transfer} and~\eqref{cmp:reflection-mass}
+proves~\eqref{cmp:compiler-bound}.
+\end{proof}
+
+For an absolute gap, apply the theorem to the test and its complement.
+One of these two fixed uniform reductions has a positive
+inverse-polynomial gap on an infinite subsequence whenever binding fails.
