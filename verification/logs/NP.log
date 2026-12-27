@@ -1,3 +1,0 @@
-'OwfCommit.VerifierChecks.recognized' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OwfCommit.VerifierChecks.test_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OwfCommit.VerifierChecks.test_argument' depends on axioms: [propext, Classical.choice, Quot.sound]

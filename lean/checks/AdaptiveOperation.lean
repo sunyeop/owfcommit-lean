@@ -1,11 +1,11 @@
-import V19AdaptiveVerifierProgram
+import OwfCommit.Circuits.AdaptiveControl.AdaptiveVerifierProgram
 
 namespace AdaptiveOperationChecks
-open OwfCommit ClassicalInteraction GuessCircuitCost HamiltonianProtocol V19AdaptiveVerifierProgram
+open OwfCommit ClassicalInteraction GuessCircuitCost HamiltonianProtocol AdaptiveVerifierProgram
 
 /-- When the delivered raw packet is the singleton [true], emit X on the first
 private qubit. All other request prefixes in this test emit an empty one-qubit word. -/
-private def selector : V19UniformWordMachine.Program := ⟨0,22,#v[
+private def selector : UniformWordMachine.Program := ⟨0,22,#v[
   .pop 0 5 5 1,
   .pop 0 5 2 5,
   .pop 0 5 5 3,
@@ -31,19 +31,19 @@ private def selector : V19UniformWordMachine.Program := ⟨0,22,#v[
   .halt]⟩
 
 -- The observer is unused by response delivery.
-private def tables : Program := ⟨⟨selector,32,0⟩,V19UniformSender.haltMachine⟩
+private def tables : Program := ⟨⟨selector,32,0⟩,SenderMachine.haltMachine⟩
 
 private def delivered (n h : ℕ) (graph : Graph h) (i : Fin (SequentialSoundness.logSquaredRounds n))
-    (hist : History h) (b : Bool) : V19AdaptiveVerifierQuery.Query :=
+    (hist : History h) (b : Bool) : AdaptiveVerifierQuery.Query :=
   request ⟨n,h,graph,2,i⟩ hist (.deliver [b])
 
-private def block (b : Bool) : V19GateStream.Block :=
-  ⟨1,if b then [V19FiniteGateSet.stepOf (.x 0)] else [],[],[]⟩
+private def block (b : Bool) : GateStream.Block :=
+  ⟨1,if b then [FiniteGateSet.stepOf (.x 0)] else [],[],[]⟩
 
 example (n h : ℕ) (graph : Graph h) (i : Fin (SequentialSoundness.logSquaredRounds n))
     (hist : History h) (b : Bool) :
     ((tables.gates.run n (delivered n h graph i hist b).encode).map
-      V19UniformWordMachine.Result.output) = some (V19GateStream.encode (block b)) := by
+      UniformWordMachine.Result.output) = some (GateStream.encode (block b)) := by
   cases b <;> rfl
 
 example (n h : ℕ) (graph : Graph h) (i : Fin (SequentialSoundness.logSquaredRounds n))

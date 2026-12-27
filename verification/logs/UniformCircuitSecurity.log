@@ -1,0 +1,79 @@
+OwfCommit.UniformCircuitSecurity.one_processor :
+  ∃ U,
+    ∀ (w : ℕ → ℕ) (g : FunctionFamily w) (a : OWF g) (R : ArgumentReduction.Relation), MachineNP.IsNP R → Argument a U R
+OwfCommit.FrontierCircuit.Honest.ArgumentCode.pathwise {R : ArgumentReduction.Relation} {P : BitProtocol}
+  {D : UniformDirectedCompiler.Compiler R} (U : FrontierCircuit.Honest.ArgumentCode P D) :
+  ∃ c k, ∀ (v : CircuitHonest.Repetitions P D), ∀ y ∈ (U.metered v).support, y.1 = v.output ∧ y.2 ≤ c * (v.size + 1) ^ k
+OwfCommit.FrontierCircuit.Honest.ArgumentCode.accepts {R : ArgumentReduction.Relation} {P : BitProtocol}
+  {D : UniformDirectedCompiler.Compiler R} (U : FrontierCircuit.Honest.ArgumentCode P D) (ok : PerfectlyCorrect P)
+  (n : ℕ) {x w : Message} (hw : R x w) :
+  ∃ z,
+    z.n = n ∧
+      z.x = x ∧
+        z.w = w ∧
+          ∀ (q : CircuitHonest.Repetitions P D),
+            q.sample = z →
+              U.repeated q = U.replay.measure q ∧
+                U.replay.measure q =
+                  PMF.pure
+                    ((WordAlgorithmFields.fields fun i =>
+                        CircuitHonest.wire (CircuitHonest.play q.sample (q.coins i))) ++
+                      [true])
+OwfCommit.FrontierCircuit.Simulation.physical {K : ArgumentReduction.ReductionModel} {R : ArgumentReduction.Relation}
+  (D : ArgumentReduction.WitnessPreservingReduction K R) (W : RelationExecution.RelationViewModel) (P : BitProtocol)
+  (select : W.Verifier → W.Simulator) (alg : W.Verifier → CircuitSimulator.Algorithm)
+  (h : CircuitSimulator.Implementation D W P select alg) (secure : CircuitSimulator.SecureWith D W P alg) :
+  FrontierCircuit.Simulation.Physical D W P select alg
+OwfCommit.FrontierCircuit.Control.joint {q : ℕ → ℕ} {B : FrontierCircuit.Control.Static q}
+  {A : FrontierCircuit.Control.Online q} (h : FrontierCircuit.Control.Implements B A) (n r : ℕ)
+  (ρ : Bits n → Bits n → Operator (2 ^ q n * r)) :
+  (RewindCircuit.extend r (FrontierCircuit.operator (B.atSize n)) * ∑ x, ∑ y, B.place n r x y (ρ x y)) *
+      Matrix.conjTranspose (RewindCircuit.extend r (FrontierCircuit.operator (B.atSize n))) =
+    ∑ x,
+      ∑ y,
+        B.place n r x y
+          (RewindCircuit.extend r (FrontierCircuit.operator (A.atInput n x)) * ρ x y *
+            Matrix.conjTranspose (RewindCircuit.extend r (FrontierCircuit.operator (A.atInput n y))))
+OwfCommit.FrontierCircuit.Device.false_strategy_iff {R : ArgumentReduction.Relation} (T : CircuitModel.Strategy R) :
+  (∃ B, B.strategy = T) ↔ ∃ M, CircuitModel.graphStrategy R M = T
+OwfCommit.FrontierCircuit.Device.Security.games {K : ArgumentReduction.ReductionModel} {R : ArgumentReduction.Relation}
+  {D : ArgumentReduction.WitnessPreservingReduction K R}
+  {S : SZKApproximateRepeats.RoundFamily InputSizedVerifier.native} {P : BitProtocol}
+  {q : Device → SharedOpeningProgram.Hardware} (self : Device.Security D S P q) :
+  ArgumentTheorem.ArgumentSecurity D (Device.runs R) (Device.views D S q) P
+OwfCommit.FrontierCircuit.Device.full_marginal {K : ArgumentReduction.ReductionModel} {R : ArgumentReduction.Relation}
+  (D : ArgumentReduction.WitnessPreservingReduction K R)
+  (S : SZKApproximateRepeats.RoundFamily InputSizedVerifier.native) (P : BitProtocol)
+  (q : Device → SharedOpeningProgram.Hardware) (B : Device) (n : ℕ) (X : RelationExecution.TrueSample R) :
+  (CompiledViews.withReference
+          (OutputChannel.discard X.privateDim (TranscriptBridge.logFor Device.programs B P n D X).width)
+          X.referenceDim).apply
+      ((TranscriptBridge.fullViews Device.programs B P n D X).state false) =
+    ((Device.views D S q).views P B (q B) n X).state false
+OwfCommit.FrontierCircuit.Device.joint_views {K : ArgumentReduction.ReductionModel} {R : ArgumentReduction.Relation}
+  (D : ArgumentReduction.WitnessPreservingReduction K R) {Hs Ms : ℕ → Type} (F : (n : ℕ) → CompactReceiver.Codec (Hs n))
+  (L : (n : ℕ) → CompactReceiver.Incoming (Hs n) (Ms n))
+  (S : SZKApproximateRepeats.RoundFamily InputSizedVerifier.native) {P : BitProtocol}
+  {q : Device → SharedOpeningProgram.Hardware} (A : Device) (a : Device.Equivalent P A (q A))
+  (M : SharedOpeningProgram.Hardware) (n : ℕ) (X : RelationExecution.TrueSample R) :
+  (Device.views D S q).views P A M n X = (CircuitModel.comparison D F L S).views P (q A) M n X
+OwfCommit.FrontierCircuit.Strings.mean_square_iff {L : ℕ → ℕ} {P : BitProtocol} (poly : Poly id L) :
+  (∀ (m : ℕ → ℕ), (∀ (n : ℕ), m n ≤ L n) → FrontierCircuit.Strings.Binding P m) ↔
+    ∀ {base : ℕ → ℕ} (A : StringCommitment.Sender base) (R : LengthBridge.Response A),
+      StringCommitment.Uniform (LengthBridge.resize A R L) →
+        Negligible (LengthBridge.lengthMean L fun n l => LengthBridge.advantageAt P A R n l ^ 2)
+OwfCommit.CircuitClassical.compile_xor (f : Message → Message) (h : UniformTuringMachine.Polynomial List.length id f) :
+  ∃ c B, CircuitClassical.Correct f c B ∧ CircuitClassical.XorOracle f c B
+OwfCommit.CircuitClassical.XorOracle.uncompute {c : ℕ → ℕ} {f : Message → Message}
+  {B : FrontierCircuit.Control.Static (CircuitClassical.data c)} (h : CircuitClassical.XorOracle f c B) (n : ℕ)
+  (x : Bits n) :
+  FrontierCircuit.operator (B.atSize n) * FrontierCircuit.operator (B.atSize n) *
+      ProverResponseLaw.insert (CircuitBasis.input (CircuitClassical.data c n) (B.extra n) x) =
+    ProverResponseLaw.insert (CircuitBasis.input (CircuitClassical.data c n) (B.extra n) x)
+OwfCommit.CircuitLabel.Implementation.full_joint {A : Device} (L : CircuitLabel.Implementation A) (n : ℕ)
+  (t : Transcript) (c : Message) (p : ℕ) (P : BitProtocol) (o : Option Bool) (r : ℕ) (ρ : Operator (2 ^ p * r)) :
+  have K := RewindCircuit.extend r (L.full n t c p P o);
+  have E := RewindCircuit.extend r (ProverResponseLaw.insert (L.blank n p));
+  have J := RewindCircuit.extend r (CircuitLabel.Implementation.original A n t c p P o);
+  K * (E * ρ * Matrix.conjTranspose E) * Matrix.conjTranspose K =
+    E * (J * ρ * Matrix.conjTranspose J) * Matrix.conjTranspose E

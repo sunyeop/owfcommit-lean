@@ -1,20 +1,20 @@
-import V19StringCompile
+import OwfCommit.Strings.Compile
 
 /-! A concrete test of the uniform sender and the compiler. The two-round
 fixture checks the opening word against the proposed bit. It is used only
 to exercise the interfaces, with no security assumption. -/
-namespace OwfCommit.V19String.Example
+namespace OwfCommit.StringCommitment.Example
 
-open V19FiniteGateSet (basis stepOf)
-open V19GateStream (rawStep encodeStep)
-open V19LastProofArm (Coord desc)
-open V19BridgeProofCode (Block)
-open V19BridgeProofJobs (unary_room)
-open V19RoutineProofJoin (number)
-open V19RoutineProofRelease (literal)
-open V19RoutineProofSequence (serial)
-open V19SharedOpeningProgram (Hardware)
-open V19DecodeProofWalk (Steps)
+open FiniteGateSet (basis stepOf)
+open GateStream (rawStep encodeStep)
+open TerminalCircuitArm (Coord desc)
+open ArgumentImplementationCode (Block)
+open ArgumentImplementationJobs (unary_room)
+open WordAlgorithmJoin (number)
+open WordAlgorithmRelease (literal)
+open WordAlgorithmSequence (serial)
+open SharedOpeningProgram (Hardware)
+open VerifierInputWalk (Steps)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -42,7 +42,7 @@ theorem public_protocol : Public protocol := by
   · intro X r n u v h s F N T V S
     exact S
   · intro X r n u v h b F N T B V
-    exact V19RoutineProofEqual.words F V B
+    exact WordAlgorithmEqual.words F V B
 
 private def sendBlock : Block 1 := ⟨1,[stepOf (.h 1)]⟩
 private def preparation : Steps 1 := [stepOf (.h 0)]
@@ -67,7 +67,7 @@ theorem uniform (m : ℕ → ℕ) : Uniform (sender m) := by
   have one := number (unary_room id) 1
   refine ⟨one,one,fun _ _ _ => le_rfl,fun _ _ _ => le_rfl,?_,?_,?_,?_,?_,?_,?_⟩
   · intro n h c i
-    exact ⟨(V19LastProofArm.desc_length i).le,(V19LastProofArm.desc_length i).le⟩
+    exact ⟨(TerminalCircuitArm.desc_length i).le,(TerminalCircuitArm.desc_length i).le⟩
   · intro X r n u c h Q
     exact literal Q.fit sendBlock.encode
   · intro X r n u c h i Q Z
@@ -91,11 +91,11 @@ theorem valid_opening (m : ℕ → ℕ) (n : ℕ) (x : Row) (i : Coord 1) :
 theorem compiled :
     ∃ B : Hardware, ∃ k : ℕ → ℕ, Generated k ∧ ∀ n,
       ∃ seed : Block (1 + k n), Implements protocol (sender id) n B (k n) seed :=
-  compile public_protocol (uniform id) V19LastProofOutput.clock
+  compile_sampled_sender public_protocol (uniform id) TerminalCircuitOutput.clock
 
 theorem empty (i : ℕ) :
-    before protocol (sender id) 0 i = V19BootProofScript.Script.pure none := by
-  simp [before]
+    simulatePrefixAndSend protocol (sender id) 0 i = ProverInitializationScript.Script.pure none := by
+  simp [simulatePrefixAndSend]
 
 private theorem traffic (n l : ℕ) :
     Traffic protocol (sender id) n (List.replicate l ([false],[false])) := by
@@ -115,4 +115,4 @@ theorem positive (n : ℕ) (i : Fin (n+1)) :
   exact ⟨⟨⟨n+1,1,Nat.zero_lt_one,Nat.lt_succ_self 1,q 1⟩,rfl,rfl⟩,⟨⟨n+1,q 2⟩,rfl,rfl⟩⟩
 
 end
-end OwfCommit.V19String.Example
+end OwfCommit.StringCommitment.Example

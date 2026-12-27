@@ -1,0 +1,31 @@
+{
+  "proof_input_sha256": "64ab69046b46b37eb59f5c2f4bef5bae7bf5ec9c48a51254734dca1ec98c991e",
+  "modules": 3209,
+  "object_parts": 3221,
+  "serialized_entries": 105390,
+  "theorem_entries": 54257,
+  "different_binder_scopes": 4,
+  "scope_changes": [
+    {
+      "file": "OwfCommit/Arguments/Provers/UniformCosts.olean",
+      "declaration": "OwfCommit.NPUniformCosts.decodedCheck.eq_1",
+      "scopes": 1
+    },
+    {
+      "file": "OwfCommit/Circuits/Turing/TMReverseSteps.olean",
+      "declaration": "OwfCommit.CircuitTMReverse.translate.eq_3",
+      "scopes": 1
+    },
+    {
+      "file": "OwfCommit/Circuits/Turing/TMReverseSteps.olean",
+      "declaration": "OwfCommit.CircuitTMReverse.translate.eq_6",
+      "scopes": 1
+    },
+    {
+      "file": "OwfCommit/Circuits/Turing/TMReverseSteps.olean",
+      "declaration": "OwfCommit.CircuitTMReverse.translate.eq_4",
+      "scopes": 1
+    }
+  ],
+  "bodies_and_recursor_rules_match": true
+}

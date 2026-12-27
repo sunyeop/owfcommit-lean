@@ -1,9 +1,9 @@
 \section{Statistical zero knowledge for NP}
 \label{sec:zk}
 In Blum's Hamiltonian-cycle protocol~\cite{Blum86}, the prover commits
-to the adjacency matrix of a relabeled graph. We use the sequential
-bit commitments of Corollary~\ref{cor:strings}. Dupuis et
-al.~\cite[Protocol~18 and Theorem~6]{DupuisEtAl26} use parallel
+to the adjacency matrix of a relabeled graph. We commit to the entries
+sequentially and use the security of each bit commitment directly.
+Dupuis et al.~\cite[Protocol~18 and Theorem~6]{DupuisEtAl26} use parallel
 commitments with perfect hiding, unique openings and open-once binding.
 In the variant of Lombardi, Ma and
 Spooner~\cite[Section~5.3.2, footnote~26]{LMS22}, the prover makes
@@ -23,21 +23,31 @@ and those openings. It rejects malformed responses.
 
 Encode each cycle by its sorted undirected edge set. Given a witness
 cycle in $G$, the prover can disclose its image under $\pi$. Perfect
-correctness of the commitments gives perfect completeness. The standard
-witness-preserving reduction to Hamiltonian cycle covers every NP
-relation. When it decides a trivial instance directly, use a triangle
-for a yes instance and an edgeless three-vertex graph for a no instance.
+correctness of the commitments gives perfect completeness. For an
+arbitrary NP relation, encode its verification circuit as a formula
+in conjunctive normal form and use the standard witness-preserving
+reduction to directed Hamiltonian cycle. Replace each vertex by a path
+of three vertices, attaching incoming edges at one end and outgoing
+edges at the other. Each directed cycle through all vertices expands
+to a Hamiltonian cycle in the undirected graph. Conversely, a Hamiltonian
+cycle must traverse each path from end to end, so it projects to a
+directed Hamiltonian cycle after a choice of orientation.
 
 For soundness, a uniform QPT algorithm jointly prepares a polynomial-size
 non-Hamiltonian graph and the prover's state. They may be correlated, and
 the prover may perform the preparation. We average over this generator
-and the interaction. For zero knowledge, fix any true input and witness.
-The simulator for a uniform QPT verifier receives the public input and
-the verifier's auxiliary register, which may be entangled with an
-untouched reference. It runs uniformly without the witness. Bounded
-rejection sampling with a fixed legal permutation on exhaustion gives
-negligible sampling error in strict polynomial time. Every legal
-permutation preserves completeness.
+and the interaction. For zero knowledge, the simulator for a fixed
+uniform QPT verifier receives the public input and the verifier's
+auxiliary register, which may be entangled with an untouched reference.
+It works without a witness. Under any fixed polynomial bound on the
+statement length, both $h$ and $m$ are polynomially bounded in $n$.
+
+To sample a permutation, the prover and simulator draw independent
+uniform $\lceil\log(h!)\rceil$-bit integers and use the first index
+below $h!$. Each trial succeeds with probability at least $1/2$.
+After $n$ failed trials they use the identity permutation. This
+changes the distribution by at most $2^{-n}$ in statistical distance
+and preserves perfect completeness.
 
 \Needspace{11\baselineskip}
 \subsection{Soundness against quantum provers}
@@ -80,9 +90,10 @@ prover state as above, and every uniform QPT prover, the honest verifier
 accepts with probability at most $1/2+\negl(n)$.
 \end{theorem}
 \begin{proof}
-Let $p_i$ be the acceptance probability on challenge $i$ and
-$p=(p_0+p_1)/2$. For the analysis let $\psi$ purify the state after
-the commitments, with an untouched copy of the graph and transcripts. Dilate the
+Let $p_i$ be the acceptance probability with the challenge fixed to
+$i$, counting any earlier abort as a rejection. Put $p=(p_0+p_1)/2$.
+For the analysis let $\psi$ purify the state after the commitments,
+with an untouched copy of the graph and transcripts. Dilate the
 prover's two response circuits to unitaries $U_i$ on the same padded
 workspace. Let $D_i$ project onto responses that the public checks
 accept and put $P_i=U_i^\dagger D_iU_i$. The reduction measures only
@@ -139,8 +150,8 @@ and send a malformed answer on challenge 1.
 \subsection{Simulating the verifier}
 Fix a true graph and a witness cycle. Let $\epsilon(n)$ be the hiding
 error of one bit commitment. We compare the real and simulated states
-of the verifier's workspace, its classical messages, and any reference
-entangled with its auxiliary input~\cite[Section~3.2]{Watrous}.
+of the verifier's workspace, including any retained messages, jointly
+with a reference entangled with its auxiliary input~\cite[Section~3.2]{Watrous}.
 
 \begin{lemma}[The verifier view on a correct challenge guess]\label{zk:match}
 A simulator can guess the challenge and run the whole matrix commitment
@@ -152,17 +163,16 @@ output after answering the challenge is $O(\delta)$ in trace distance
 from the real final view.
 \end{lemma}
 \begin{proof}
-Guess a fair bit $g$. On $g=0$ commit to a random relabeling of $G$ and
-retain all openings. On $g=1$ sample a uniform labeled Hamiltonian cycle
-$C$, commit to its matrix, and retain the openings on $C$. On an abort
-or malformed challenge, use a fixed challenge for the match test and
-return the actual abort view. In a comparison experiment, commit to
-the real relabeled graph on both guesses. Up to the match test, the
-guess is independent of the challenge and the verifier's view. On a
-match, use the witness to give the honest response. Twice the
-subnormalized matched output is therefore exactly the real view.
-We use exact permutations in this comparison and add the negligible
-sampling errors at the end.
+First analyze uniform permutations. Guess a fair bit $g$. On $g=0$
+commit to a random relabeling of $G$ and retain all openings. On $g=1$
+randomly relabel a fixed spanning cycle to obtain $C$, commit to its
+matrix, and retain the openings on $C$. On an abort or malformed
+challenge, use 0 for the match test and return the actual abort view.
+In a comparison experiment, commit to the real relabeled graph on
+either guess. Up to the match test, the guess is independent of the
+challenge and the verifier's view. On a match, use the witness to
+give the honest response. Twice the subnormalized matched output
+is therefore the real view.
 
 For $g=1$, take $C$ to be the image of the witness cycle under the
 uniform permutation $\pi$ in the comparison experiment. This gives
@@ -176,8 +186,10 @@ saved tapes. The switched session still uses fresh sender randomness.
 Summing the hiding errors and averaging over $\pi$ costs at most
 $m\epsilon(n)$ even with the data needed to answer the cycle challenge.
 The match test and response map are trace-nonincreasing. Applying them
-with the original weights bounds both the match probability and the
-matched output.
+with the original weights bounds the match probability and the
+matched output. Bounded sampling changes each experiment by at most
+$2^{-n}$ before rescaling. Thus it adds at most $2^{1-n}$ for the doubled
+matched branch and $2^{-n}$ for the honest view.
 \end{proof}
 
 \begin{lemma}[Simulating with two phase shifts]\label{zk:rewind}
@@ -185,10 +197,13 @@ There is a worst-case polynomial-time statistical simulator with error
 $O(\delta)$.
 \end{lemma}
 \begin{proof}
-Purify the simulator's coins, keep local copies of the classical
-messages, and dilate the known verifier circuit through the challenge.
-With zero-initialized work registers this gives an isometry $J$ on the
-auxiliary input. Lemma~\ref{zk:match} holds for every input, so
+Purify the simulator's coins, retain local copies of the classical
+messages, and dilate the interaction with the known verifier circuit.
+Record the match flag and preserve it while processing the response.
+On an abort keep the actual abort view, and on any other mismatch
+use a fixed output. With zero-initialized work registers this gives
+an isometry $J$ on the auxiliary input. Let $P$ project onto a match.
+Lemma~\ref{zk:match} holds for every input, so
 $H=J^\dagger PJ$ satisfies $\|H-I/2\|\le\delta$. For a projector
 $Q$, write $S_Q=I+(i-1)Q$. Apply Matsumoto's two phase shifts
 to the match and to the range of $J$~\cite[Section~2.2, Eq.~(2)]{Matsumoto06}.
@@ -201,19 +216,28 @@ all work registers zero and the auxiliary input unrestricted, then redo
 the dilation. The last term has operator norm at most $2\delta$, also
 after tensoring with the identity on the reference. For any purified
 input the output density operator is therefore $O(\delta)$ in trace
-norm from twice the subnormalized matched state. The final channel
-answers a match, returns the actual abort view on an abort, and uses a
-fixed output on any remaining mismatch. Contractivity and
-Lemma~\ref{zk:match} give the claimed error in worst-case polynomial time.
+norm from twice the subnormalized matched state. Tracing out the
+simulator's private registers and applying Lemma~\ref{zk:match} gives
+the claimed error in worst-case polynomial time.
 \end{proof}
 
 \subsection{Repeating the protocol}
 Repeat the protocol $k$ times with fresh honest coins and accept only
-if every round succeeds. Replace each round in turn by its simulator,
-supplying the verifier's current workspace together with its previous
-classical view. The single-round bound includes all correlations with
-the untouched reference. Contractivity under the remaining interactions
-and the triangle inequality give a total simulation error $O(k\delta)$.
+if every round succeeds. Replace each round in turn by its simulator
+on the verifier's current workspace. The single-round bound includes
+all correlations with the untouched reference. Contractivity under
+the remaining interactions and the triangle inequality give a total
+simulation error $O(k\delta)$.
+
+To include a separate public transcript, augment the verifier with a
+register that records each commitment exchange, the challenge bit when
+present and valid, the delivered response and any abort. A missing or
+malformed challenge gives a common no-challenge symbol followed by an
+abort. Only the original workspace affects the verifier's decisions,
+so discarding the record gives the original view. Simulating the
+enlarged verifier gives the record jointly with the final workspace
+and reference up to negligible trace distance, even if the verifier
+erases messages.
 
 For soundness, let $s_j$ be the probability that all first $j$ rounds
 pass, with $s_0=1$. Scan the rounds backwards from $k$, tossing a fair

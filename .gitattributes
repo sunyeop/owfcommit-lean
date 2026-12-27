@@ -3,3 +3,4 @@
 lean/** -text !eol
 verification/** -text !eol
 *.pdf binary
+docs/ProofMap.ko.html linguist-generated=true -diff

@@ -1,0 +1,93 @@
+OwfCommit.CanonicalCircuit.checked_bytes_iff (d : ℕ → ℕ) (w : ℕ → Message) :
+  (UniformTuringMachine.Polynomial id (fun n => List.replicate n true) w ∧
+      ∀ (n : ℕ), portCheck (pack (d n) (pack n (w n))) = true) ↔
+    ∃! A, A.serialized = w
+OwfCommit.CircuitAdaptiveSource.Source.Installed.law {A : CircuitAdaptiveSource.Source} {I B : CircuitModel.Interface}
+  {R : Relation} (H : A.Installed B I) (h : A.FalseOnly R) (i : I.FalseOnly R) (n : ℕ) :
+  (I.generate i n).law = (A.generate h n).law
+OwfCommit.AdaptiveVerifier.Family.source_and_target {R : Relation} (A : AdaptiveVerifier.Family) {d : ℕ → ℕ}
+  {f : FunctionFamily d} (hf : LengthNormalization.Secure f) (C : UniformDirectedCompiler.Compiler R) :
+  CircuitContinuation.Matches A.verifier A.target.denote ∧
+    Poly id A.verifier.cap ∧ A.Cost C (protocol hf) ∧ Device.VerifierCost C (protocol hf) A.target
+OwfCommit.AdaptiveVerifier.Watch.full_event {K : ReductionModel} {R : Relation} (D : WitnessPreservingReduction K R)
+  (A : AdaptiveVerifier.Family) (P : BitProtocol) (n : ℕ) (X : TrueSample R)
+  (test : List TranscriptBridge.Event → Prop) :
+  (∑ b,
+      if test ((TranscriptBridge.logFor AdaptiveVerifier.programs A P n D X).decode b) then
+        TranscriptBridge.sector b b (TranscriptBridge.fullReal AdaptiveVerifier.programs A P n D X)
+      else 0) =
+    ∑ b,
+      if test ((TranscriptBridge.logFor Device.programs A.target P n D X).decode b) then
+        TranscriptBridge.sector b b (TranscriptBridge.fullReal Device.programs A.target P n D X)
+      else 0
+OwfCommit.AdaptiveVerifier.Watch.full_readout {K : ReductionModel} {R : Relation} (D : WitnessPreservingReduction K R)
+  (A : AdaptiveVerifier.Family) (P : BitProtocol) (n : ℕ) (X : TrueSample R) {Z : Type} [AddCommMonoid Z]
+  (f : List TranscriptBridge.Event → ClassicalInteraction.JointOperator X.privateDim X.referenceDim →+ Z) :
+  AdaptiveVerifier.Watch.read (TranscriptBridge.logFor AdaptiveVerifier.programs A P n D X)
+      (TranscriptBridge.fullReal AdaptiveVerifier.programs A P n D X) f =
+    AdaptiveVerifier.Watch.read (TranscriptBridge.logFor Device.programs A.target P n D X)
+      (TranscriptBridge.fullReal Device.programs A.target P n D X) f
+OwfCommit.AdaptiveSender.Family.Installed.same {A : AdaptiveSender.Family} {I : CircuitModel.Interface} {c k : ℕ}
+  (H : A.Installed c k I) (P : BitProtocol) (n : ℕ) (cap : P.rounds n ≤ c * (n + 1) ^ k) (live : Transcript → Bool) :
+  CircuitModel.BitPrefix.law (I.sender n) P n live = CircuitModel.BitPrefix.law (A.circuit n) P n live ∧
+    ∀ (b : Bool),
+      OpeningMixture.score (NativeSenderOpening.test (I.sender n) P n live) P n b =
+        OpeningMixture.score (NativeSenderOpening.test (A.circuit n) P n live) P n b
+OwfCommit.AdaptiveSender.discard_joint {q s : ℕ} (A : Program q s) (ok : CircuitDefer.Valid A) (r : ℕ)
+  (ρ : Operator (2 ^ q * r)) :
+  (CompiledViews.withReference (CircuitDefer.port A).discard r).apply ρ =
+    (CompiledViews.withReference (AdaptiveSender.discard A ok) r).apply ρ
+OwfCommit.AdaptiveSender.binary_joint {q s : ℕ} (A : Program q s) (ok : CircuitDefer.Valid A) (t : Bits s → Bool)
+  (b : Bool) (L : Fin (2 ^ (s + 2)) → Bool) (e : ∀ (h : Bits s), L (CircuitDefer.record h) = t h) {r : ℕ}
+  (ρ : ClassicalInteraction.JointOperator (2 ^ q) r) :
+  ((CircuitDefer.port A).test L).branch b ρ = (AdaptiveSender.binary A ok t).branch b ρ
+OwfCommit.CircuitOracle.Realizes.controlled_joint {d : ℕ → ℕ} {f : FunctionFamily d}
+  {C : FrontierCircuit.Control.Static (CircuitOracle.controlWidth d)}
+  (h : CircuitOracle.Realizes (CircuitOracle.controlled f) C) (n r : ℕ) (b a : Bool)
+  (ρ : Operator (2 ^ n * 2 ^ d n * r)) :
+  RewindCircuit.extend r (FrontierCircuit.operator (C.atSize (n + 1))) *
+        (RewindCircuit.extend r (CircuitOracle.branch C n b) * ρ *
+          Matrix.conjTranspose (RewindCircuit.extend r (CircuitOracle.branch C n a))) *
+      Matrix.conjTranspose (RewindCircuit.extend r (FrontierCircuit.operator (C.atSize (n + 1)))) =
+    RewindCircuit.extend r (CircuitOracle.branch C n b) *
+        (RewindCircuit.extend r (if b = true then CircuitOracle.U f n else 1) * ρ *
+          Matrix.conjTranspose (RewindCircuit.extend r (if a = true then CircuitOracle.U f n else 1))) *
+      Matrix.conjTranspose (RewindCircuit.extend r (CircuitOracle.branch C n a))
+OwfCommit.CircuitOracle.Realizes.twice_joint {d : ℕ → ℕ} {f : FunctionFamily d} {B : FrontierCircuit.Control.Static d}
+  (h : CircuitOracle.Realizes f B) (n r : ℕ) (ρ : Operator (2 ^ n * 2 ^ d n * r)) :
+  RewindCircuit.extend r (FrontierCircuit.operator (B.atSize n ++ B.atSize n)) *
+        (RewindCircuit.extend r (CircuitOracle.init B n) * ρ *
+          Matrix.conjTranspose (RewindCircuit.extend r (CircuitOracle.init B n))) *
+      Matrix.conjTranspose (RewindCircuit.extend r (FrontierCircuit.operator (B.atSize n ++ B.atSize n))) =
+    RewindCircuit.extend r (CircuitOracle.init B n) * ρ *
+      Matrix.conjTranspose (RewindCircuit.extend r (CircuitOracle.init B n))
+OwfCommit.TranscriptBridge.Terminal.adaptive_full {K : ReductionModel} {R : Relation}
+  {D : WitnessPreservingReduction K R} {A : AdaptiveVerifier.Family} {P : BitProtocol}
+  {E : HonestImplementationTiming.Protocol P} {U : ℕ → ℕ} {W : TranscriptBridge.Terminal.Writer}
+  {H : TranscriptBuffer.Processor} {n B : ℕ} {X : TrueSample R}
+  (proof : TranscriptBridge.Terminal.Complete A.target.presentation E D W H n X B U) :
+  let L := TranscriptBridge.logFor AdaptiveVerifier.programs A P n D X;
+  have f := fun b => TranscriptBridge.feed L.update L.initial ((H.log B).decode b);
+  (CompiledViews.withReference (TranscriptBuffer.relabel X.privateDim f) X.referenceDim).apply
+      (ClassicalInteraction.jointToOperator
+        (TranscriptBridge.Terminal.state A.target.presentation P (W.step B B) n D X (TranscriptBuffer.start B))) =
+    (TranscriptBridge.fullViews AdaptiveVerifier.programs A P n D X).state false
+OwfCommit.TranscriptBridge.Terminal.adaptive_channel {K : ReductionModel} {R : Relation}
+  {D : WitnessPreservingReduction K R} {A : AdaptiveVerifier.Family} {P : BitProtocol}
+  {E : HonestImplementationTiming.Protocol P} {U : ℕ → ℕ} {W : TranscriptBridge.Terminal.Writer}
+  {H : TranscriptBuffer.Processor} {n B : ℕ} {X : TrueSample R}
+  (proof : TranscriptBridge.Terminal.Complete A.target.presentation E D W H n X B U)
+  (guard : RoundScheduleTraffic.Guard P n (U n)) :
+  have Y := TranscriptBridge.lifted D Device.programs A.target n X;
+  CircuitModel.SameChannel
+    (TranscriptBridge.real (TranscriptBridge.programs AdaptiveVerifier.programs)
+      (TranscriptBridge.observed AdaptiveVerifier.programs A Y.privateDim (TranscriptBuffer.update B)) P n Y.vertices
+      Y.graph Y.witness (Y.privateDim * 2 ^ (B + 2)))
+    (TranscriptBridge.Terminal.run A.target.presentation P (W.step B B) n Y.vertices Y.graph Y.witness Y.privateDim ⋯ ⋯)
+OwfCommit.TranscriptBridge.Terminal.exists_common_writer_and_reader :
+  ∃ writer reader,
+    ∀ {d' : ℕ → ℕ} {f' : FunctionFamily d'} (h : LengthNormalization.Secure f') (T : Relation),
+      MachineNP.IsNP T →
+        TranscriptBuffer.WithProcessor h reader T ∧
+          ∀ {M : ReductionModel} (D' : WitnessPreservingReduction M T),
+            TranscriptBridge.Terminal.Public h D' writer reader

@@ -1,0 +1,32 @@
+test_nested_modules_with_the_same_stem (test_kernel.DependencyAudit.test_nested_modules_with_the_same_stem) ... ok
+test_nested_private_gap (test_kernel.DependencyAudit.test_nested_private_gap) ... ok
+test_nested_unused_axiom (test_kernel.DependencyAudit.test_nested_unused_axiom) ... ok
+test_omitted_module (test_kernel.DependencyAudit.test_omitted_module) ... ok
+test_omitted_nested_module (test_kernel.DependencyAudit.test_omitted_nested_module) ... ok
+test_private_gap (test_kernel.DependencyAudit.test_private_gap) ... ok
+test_project_axiom (test_kernel.DependencyAudit.test_project_axiom) ... ok
+test_transitive_axiom (test_kernel.DependencyAudit.test_transitive_axiom) ... ok
+test_unsafe (test_kernel.DependencyAudit.test_unsafe) ... ok
+test_valid (test_kernel.DependencyAudit.test_valid) ... ok
+test_circuit_entry_point_required_even_if_roots_match (test_verify.Manifest.test_circuit_entry_point_required_even_if_roots_match) ... ok
+test_digest_tracks_proofs_and_checks (test_verify.Manifest.test_digest_tracks_proofs_and_checks) ... ok
+test_dotted_stem_is_not_a_directory (test_verify.Manifest.test_dotted_stem_is_not_a_directory) ... ok
+test_entry_point_required_even_if_roots_match (test_verify.Manifest.test_entry_point_required_even_if_roots_match) ... ok
+test_invalid_roots (test_verify.Manifest.test_invalid_roots) ... ok
+test_missing_or_ambiguous_library (test_verify.Manifest.test_missing_or_ambiguous_library) ... ok
+test_nested_names_and_manifest (test_verify.Manifest.test_nested_names_and_manifest) ... ok
+test_top_level_sources_need_registration (test_verify.Manifest.test_top_level_sources_need_registration) ... ok
+test_invalid_reports (test_verify.Reports.test_invalid_reports) ... ok
+test_invalid_requests (test_verify.Reports.test_invalid_requests) ... ok
+test_module_count (test_verify.Reports.test_module_count) ... ok
+test_valid_reports (test_verify.Reports.test_valid_reports) ... ok
+test_exact_signature (test_verify.SignatureChecks.test_exact_signature) ... ok
+test_registered_endpoints_in_checked_sources (test_verify.SignatureChecks.test_registered_endpoints_in_checked_sources) ... ok
+test_similar_name_and_incidental_reference (test_verify.SignatureChecks.test_similar_name_and_incidental_reference) ... ok
+test_metadata_change (test_verify_frontier.SourceAudit.test_metadata_change) ... ok
+test_missing_or_duplicate_banner (test_verify_frontier.SourceAudit.test_missing_or_duplicate_banner) ... ok
+test_source_bodies_and_local_line_endings (test_verify_frontier.SourceAudit.test_source_bodies_and_local_line_endings) ... ok
+test_source_change (test_verify_frontier.SourceAudit.test_source_change) ... ok
+----------------------------------------------------------------------
+Ran 29 tests in 44.496s
+OK

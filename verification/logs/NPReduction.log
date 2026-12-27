@@ -1,0 +1,3 @@
+'OwfCommit.NPReductionChecks.recognized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.NPReductionChecks.test_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwfCommit.NPReductionChecks.test_argument' depends on axioms: [propext, Classical.choice, Quot.sound]

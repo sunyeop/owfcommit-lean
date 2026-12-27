@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/cslib-community/cslib-frontier",
+  "revision": "f76230fd861a20f6bdb605224b951319bd4d8d9a",
+  "sources": {
+    "CslibFrontier/Foundations/Quantum/Hadamard.lean": {
+      "local": "OwfCommit/Frontier/Hadamard.lean",
+      "sha256": "896a6ca2e75228a3d55913491e5fec2e6266f4dfea1923f90e75a27268c04f7e"
+    },
+    "CslibFrontier/Foundations/Quantum/Measurement.lean": {
+      "local": "OwfCommit/Frontier/Measurement.lean",
+      "sha256": "6b9df6eab1030ce96dcda65090e0f7d52f8c692ca5edfb8b9d17342132dbde15"
+    },
+    "CslibFrontier/Foundations/Quantum/Qubits.lean": {
+      "local": "OwfCommit/Frontier/Qubits.lean",
+      "sha256": "3d9fc77e2a344bb26efdd7d9467a72229246071dd78671c4d7b6a263fa0f84df"
+    },
+    "CslibFrontier/Computability/Circuit/Quantum/Basic.lean": {
+      "local": "OwfCommit/Frontier/Basic.lean",
+      "sha256": "0705b9a310097c3ef1e6f0cac29b1bf4252ecfbe4c69eb7d93006fa153ffbdbd"
+    },
+    "CslibFrontier/Computability/Circuit/Quantum/Code.lean": {
+      "local": "OwfCommit/Frontier/Code.lean",
+      "sha256": "9b27ffe5ed78f672a44a6da6fd1c304fef6537ed92f1d15b55661a2b7062be33"
+    }
+  },
+  "notices": {
+    "NOTICE": "00ca7e7559d6e01ec16116193da48c3df1b0a6ee4b95e2ca4967d876f6919f9b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+}

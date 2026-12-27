@@ -1,0 +1,81 @@
+OwfCommit.AdaptiveInstructionSelectorDictionary.initialized_invalid (q : ℕ)
+  (p : Bits (AdaptiveInstructionSelectorDictionary.width q))
+  (outside :
+    AdaptiveInstructionSelectorDictionary.count q ≤
+      ↑((FiniteGateSet.basis (AdaptiveInstructionSelectorDictionary.width q)) p)) :
+  have E := ProverResponseLaw.insert (AdaptiveInstructionLayer.sector q p);
+  SimulatorCost.run (AdaptiveInstructionSelectorDictionary.word q) * E = E
+OwfCommit.AdaptiveInstructionSelectorDictionary.block_with_reference (q r : ℕ)
+  (a b : Fin (AdaptiveInstructionSelectorDictionary.count q)) (ρ : Operator (2 ^ q * r)) :
+  have U := RewindCircuit.extend r (SimulatorCost.run (AdaptiveInstructionSelectorDictionary.word q));
+  have Ea :=
+    RewindCircuit.extend r
+      (ProverResponseLaw.insert (AdaptiveInstructionLayer.sector q ((AdaptiveInstructionSelectorDictionary.key q) a)));
+  have Eb :=
+    RewindCircuit.extend r
+      (ProverResponseLaw.insert (AdaptiveInstructionLayer.sector q ((AdaptiveInstructionSelectorDictionary.key q) b)));
+  have A := RewindCircuit.extend r (SimulatorCost.step ((AdaptiveInstructionLayerDictionary.instructions q).get a));
+  have B := RewindCircuit.extend r (SimulatorCost.step ((AdaptiveInstructionLayerDictionary.instructions q).get b));
+  U * (Ea * ρ * Matrix.conjTranspose Eb) * Matrix.conjTranspose U =
+    Ea * (A * ρ * Matrix.conjTranspose B) * Matrix.conjTranspose Eb
+OwfCommit.AdaptiveControlledWord.block_with_reference {q : ℕ} (branches : Bool → OpeningControlledGate.Word q) (r : ℕ)
+  (a b : Bool) (ρ : Operator (2 ^ q * r)) :
+  have U := RewindCircuit.extend r (SimulatorCost.run (AdaptiveControlledWord.word branches));
+  have Ea := RewindCircuit.extend r (ProverResponseLaw.insert (OpeningNativeControl.encoding a));
+  have Eb := RewindCircuit.extend r (ProverResponseLaw.insert (OpeningNativeControl.encoding b));
+  have A := RewindCircuit.extend r (SimulatorCost.run (branches a));
+  have B := RewindCircuit.extend r (SimulatorCost.run (branches b));
+  U * (Ea * ρ * Matrix.conjTranspose Eb) * Matrix.conjTranspose U =
+    Ea * (A * ρ * Matrix.conjTranspose B) * Matrix.conjTranspose Eb
+OwfCommit.AdaptiveMismatchReset.failure_branch (d : ℕ) {r : ℕ} (ρ : JointOperator d r) :
+  KrausEquality.referenceAction (AdaptiveMismatchReset.slice d) ρ = (AdaptiveVerifierTree.failureCall d).apply () ρ
+OwfCommit.AdaptiveFairDraw.bits_weight (d w : ℕ) {r : ℕ} (x : Bits w) (ρ : JointOperator d r) :
+  (AdaptiveFairDraw.bits d w).apply x ρ = (2 ^ w)⁻¹ • ρ
+OwfCommit.AdaptiveVerifierTree.matchedTree_branch (A : AdaptiveVerifierProgram.Program) (P : BitProtocol)
+  (J : GuessCircuitCost.Round) {r : ℕ} (z : Bool) (ρ : JointOperator J.d r) :
+  (AdaptiveVerifierTree.matchedTree A P J).apply z ρ =
+    (AdaptiveVerifierProgram.native.matchedInstrument A P J.n J.h J.graph J.d J.i).branch z ρ
+OwfCommit.AdaptiveOpcodeExecution.executes {q m : ℕ} (p : Bits m) (s : SimulatorCost.Step FiniteGateSet.gates (2 ^ q))
+  (tail : Message) (starts : List.ofFn p = GateStream.encodeStep (GateStream.rawStep s) ++ tail) :
+  SimulatorCost.run (AdaptiveOpcodeExecution.word q m) *
+      ProverResponseLaw.insert (AdaptiveInstructionLayer.sector q p) =
+    ProverResponseLaw.insert (AdaptiveInstructionLayer.sector q p) * SimulatorCost.step s
+OwfCommit.NativeGateValidation.native_all_dimensions (H : SharedOpeningProgram.Hardware) (n d : ℕ) (query : Message) :
+  have m := H.gates.fuel n;
+  NativeGateValidation.accepts m (NativeGateValidation.minimum m d) (NativeGateValidation.output H n query) =
+    (GateStreamPaddingOpening.load H n d query).isSome
+OwfCommit.GatePayloadHeaderExecution.accepted_forward {input : Message} {b : GateStream.Block}
+  (ok : GateStream.decode input = some b) (s : ℕ) {m : ℕ} (fits : List.length input ≤ m) :
+  SimulatorCost.run (GatePayloadHeaderExecution.word (b.qubits + s) m) *
+      ProverResponseLaw.insert
+        (GatePayloadHeaderExecution.stored (b.qubits + s) (AdaptiveGatePayload.bytes m input)
+          (AdaptivePhysicalStream.zeros m)) =
+    ProverResponseLaw.insert
+        (GatePayloadHeaderExecution.stored (b.qubits + s) (AdaptiveGatePayload.bytes m input)
+          (AdaptivePhysicalStream.zeros m)) *
+      SimulatorCost.run (CHVStartupWirePadding.padWord s b.forward)
+OwfCommit.DirectedStatementEdge.statement_entry {R : ArgumentReduction.Relation}
+  (C : UniformDirectedCompiler.Compiler R) (n m : ℕ) (x : Message)
+  (fits : List.length (UniformDirectedCompiler.statementInput n x) ≤ m)
+  (e : HamiltonianProtocol.Edge (C.toBinary.toReduction.target n x).vertices) (rail : Bits 2)
+  (a : Bits (DirectedStatementEdge.width C.statements (n + List.length x) m)) :
+  SimulatorCost.run (DirectedStatementEdge.word C.statements (n + List.length x) m ↑(↑e).1 ↑(↑e).2)
+      ((FiniteGateSet.basis (DirectedStatementEdge.width C.statements (n + List.length x) m)) a)
+      ((FiniteGateSet.basis (DirectedStatementEdge.width C.statements (n + List.length x) m))
+        (DirectedStatementEdge.initial C.statements (n + List.length x) m (UniformDirectedCompiler.statementInput n x)
+          rail)) =
+    if
+        a =
+          DirectedStatementEdge.initial C.statements (n + List.length x) m (UniformDirectedCompiler.statementInput n x)
+            (DirectedStatementEdge.changed rail ((C.toBinary.toReduction.target n x).graph e)) then
+      1
+    else 0
+OwfCommit.ReversibleOWF.of_owf {d : ℕ → ℕ} {f : FunctionFamily d}
+  (h : IsPostQuantumOWF (FairTapeMachine.original UniformInverter.backend d) f) :
+  ∃ C,
+    (PooledInverterSynthesis.Polynomial fun n => List.length (ReversibleOWF.compile C n)) ∧
+      ∀ (n : ℕ) (x : Bits n) (z : Bits (d n)) (a : Bits (ReversibleOWF.qubits C.machine n (d n))),
+        SimulatorCost.run (ReversibleOWF.compile C n) ((FiniteGateSet.basis (ReversibleOWF.qubits C.machine n (d n))) a)
+            ((FiniteGateSet.basis (ReversibleOWF.qubits C.machine n (d n)))
+              (ReversibleOWF.registers C.machine n (d n) x z)) =
+          if a = ReversibleOWF.registers C.machine n (d n) x fun j => z j ^^ f n x j then 1 else 0

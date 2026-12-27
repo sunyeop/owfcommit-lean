@@ -1,43 +1,85 @@
 # Statistically Hiding Commitments from Any Post-Quantum One-Way Function
 
-**Sunyeop Kim** · [Read the paper](paper/owf-commitments.pdf) · [LaTeX source](paper/main.tex) · [Main theorem](lean/V19Theorems.lean#L108) · [한국어 증명 안내](lean/ProofGuide.ko.md)
+**Sunyeop Kim** · [Paper](paper/owf-commitments.pdf) · [LaTeX](paper/main.tex) · [Proof guide](lean/ProofGuide.md) · [한국어 안내](lean/ProofGuide.ko.md) · [원고와 Lean 대조](docs/ProofMap.ko.md)
 
-Can two classical parties commit to a bit using a general one-way function
-when the sender or receiver can perform quantum computations? We give a
-construction in a uniform model of quantum computation and formalize its
-security in Lean 4. The same commitment gives a classical statistical
-zero-knowledge argument for every NP relation.
+Can two classical parties commit to a bit using only a one-way function
+that resists quantum inversion? We construct a statistically hiding,
+collapse-binding protocol and prove its security in Lean 4. The same
+commitment gives a classical statistical zero-knowledge argument for
+every NP relation.
 
-The [technical overview](paper/sections/overview.tex) explains how to record
-possible hash targets before the key arrives while preserving the sender's
-ability to detect a measurement. The proof bounds the expected size of a
-candidate set that the reduction never has to enumerate.
+The [technical overview](paper/sections/overview.tex) explains the main
+difficulty. A classical reduction can inspect a trial opening and return
+to the sender's saved state. Measuring a quantum opening may disturb
+that state. We finish the first phase of every leaf commitment before
+the receiver challenges a parent. This order lets us bound the expected
+number of candidate hash targets before the key arrives.
 
-## What Lean proves
+## Main theorems
 
-[`OwfCommit.V19Theorems.main`](lean/V19Theorems.lean#L108) takes a function
-family and a polynomially clocked classical machine. The machine must compute
-the family on every input. Every [uniform quantum inverter](lean/V19UniformInverter.lean)
-in the model must have negligible probability of finding a preimage of the
-image of a uniform input. The existence of such a family is an assumption.
+We assume a family of classical functions $f_n$ with two properties.
+A deterministic polynomial-time machine computes $f_n$ correctly on
+every $n$-bit input. For a uniform $n$-bit string $x$, each uniform
+quantum polynomial-time inverter given $1^n$ and $f_n(x)$ has negligible
+probability of finding any $n$-bit preimage.
 
-| Result | Guarantee in the formal model |
+| Lean entry point | What to read |
 | --- | --- |
-| [Bit commitment](lean/V19FixedExecution.lean) | Classical honest parties, perfect correctness, statistical hiding against unbounded quantum receivers and collapse-binding against uniform senders and distinguishers. The experiment verifies the opening before measuring the bit and leaves its witness unmeasured. |
-| [String commitment](lean/V19StringModel.lean) | Sequential executions use independent honest randomness. A uniform polynomial-time program generates the public length. The [binding proof](lean/V19StringSecurity.lean) covers the whole message. |
-| [NP argument](lean/V19Main.lean) | Perfect completeness and computational soundness. Acceptance is averaged over the interaction and each [uniform generator](lean/V19SharedOpeningProgram.lean#L392) that always prepares a false instance together with the prover's state. |
-| [Statistical zero knowledge](lean/RelationExecution.lean) | For each verifier, one simulator works for every true instance and witness within each polynomial length bound. The comparison includes the verifier's [retained state](lean/V19RetainedOutput.lean) and the untouched reference. No separate transcript of discarded messages is appended. |
+| [`OwfCommit.Theorems.commitments_and_zk`](lean/OwfCommit/Theorems.lean#L119) | Start with a clocked evaluator and one-wayness against finite-control programs. The conclusion constructs one protocol for bits, strings and NP arguments. |
+| [`OwfCommit.CircuitTheorems.commitments_and_zk`](lean/OwfCommit/CircuitTheorems.lean#L251) | Start with a uniform circuit one-way function. The [result](lean/OwfCommit/CircuitTheorems.lean#L192) includes circuit implementations, security experiments and time bounds. |
+| [`OwfCommit.CircuitConsequences.owf_iff_machine`](lean/OwfCommit/Circuits/OneWayness.lean#L40) | Compare the two assumptions for the same function family and output lengths. |
 
-The assumptions and conclusions use the repository's [finite control](lean/V19UniformWordMachine.lean)
-and [fixed gate set](lean/V19FiniteGateSet.lean). Equivalence with other
-definitions of quantum polynomial time is outside the formalization. The
-checks concern the Lean statements and proofs. They do not certify every
-sentence of the paper or establish the security of a particular function.
+The models use worst-case polynomial time, classical messages and
+[the same finite gates](lean/OwfCommit/Circuits/Gates/FiniteGateSet.lean)
+(H, T, X, CNOT, Toffoli and their inverses). A deterministic machine
+generates a gate list from the public size in unary. Actual inputs
+arrive on wires. The [two-way simulation](lean/OwfCommit/Circuits/Printing/Bridge.lean)
+accounts for classical control, intermediate measurements and retained
+quantum memory. For the specified experiments it preserves the joint
+outputs and the reference system. The proof fixes the gate set and the
+interfaces for messages, preparation and readout.
 
-## Check the proof
+## Security guarantees
 
-Use [Lean 4.34.0](lean/lean-toolchain), the [pinned dependencies](lean/lake-manifest.json)
-and Python 3.11 or newer. From the repository root run
+* **Bit commitments.** The [honest parties](lean/OwfCommit/Model/FixedExecution.lean)
+  run in classical polynomial time and have perfect correctness. Hiding
+  holds statistically against unbounded quantum receivers. In the
+  binding experiment the challenger verifies the opening before the
+  optional measurement of the committed bit. The opening witness stays
+  unmeasured.
+* **Strings.** Sequential sessions with fresh honest randomness hide
+  equal-length strings and give collapse-binding for the joint opening.
+  The parties may generate the public length or receive it before the
+  interaction. [The external-length theorem](lean/OwfCommit/Circuits/Consequences.lean#L75)
+  gives each fixed uniform sender a common negligible bound over all
+  candidate lengths within a polynomial bound.
+* **NP arguments.** The [witness-preserving reduction](lean/OwfCommit/Arguments/Reduction/NPReduction.lean)
+  gives perfect completeness. Fix a prover and an instance generator,
+  both running in uniform quantum polynomial time. If the generator
+  produces only false instances paired with a possibly correlated
+  prover state, the acceptance probability averaged over generation
+  and interaction is negligible.
+* **Statistical zero knowledge.** One efficient simulator per verifier
+  works without a witness. For each polynomial statement-length bound,
+  a common negligible trace-distance bound covers all true instances,
+  witnesses and joint auxiliary and reference states. The
+  [circuit theorem](lean/OwfCommit/Circuits/Printing/View.lean) also
+  covers a separate public record, including messages the verifier
+  discards. The circuit implements the simulator exactly. The comparison
+  with the real execution is statistical.
+
+## Reading and verification
+
+The [Lean directory](lean/README.md) contains a source guide and build
+instructions. The [Korean circuit guide](lean/CircuitGuide.ko.md)
+explains the direction of each simulation. The [proof map](docs/ProofMap.ko.md)
+compares the paper's arguments with the formal proofs, including changes
+of parameters and places where Lean proves a specialized lemma directly.
+[Download the interactive map](https://raw.githubusercontent.com/sunyeop/owfcommit-lean/lean-v3/docs/ProofMap.ko.html)
+and open the saved HTML file to read source excerpts and trace proof
+dependencies offline.
+
+With [Lean 4.34.0](lean/lean-toolchain) and Python 3.11 or later, run
 
 ```sh
 cd lean
@@ -45,41 +87,31 @@ lake exe cache get
 python checks/verify.py --no-cache --replay
 ```
 
-The script builds the library, runs eight checks and replays the logical
-declarations with `leanchecker --fresh`. It writes a report to
-`.lake/verification/verified.json`. For a shorter inspection after building,
-run `lake env lean checks/Claims.lean` and `lake env lean checks/Scope.lean`.
-The former [applies the theorems at their stated types](lean/checks/Claims.lean).
-The latter prints their statements and assumptions.
+The [verification record](verification/README.md) reports the declared
+assumptions, dependency traversal, kernel replay and checks on the
+published sources. The formal checks apply to the Lean statements
+and proofs. The paper is a separate mathematical exposition.
 
-The [verification record](verification/lean-audit-20261224.json) covers
-2,435 project modules and 87,111 distinct declarations. The
-[dependency check](verification/logs/Dependencies.log) reports only
-`propext`, `Classical.choice` and `Quot.sound`. The [Korean review](verification/lean-review-20261224.md)
-documents three runs, including the comparison of two compiled files that
-differed across builds. [File hashes](source.sha256) are relative to
-`lean/`. The [summary](audit.json) identifies the proof inputs and the
-main theorem.
+## Building the paper
 
-## Build the paper
-
-With the LNCS class (`llncs.cls`), pdfLaTeX and latexmk installed, run
-the following from the repository root. The references are included in
-the source.
+Install the LNCS class (`llncs.cls`), pdfLaTeX and latexmk. From the
+repository root run
 
 ```sh
 cd paper
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 ```
 
-## Version and authorship
+The bibliography is in the source. The output is `paper/build/main.pdf`.
 
-The [first version](https://github.com/sunyeop/owfcommit-lean/tree/lean-v1)
-took several intermediate bounds and implementation guarantees as additional
-hypotheses. The current main theorem derives the results from evaluation and
-one-wayness in the stated model. The [Korean guide](lean/README.md)
-maps each step to its Lean module.
+## Versions and authorship
+
+[lean-v1](https://github.com/sunyeop/owfcommit-lean/tree/lean-v1)
+took some intermediate bounds and implementations as hypotheses.
+[lean-v2](https://github.com/sunyeop/owfcommit-lean/tree/lean-v2)
+derived the main results from evaluation and one-wayness in the fixed
+machine model. This edition adds the uniform circuit comparison,
+external public lengths and joint simulation of the public record.
 
 Sunyeop Kim and OpenAI Codex worked jointly on the technical development.
-Codex drafted most of the manuscript. The author reviewed parts of the
-work. The formal checks are documented separately above.
+Codex drafted most of the manuscript. The author reviewed parts of the work.

@@ -2,9 +2,10 @@ import OwfCommit
 import Lean
 
 /-!
-Audit the kernel declarations of all top-level Lean sources in this flat project,
-including private names, generated declarations and structures. Imports must cover
-every source. Module membership is independent of the names of declarations.
+Audit the kernel declarations of every Lean source at the project root or
+under OwfCommit/, including private names, generated declarations and
+structures. The imports must cover every source. A declaration can belong
+to a module even when its name has a different namespace.
 
 Both worklists share a visited map. Each local module entry is checked
 even when Lean has coalesced multiple entries with the same name. The map also
@@ -17,6 +18,21 @@ open Lean
 namespace DependencyAudit
 
 private def allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+
+/-- Use Lean's module traversal for the library directory only. Each
+subdirectory contributes a component, so files with the same basename in
+different directories are checked independently. -/
+private def projectModules (root : System.FilePath) : IO (Array Name) := do
+  let names ← IO.mkRef (#[] : Array Name)
+  for entry in ← root.readDir do
+    if entry.path.extension != some "lean" then continue
+    let some stem := entry.path.fileStem | continue
+    names.modify (·.push (Name.mkSimple stem))
+  let library := root / "OwfCommit"
+  if ← library.pathExists then
+    forEachModuleInDir library fun name =>
+      names.modify (·.push (`OwfCommit ++ name))
+  return (← names.get).qsort Name.lt
 
 /-- Traverse every type and every body, including opaque terms, projection references,
 mutual inductives and the right hand sides of recursor rules. -/
@@ -71,10 +87,7 @@ run_cmd do
   let mut privates : Nat := 0
   let mut structures : Nat := 0
   let mut omitted : Array Name := #[]
-  for file in ← root.readDir do
-    if file.path.extension != some "lean" then continue
-    let some stem := file.path.fileStem | continue
-    let name := Name.mkSimple stem
+  for name in ← projectModules root do
     let some idx := env.getModuleIdx? name | do
       omitted := omitted.push name
       continue

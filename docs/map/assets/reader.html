@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@ · OWF Commitments</title>
+<meta name="source-sha256" content="@@DIGEST@@">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a href="#overview" class="skip">본문으로 이동</a>
+<header class="bar">
+  <div class="identity"><a href="#overview" aria-label="대응표 첫머리"><span class="mark" aria-hidden="true">∃</span> OWF Commitments</a></div>
+  <button id="contents" aria-controls="side" aria-expanded="false">목차</button>
+  <div id="lookup">
+    <label for="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></label>
+    <input id="search" type="search" autocomplete="off" spellcheck="false" aria-label="본문과 정리 이름 찾기" placeholder="본문과 정리 이름 찾기" aria-controls="hits" aria-expanded="false">
+    <kbd>/</kbd>
+    <div id="hits" hidden><div id="count" role="status"></div><div id="entries"></div></div>
+  </div>
+  <a class="original" href="https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/docs/@@SOURCE@@" title="GitHub에서 마크다운 원본 열기">Markdown ↗</a>
+</header>
+<div class="layout">
+  <aside id="side">
+    <nav aria-label="문서 목차">
+      <div class="eyebrow">증명 순서</div>
+      @@NAV@@
+    </nav>
+    <div class="guide">
+      <div class="eyebrow">원문 대조</div>
+      <p><span class="swatch paper">원고</span> <span class="swatch lean">Lean</span> 링크를 누르면 해당 부분을 바로 볼 수 있습니다.</p>
+      <p>한 문단이나 표의 같은 행에 양쪽 링크가 있으면 두 원문을 함께 엽니다.</p>
+      <p>Lean 창의 <b>증명 경로</b>에서 주정리와 연결된 선언을 단계별로 읽을 수 있습니다.</p>
+      <div class="minor">파일 @@FILES@@개 · 인용 구간 @@LINKS@@곳</div>
+    </div>
+  </aside>
+  <main>
+    <div class="front"><span>커밋먼트와 통계적 영지식</span> <b>lean-v3</b><b>Lean 4.34</b></div>
+    <article>@@BODY@@</article>
+    <footer><a href="#overview">처음으로 ↑</a><a href="https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/docs/@@SOURCE@@">마크다운 원본 ↗</a></footer>
+  </main>
+</div>
+<dialog id="reader" aria-labelledby="caption">
+  <div class="controls">
+    <h2 id="caption">원문 대조</h2>
+    <div class="actions">
+      <button id="prev" title="이전 항목" aria-label="이전 항목">←</button>
+      <span id="position"></span>
+      <button id="next" title="다음 항목" aria-label="다음 항목">→</button>
+      <button id="close" autofocus>닫기 <kbd>Esc</kbd></button>
+    </div>
+  </div>
+  <div id="excerpt"></div>
+  <div id="panes"></div>
+</dialog>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

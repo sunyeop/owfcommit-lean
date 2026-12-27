@@ -31,20 +31,48 @@ class DependencyAudit(unittest.TestCase):
         return subprocess.run(["lean", *args], cwd=self.root, env=env, text=True,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8")
 
-    def check_module(self, source, diagnostic=None):
-        (self.root / "OwfCommit.lean").write_text(source + "\n", encoding="utf-8")
-        built = self.lean("-o", "OwfCommit.olean", "OwfCommit.lean")
+    def compile_module(self, name, source):
+        path = Path(*name.split("."))
+        (self.root / path.parent).mkdir(parents=True, exist_ok=True)
+        (self.root / path.with_suffix(".lean")).write_text(source + "\n", encoding="utf-8")
+        built = self.lean("-o", str(path.with_suffix(".olean")), str(path.with_suffix(".lean")))
         self.assertEqual(built.returncode, 0, built.stdout)
+
+    def check_module(self, source, diagnostic=None, modules=1):
+        self.compile_module("OwfCommit", source)
         checked = self.lean("checks/Dependencies.lean")
         if diagnostic is None:
             self.assertEqual(checked.returncode, 0, checked.stdout)
-            self.assertIn("distinct declarations in 1 project modules", checked.stdout)
+            self.assertIn(f"distinct declarations in {modules} project modules", checked.stdout)
         else:
             self.assertNotEqual(checked.returncode, 0, checked.stdout)
             self.assertIn(diagnostic, checked.stdout)
 
     def test_valid(self):
         self.check_module("private theorem valid : True := True.intro")
+
+    def test_nested_modules_with_the_same_stem(self):
+        self.compile_module("OwfCommit.Left.Basic", "private theorem ok : True := True.intro")
+        self.compile_module("OwfCommit.Right.Basic", "private theorem ok : True := True.intro")
+        self.compile_module("OwfCommit.Theorems",
+                            "import OwfCommit.Left.Basic\nimport OwfCommit.Right.Basic")
+        self.check_module("import OwfCommit.Theorems\ntheorem valid : True := True.intro", modules=4)
+
+    def test_omitted_nested_module(self):
+        path = self.root / "OwfCommit" / "Nested"
+        path.mkdir(parents=True)
+        (path / "Omitted.lean").touch()
+        self.check_module("theorem valid : True := True.intro", "OwfCommit.Nested.Omitted")
+
+    def test_nested_private_gap(self):
+        self.compile_module("OwfCommit.Nested.Proof", "private theorem incomplete : True := by sorry")
+        self.check_module("import OwfCommit.Nested.Proof\ntheorem ok : True := True.intro",
+                          "Forbidden axiom")
+
+    def test_nested_unused_axiom(self):
+        self.compile_module("OwfCommit.Nested.Proof", "axiom unused : True")
+        self.check_module("import OwfCommit.Nested.Proof\ntheorem ok : True := True.intro",
+                          "Project axiom")
 
     def test_private_gap(self):
         self.check_module("private theorem incomplete : True := by sorry", "Forbidden axiom")
@@ -53,11 +81,7 @@ class DependencyAudit(unittest.TestCase):
         self.check_module("axiom unproved : True", "Project axiom")
 
     def test_transitive_axiom(self):
-        (self.root / "foreign").mkdir()
-        (self.root / "foreign/Extra.lean").write_text(
-            "axiom notProved : True\ntheorem relay : True := notProved\n", encoding="utf-8")
-        built = self.lean("-o", "foreign/Extra.olean", "foreign/Extra.lean")
-        self.assertEqual(built.returncode, 0, built.stdout)
+        self.compile_module("foreign.Extra", "axiom notProved : True\ntheorem relay : True := notProved")
         self.check_module("import foreign.Extra\ntheorem outer : True := relay", "Forbidden axiom")
 
     def test_omitted_module(self):

@@ -157,20 +157,70 @@ contradicting the gap of at least $d_0$ on the chosen subsequence.
 
 \begin{corollary}[Commitments to polynomial-length strings]
 \label{cor:strings}
-Sequentially committing to the bits of a polynomial-length message gives
-statistical hiding and collapse-binding for the whole message, with
-verification performed before the challenge measurement, under the same
-assumption and model.
+Let $m=m(n)$ be a polynomially bounded public length fixed before the
+interaction. The parties may compute $1^m$ from $1^n$ in polynomial
+time or receive $1^m$ as input. Under the assumptions of
+Theorem~\ref{thm:main}, committing to the $m$ bits sequentially gives
+statistical hiding and collapse-binding for the whole string. The
+challenger verifies all openings before the challenge measurement.
 \end{corollary}
 \begin{proof}
-For binding, sample a bit position from the padded index set before
-the commitments. Use the actual receiver there and simulate the others.
-Check all openings and dephase the preceding message bits. In one game
-the challenger also dephases the selected bit. It returns the witness in
-both games. The gaps for successive positions telescope since dephasing every bit
-dephases the whole message. Padding indices contribute zero. For hiding,
-switch the bits of the two equal-length messages one at a time while
-retaining the receiver's workspace.
+Use independent honest coins in each session. For hiding, switch
+between two equal-length strings one bit at a time. Each switch costs
+at most the bit hiding error $\epsilon(n)$, including the receiver's
+workspace from earlier sessions and its reference. The remaining
+sessions cannot increase trace distance, so the total cost is at most
+$m\epsilon(n)$.
+
+For binding, fix one uniform QPT sender and distinguisher for all
+lengths, with a common polynomial clock. Count timeouts and malformed
+openings as rejections.
+At length $\ell$, let $d_{\ell,i}$ be the acceptance probability before
+dephasing bit $i$ minus the probability afterwards, with all openings
+verified and bits $1,\ldots,i-1$ already dephased. Leave the witnesses
+unmeasured. These differences telescope to the string gap
+$d_\ell=\sum_{i=1}^\ell d_{\ell,i}$. Choose a polynomial $u(n)\ge m$
+with nonnegative integer coefficients and put $M=2^{\ceil{\log(u(n)+1)}}$.
+
+If $m$ is efficiently computable, sample $i$ uniformly from $[M]$ before
+the commitments. Use the actual receiver at $i$ and simulate the others.
+After verification and prefix dephasing, submit bit $i$ and its witness
+to the challenger. Reassemble the registers for the string distinguisher
+when the challenger returns them. Padding indices contribute zero, so the
+gap is $d_m/M$. By Theorem~\ref{thm:main} this is negligible, hence
+so is $d_m$.
+
+When $m$ is given externally, averaging over lengths could cancel
+gaps of opposite signs. We construct a test whose gap is nonnegative
+for every length and position. Draw $\ell,i$ independently and uniformly
+from $[M]$. Unless $i\le\ell\le u(n)$, contribute zero. Run the sender
+on $1^\ell$ with the actual receiver at $i$, simulating the others.
+After verification and prefix dephasing, let $\psi_0+\psi_1$ purify
+the subnormalized state, split by bit $i$. Let $\mathcal R=I-2E$ be
+the reflection for the dilated string distinguisher. Measure bit $i$.
+On outcome 1, flag failure so that the final test outputs 0. On outcome
+0, apply the control-qubit test of Lemma~\ref{zk:transition} with
+$U=\mathcal R$, retaining the original branch weight. Its bit gap is
+\[
+ \Delta_{\ell,i}=\tfrac12\norm{V_1\mathcal R\psi_0}^2,
+ \qquad
+ |d_{\ell,i}|=|\Re\langle\psi_1,\mathcal R\psi_0\rangle|
+       \le \sqrt{2\Delta_{\ell,i}}.
+\]
+Here $V_1$ checks a valid opening to 1 at $i$ alone. The equality for
+$|d_{\ell,i}|$ follows from orthogonality as in Lemma~\ref{lem:reflection},
+and the inequality uses $V_1\psi_1=\psi_1$ and $\norm{\psi_1}\le1$.
+The average gap $\Delta$ of this uniform bit experiment is negligible
+by Theorem~\ref{thm:main}. For every $m\le u(n)$, Cauchy--Schwarz gives
+\[
+ d_m^2\le m\sum_{i=1}^m d_{m,i}^2
+       \le 2m\sum_{i=1}^m\Delta_{m,i}\le 2mM^2\Delta.
+\]
+Thus the same negligible bound $\sqrt{2M^3\Delta}$ holds for $|d_m|$
+at every allowed length, including $m=0$.
+The formal proof also allows a separate public input $1^s$. The value
+of $s$ and the number of sessions may be fixed independently before the
+interaction, each within a polynomial bound.
 \end{proof}
 
 \subsection{Protocol and reduction costs}

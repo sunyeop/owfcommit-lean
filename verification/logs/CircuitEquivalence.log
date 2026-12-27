@@ -1,0 +1,95 @@
+OwfCommit.TranscriptBuffer.one_processor :
+  ∃ H,
+    ∀ {d' : ℕ → ℕ} {f' : FunctionFamily d'} (h : LengthNormalization.Secure f') (R : ArgumentReduction.Relation),
+      MachineNP.IsNP R → TranscriptBuffer.WithProcessor h H R
+OwfCommit.TranscriptBridge.predicted_distance {K : ArgumentReduction.ReductionModel} {R : ArgumentReduction.Relation}
+  (D : ArgumentReduction.WitnessPreservingReduction K R) {Hs Ms : ℕ → Type} (F : (n : ℕ) → CompactReceiver.Codec (Hs n))
+  (L : (n : ℕ) → CompactReceiver.Incoming (Hs n) (Ms n)) (N : CompactVerifier.Programs Hs Ms)
+  (rounds : SZKApproximateRepeats.RoundFamily (CompactVerifier.Programs.toWire F L N)) (P : BitProtocol)
+  (V : N.Verifier) (n : ℕ) (X : RelationExecution.TrueSample R) {m : ℕ} (δ : TranscriptBridge.Update m) (a : Fin m)
+  (label : Fin X.privateDim → Fin m) {e : ℝ}
+  (small :
+    TranscriptBridge.predictionError label
+        (TranscriptBridge.sourceReal D (CompactVerifier.Programs.toWire F L N) V P n X δ a) ≤
+      e) :
+  (TranscriptBridge.predictedViews D F L N rounds P V n X δ a label).traceDistance ≤
+    ((CompiledViews.model D (CompactVerifier.Programs.approxSchedule F L N rounds).model).views P V V n
+          X).traceDistance +
+      ENNReal.ofReal (2 * √e)
+OwfCommit.TranscriptBridge.erased_bit {d r : ℕ} {ρ : ClassicalInteraction.JointOperator d r}
+  (normalized : Matrix.trace ρ = 1) :
+  ¬∃ reconstruct,
+      ∀ (b : Fin 2), reconstruct (TranscriptBridge.forget (TranscriptBridge.attach b ρ)) = TranscriptBridge.attach b ρ
+OwfCommit.LengthBridge.binding_iff_mean_square {P : BitProtocol} {L : ℕ → ℕ} (poly : Poly id L) :
+  (∀ (m : ℕ → ℕ), (∀ (n : ℕ), m n ≤ L n) → StringCommitment.Binding P m) ↔
+    ∀ {base : ℕ → ℕ} (A : StringCommitment.Sender base) (R : LengthBridge.Response A),
+      StringCommitment.Uniform (LengthBridge.resize A R L) →
+        Negligible (LengthBridge.lengthMean L fun n l => LengthBridge.advantageAt P A R n l ^ 2)
+OwfCommit.CircuitPublicLength.separation {d : ℕ → ℕ} {f : FunctionFamily d} (hf : LengthNormalization.Secure f) :
+  ∃ m,
+    StrictMono m ∧
+      (∀ (n : ℕ), 2 * n + 1 ≤ m n ∧ m n ≤ 2 * n + 2) ∧
+        ¬CircuitStringCommitment.NandGenerated m ∧
+          ¬StringCommitment.Efficient (protocol hf) m ∧ CircuitPublicLength.Scheduled (protocol hf) m
+OwfCommit.UniformTuringMachine.external_iff_direct (f : List Bool → List Bool) :
+  (∃ Λ x M,
+      Finite Λ ∧
+        ∃ c k,
+          ∀ (w : List Bool),
+            ∃ z,
+              Nonempty
+                  (StateTransition.EvalsToInTime (Turing.TM0.step M) (Turing.TM0.init (List.map some w)) (some z)
+                    (c * (w.length + 1) ^ k)) ∧
+                Turing.TM0.step M z = none ∧ z.Tape.right₀ = Turing.ListBlank.mk (List.map some (f w))) ↔
+    CircuitBoolean.Direct f
+OwfCommit.CircuitStandardControl.compile {q : ℕ → ℕ} {W : CircuitStandardControl.Operations q}
+  (h : CircuitStandardControl.Generated W) : ∃ B, B.Implements W ∧ Poly id B.size
+OwfCommit.CircuitStandardControl.Block.Implements.joint {q : ℕ → ℕ} {B : CircuitStandardControl.Block q}
+  {W : CircuitStandardControl.Operations q} (h : B.Implements W) (n r : ℕ)
+  (ρ : Bits n → Bits n → Operator (2 ^ q n * r)) :
+  (RewindCircuit.extend r (SimulatorCost.run (B.gate n)) * ∑ x, ∑ y, B.place n r x y (ρ x y)) *
+      Matrix.conjTranspose (RewindCircuit.extend r (SimulatorCost.run (B.gate n))) =
+    ∑ x,
+      ∑ y,
+        B.place n r x y
+          (RewindCircuit.extend r (SimulatorCost.run (W n x)) * ρ x y *
+            Matrix.conjTranspose (RewindCircuit.extend r (SimulatorCost.run (W n y))))
+OwfCommit.CircuitStandardControl.Block.roundtrip {q : ℕ → ℕ} (B : CircuitStandardControl.Block q)
+  {W : CircuitStandardControl.Operations q} (h : B.Implements W) (n : ℕ) (x : Bits n) :
+  SimulatorCost.run (B.online n x) * ProverResponseLaw.insert (CircuitBasis.input (q n) (B.scratch n) fun x => false) =
+    ProverResponseLaw.insert (CircuitBasis.input (q n) (B.scratch n) x) * SimulatorCost.run (W n x)
+OwfCommit.CircuitModel.NandProver.strategy_iff {R : ArgumentReduction.Relation} (T : CircuitModel.Strategy R) :
+  (∃ A, A.strategy = T) ↔ ∃ M, CircuitModel.graphStrategy R M = T
+OwfCommit.CircuitTMReverse.ArrayNetwork.false_strategy_iff {R : ArgumentReduction.Relation}
+  (T : CircuitModel.Strategy R) : (∃ A, A.strategy = T) ↔ ∃ M, CircuitModel.graphStrategy R M = T
+OwfCommit.CircuitTMReverse.ArrayNetwork.Security.joint {K : ArgumentReduction.ReductionModel}
+  {R : ArgumentReduction.Relation} {D : ArgumentReduction.WitnessPreservingReduction K R} {Hs Ms : ℕ → Type}
+  (F : (n : ℕ) → CompactReceiver.Codec (Hs n)) (L : (n : ℕ) → CompactReceiver.Incoming (Hs n) (Ms n))
+  {S : SZKApproximateRepeats.RoundFamily InputSizedVerifier.native} {P : BitProtocol} {q : ArrayNetwork → Hardware}
+  (h : ArrayNetwork.Security D S P q) (A : ArrayNetwork) (M : Hardware) (n : ℕ) (X : RelationExecution.TrueSample R) :
+  (ArrayNetwork.views D S q).views P A M n X = (CircuitModel.comparison D F L S).views P (q A) M n X
+OwfCommit.CircuitVerifierCost.worst_case {R : ArgumentReduction.Relation} {m : ℕ → ℕ} {f : FunctionFamily m}
+  (hf : LengthNormalization.Secure f) (C : UniformDirectedCompiler.Compiler R) (B : Network) :
+  ∃ T,
+    ∃ (H : T.Implements (CircuitSelector.Source.network B)),
+      ∃ c k,
+        H.replace B.denote = B.denote ∧
+          ∀ (S : SZKApproximateRepeats.RoundFamily InputSizedVerifier.native) (select : Network → Hardware) (n : ℕ)
+            (x : Message) (d : ℕ) (ws : List Message)
+            (j : Fin ((CircuitVerifierCost.repeated C.toBinary.toReduction B (protocol hf) S select n x d ws).rank ())),
+            ∃ l,
+              CircuitVerifierCost.Path B
+                  ((CircuitVerifierCost.repeated C.toBinary.toReduction B (protocol hf) S select n x d ws).kraus () j)
+                  l ∧
+                l.length ≤
+                    ws.length *
+                      (CircuitVerifierCost.calls (protocol hf) n (C.toBinary.toReduction.target n x).vertices + 1) ∧
+                  (List.map (CircuitVerifierCost.Event.arrayCost B T) l).sum ≤ CircuitVerifierCost.cost B T l ∧
+                    ws.length *
+                          (C.toBinary.statementTime n x + DirectedHamiltonian.graphClock (C.toBinary.statement n x)) +
+                        CircuitVerifierCost.cost B T l ≤
+                      ws.length * (c * (n + List.length x + Nat.clog 2 d + 1) ^ k)
+OwfCommit.GateProgramSecurity.total {d : ℕ → ℕ} {f : FunctionFamily d} (evaluate : CircuitStandard.Evaluated f)
+  (hard : CircuitStandard.Hard f) : GateProgramSecurity.Result ⋯
+OwfCommit.FrontierCircuit.security_from_frontier_circuits {d : ℕ → ℕ} {f : FunctionFamily d}
+  (h : FrontierCircuit.OWF f) : GateProgramSecurity.Result ⋯

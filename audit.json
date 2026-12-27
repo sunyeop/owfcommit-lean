@@ -1,30 +1,111 @@
 {
-  "record": "verification/lean-audit-20261224.json",
-  "record_date_kst": "2026-12-24",
-  "entry_point": "OwfCommit.V19Theorems.main",
+  "record": "verification/verified.json",
+  "record_date_kst": "2026-12-27",
+  "record_sha256": "243b9c516d63c1db437bfb5f8e4b3db890774d61da6b70cbec60fa563f1dc1ae",
+  "entry_point": "OwfCommit.Theorems.commitments_and_zk",
+  "circuit_entry_point": "OwfCommit.CircuitTheorems.commitments_and_zk",
   "toolchain": "leanprover/lean4:v4.34.0",
   "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
-  "modules": 2435,
-  "declarations_audited": 87111,
-  "named_axiom_checks": 18613,
+  "modules": 3209,
+  "declarations_audited": 104510,
+  "visited_constants": 167761,
+  "named_axiom_checks": 24118,
+  "checked_endpoints": 1113,
   "axioms_seen": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
   "main_declarations": {
-    "OwfCommit.V19Theorems.argument": "Classical.choice, Quot.sound, propext",
-    "OwfCommit.V19Theorems.both": "Classical.choice, Quot.sound, propext",
-    "OwfCommit.V19Theorems.commitment": "Classical.choice, Quot.sound, propext",
-    "OwfCommit.V19Theorems.existence_iff": "Classical.choice, Quot.sound, propext",
-    "OwfCommit.V19Theorems.main": "Classical.choice, Quot.sound, propext",
-    "OwfCommit.V19Theorems.of_evaluator": "Classical.choice, Quot.sound, propext",
-    "OwfCommit.V19Theorems.polynomial_strings": "Classical.choice, Quot.sound, propext",
-    "OwfCommit.V19Theorems.readouts": "Classical.choice, Quot.sound, propext",
-    "OwfCommit.V19Theorems.strings": "Classical.choice, Quot.sound, propext"
+    "OwfCommit.Theorems.commitments_and_zk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OwfCommit.CircuitTheorems.commitments_and_zk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OwfCommit.CircuitConsequences.owf_iff_machine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OwfCommit.PrintedCircuit.Static.exact_interactive_simulation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OwfCommit.CircuitTheorems.of_machine_one_wayness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OwfCommit.CircuitTheorems.Result.precomputed_verifier_and_both_readers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OwfCommit.CircuitConsequences.security_for_public_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
   },
-  "proof_input_sha256": "669f453942937c7ad105dd90e1fda657c5549bf01dcae9dafb55b51841493d80",
+  "proof_input_sha256": "64ab69046b46b37eb59f5c2f4bef5bae7bf5ec9c48a51254734dca1ec98c991e",
   "manifest": "source.sha256",
   "manifest_base": "lean/",
-  "scope": "The theorem assumes polynomial-time evaluation and one-wayness in a fixed uniform model. It proves bit and string commitment guarantees and a statistical zero-knowledge argument for NP. The kernel checks do not establish equivalence with other QPT models or verify the prose manuscript."
+  "manifest_sha256": "fd976846dfde944e5dad08fb0adfe94834994fa7a0f7bc98fcd34c29bbe5a8cd",
+  "paper_sha256": "33304313d39d7946ed2a24c00c15afb2e0d3785f0277314127883d7ae508306f",
+  "scope": "Conditional security and efficiency for classical commitments and statistical zero-knowledge arguments for NP. The uniform circuit comparison uses the specified finite gates, polynomial worst-case clocks and classical messages. The paper is a separate mathematical exposition.",
+  "axiom_closure": {
+    "file": "verification/axiom-closure.tsv",
+    "sha256": "59805983053d0d0efbae54e6a5bb01ad2fb2acab7684a952ba5f21495b3b1f89",
+    "roots": 24118,
+    "axiom_counts": {
+      "Classical.choice": 21040,
+      "Quot.sound": 21993,
+      "propext": 22945
+    },
+    "differences_from_print": [
+      "OwfCommit.CircuitBoolean.Family.inputs",
+      "OwfCommit.CompactPrograms.Programs",
+      "OwfCommit.ExtractionBoundDescendants.registerSize",
+      "OwfCommit.NPLeafReadout.Plan",
+      "OwfCommit.NPReachableRows.toRow",
+      "OwfCommit.NPStreamRounds.pair",
+      "OwfCommit.NPStreamRounds.read",
+      "OwfCommit.NPStreamSource.Output",
+      "OwfCommit.NPStreamSource.readout",
+      "OwfCommit.OpeningLiveSend.packet",
+      "OwfCommit.PrintedCircuit.Static.Verifier.Agreement",
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Journey.Valid",
+      "OwfCommit.SharedOpeningProgram.Program",
+      "OwfCommit.StringCommitment.Public.positive",
+      "OwfCommit.TerminalCircuitSuffix.historyWidth",
+      "OwfCommit.TranscriptCircuit.SlotBank.get_put",
+      "OwfCommit.TranscriptCircuit.SlotBank.other",
+      "OwfCommit.TranscriptCircuit.SlotBank.put_get",
+      "OwfCommit.TranscriptCircuit.SlotBank.put_put",
+      "OwfCommit.UniformCollisionBackend.restoreChoice"
+    ]
+  },
+  "build_comparison": {
+    "files": "verification/build-comparison.json",
+    "declarations": "verification/declaration-comparison.json",
+    "worker_threads": [
+      5,
+      4
+    ],
+    "identical_verification_reports": true,
+    "identical_direct_axiom_tables": true,
+    "different_artifacts": 2,
+    "different_binder_scopes": 4,
+    "downstream_traces": 1959,
+    "local_imports": 6887,
+    "files_sha256": "d233a7f8eb4962755f58e68cf711aa6d674f637b8472e5dcd7a4cfc51fc153b7",
+    "declarations_sha256": "947f7ea8b273459ce6f337863c0551a8d887a5f43e0db2f87109f5dfce5c0b6d"
+  },
+  "viewer_sha256": "ff5346dac6942f362ed7484551faf80a244af6331d365d527aa527e8efb1e75d"
 }

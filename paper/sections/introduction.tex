@@ -28,10 +28,11 @@ disturbs the sender's state for the final distinguishing test.
 
 \subsection{Our results}
 
-We use a uniform, worst-case polynomial-time model throughout.
-A fixed classical program with a polynomial clock controls the quantum
-computation over a fixed finite gate set. The same model governs the
-one-wayness assumption and the computational security guarantees.
+We use uniform quantum computation in worst-case polynomial time.
+A fixed classical program with a polynomial clock chooses gates and
+computational-basis measurements. We allow $H$, $T$, $X$, CNOT, Toffoli
+and their inverses. The same model governs the one-wayness assumption
+and the computational security guarantees.
 
 \begin{theorem}[Statistically hiding, collapse-binding commitment]\label{thm:main}
 Suppose a deterministic classical polynomial-time algorithm computes
@@ -70,24 +71,43 @@ uniform QPT prover acting on that state, the honest verifier accepts
 with negligible probability.
 \end{theorem}
 
-Averaged over generation and interaction, the soundness error is at
-most $1/2+\negl(n)$ per execution. Sequential repetition gives the
-stated bound. For each true instance and witness, the simulator
-reproduces the verifier's final state up to negligible trace distance,
-including its correlations with the untouched reference. The view
-includes retained messages and excludes any separate log of discarded
-messages.
+For a single challenge the soundness error, averaged over generation
+and interaction, is at most $1/2+\negl(n)$. Sequential repetition gives
+the stated bound. For each verifier, one simulator works without the
+witness. It reproduces the verifier's final state, a separate record
+of the public conversation and their correlations with the untouched
+reference, up to negligible trace distance. The record includes messages
+the verifier discards (Section~\ref{sec:zk}). For each polynomial bound
+on the statement length, one error bound applies to all true statements
+within that bound, all their witnesses and all joint auxiliary and
+reference states.
 
-\paragraph{Scope of the Lean formalization.}
-In \href{https://github.com/sunyeop/owfcommit-lean/tree/lean-v2}{Lean~4},
-\href{https://github.com/sunyeop/owfcommit-lean/blob/lean-v2/lean/V19Theorems.lean}{\texttt{OwfCommit.V19Theorems.main}}
-derives the commitment and the NP argument from polynomial-time
-evaluation and one-wayness on uniform inputs. For the string extension
-(Corollary~\ref{cor:strings}), we require a uniform polynomial-time
-program that generates the public message length from the security
-parameter. The model uses finite control and the gates $H$, $T$, $X$,
-CNOT and Toffoli with their inverses. Equivalence with other models of
-QPT lies outside the proof.
+\paragraph{Formalization.}
+In \href{https://github.com/sunyeop/owfcommit-lean/tree/lean-v3}{Lean~4} we prove \texttt{commitments\_and\_zk} for
+\href{https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/lean/OwfCommit/Theorems.lean}{finite-control programs}
+and for
+\href{https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/lean/OwfCommit/CircuitTheorems.lean}{uniform quantum circuits}
+over the same gates. A fixed classical polynomial-time Turing machine
+generates the gate list from the public input size in unary. The circuit
+receives the input values on its wires. For each family $f$, the two
+models give equivalent one-wayness assumptions. In the classical
+interactions studied here, translation in either direction preserves
+the joint state of the outputs, retained registers and reference, even
+when measurements determine later operations. In particular, a generator
+that produces only false instances retains this property.
+
+The simulator circuit and its classical readout implement the chosen
+simulation channel exactly. Its output is statistically close to the
+real view. Lean also verifies worst-case polynomial time for the honest
+parties and the simulator, including the readout of the public record.
+For polynomially bounded strings (Corollary~\ref{cor:strings}), the
+parties may receive $1^m$ before the first message even if they cannot
+compute the length $m$ efficiently from $1^n$.
+
+The \href{https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/lean/ProofGuide.md}{proof guide}
+maps the main reductions to Lean. For interactive hashing and state
+repair, Lean derives the required inequalities directly. Some of the
+numerical parameters in the formal proof differ from those in the paper.
 
 \subsection{Related work}
 

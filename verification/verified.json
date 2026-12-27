@@ -1,0 +1,5649 @@
+{
+  "checked_endpoints": 1113,
+  "checks": [
+    "Claims",
+    "Scope",
+    "Axioms",
+    "Dependencies",
+    "AdaptiveBranches",
+    "AdaptiveOperation",
+    "NPReduction",
+    "Strings",
+    "ExternalLength",
+    "TranscriptLogging",
+    "CircuitExecution",
+    "CircuitEquivalence",
+    "UniformCircuitSecurity",
+    "AdaptiveCircuits",
+    "TranscriptSecurity",
+    "CombinedSecurity",
+    "UniformGeneration",
+    "FramedInteraction",
+    "MonitoredSessions",
+    "StatementGenerators",
+    "ReadoutFormats",
+    "FixedCircuitGames",
+    "PrecomputedGateLists",
+    "FullReadout",
+    "FullReadoutSoundness",
+    "FullReadoutBoundary"
+  ],
+  "dependencies": {
+    "compiler_copies": 562,
+    "declarations": 104510,
+    "entries": 104940,
+    "modules": 3209,
+    "private_entries": 29675,
+    "structure_entries": 1258,
+    "visited_constants": 167761
+  },
+  "fresh_kernel_replay": true,
+  "frontier": {
+    "index_sha256": "4e9f61aadb6d76f63c80671e7a9694a0773bd354fd23c584f7fa126adca0a2f3",
+    "notices": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "revision": "f76230fd861a20f6bdb605224b951319bd4d8d9a",
+    "source_bodies": 5
+  },
+  "lake_cache_disabled": true,
+  "lean": "Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+  "named_checks": {
+    "axiom_counts": {
+      "Classical.choice": 21022,
+      "Quot.sound": 21975,
+      "propext": 22932
+    },
+    "endpoints": {
+      "OwfCommit.AdaptiveSender.Family.Installed.same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveSender.Family.printed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveSender.Family.total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveSender.binary_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveSender.binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveSender.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveSender.discard_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveSender.secure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Family.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Family.oversized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Family.polynomial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Family.source_and_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Family.target_matches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Family.unsupported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Family.worst_case": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Watch.full_event": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Watch.full_readout": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Watch.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Watch.measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Watch.prediction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.Watch.source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.buffers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.capacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.logged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.repeated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.scheduled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.to_hardware": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.AdaptiveVerifier.transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.Family.execute_serialized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.Family.fixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.Family.ofFrontier_answers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.Family.ofFrontier_size": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.Family.polynomial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.Family.serialized_injective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.Family.toFrontier_answers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.Family.toFrontier_size": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.Layout.exact_output": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.Layout.measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.admissible_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.answers_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.checked_bytes_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.decode_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.decode_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.exact_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.existence_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.law_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.owf_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.portCheck_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.printed_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.printed_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.readCircuit_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.readCircuit_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CanonicalCircuit.score_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveGraph.Prover.dimension": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveGraph.Prover.efficient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveGraph.Prover.experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveGraph.Prover.result": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveGraph.Prover.supported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveGraph.Prover.worst_case": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveGraph.argument": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveGraph.install": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveGraph.paths_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveInverter.code_law_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveSource.Prover.experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveSource.Source.Installed.false_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveSource.Source.Installed.law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveSource.Source.Installed.strategy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveSource.Source.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveSource.Source.false_iff_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveSource.Source.generate_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveSource.Source.install": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveSource.Source.sample_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitAdaptiveSource.argument": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitBasis.action": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitBasis.coherent_action": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitBasis.randomized_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitBoolean.Clock.hidden_parameter_separation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitBoolean.direct_machine_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitClassical.Correct.law_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitClassical.XorOracle.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitClassical.XorOracle.native": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitClassical.XorOracle.uncompute": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitClassical.compile_xor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.common_selector_and_decoder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.evaluation_iff_machine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.machine_security_of_circuit_owf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.of_candidate_printers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.of_existence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.of_flagged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.of_flagged_printers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.of_machine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.of_recorded_security": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.owf_iff_flagged_printers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.owf_iff_machine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.security_for_public_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitConsequences.security_with_transcripts_and_lengths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitContinuation.Matches.realRound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitContinuation.deferred": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitDefer.compile_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitDefer.compile_uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitDefer.deferred_block": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitDefer.port_selected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitExchange.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitExchange.twice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitExchange.uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFeedforward.Generated.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFeedforward.decode_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFeedforward.delivered_observed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFeedforward.generated_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFeedforward.trailing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshGraph.Prover.efficient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshGraph.Prover.experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshGraph.Prover.history_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshGraph.Prover.prefix_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshGraph.Prover.prefix_charged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshGraph.Prover.prefix_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshGraph.Prover.program": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshGraph.Prover.supported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshGraph.Prover.target_selection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshParticipant.Family.Installed.same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshParticipant.Family.total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshParticipant.binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshParticipant.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshParticipant.physical": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshParticipant.secure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshSender.Coin.one_work_needed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshSender.binary_measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshSender.deferral": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshSource.Prover.experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshSource.Prover.physical": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshSource.Prover.sample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshSource.Prover.supported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshSource.Source.Installed.false_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshSource.Source.Installed.joint_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitFreshSource.Source.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitHonest.argument": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitHonest.honest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitInteractionCost.Bit.constructed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitInteractionCost.Graph.constructed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitInverter.evaluated_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitInverter.existence_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitInverter.law_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitInverter.oneWay_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitInverterBudget.Design.all_sizes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitInverterBudget.adaptive_execute": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitLabel.Implementation.binding_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitLabel.Implementation.full_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitLabel.Implementation.physical_wire": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitLabel.Implementation.total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitLabel.security": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.Controller.exact_interface": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.NandProver.sound_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.NandProver.strategy_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.NandVerifier.cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.NandVerifier.joint_views": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.Network.binding_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.Network.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.Network.compile_graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.Network.gaps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.Network.hardware_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.Network.joint_views": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitModel.Network.logged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitOracle.Realizes.controlled_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitOracle.Realizes.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitOracle.Realizes.run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitOracle.Realizes.twice_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitOracle.U_adjoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitOracle.U_unitary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitOracle.access": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitOracle.controlled_polynomial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitPublicLength.separation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitReadout.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitReadout.device": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitReadout.efficient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitReadout.fresh": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitReadout.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitReadout.original": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitSelector.network": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitSimulator.Algorithm.fixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitSimulator.Implementation.distance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitSimulator.Implementation.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitSimulator.graph_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitSimulator.of_conclusion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitSimulator.round_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitStandard.adaptive_law_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitStandard.existence_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitStandard.law_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitStandard.normalized_law_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitStandard.total_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitStandardControl.Block.Implements.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitStandardControl.Block.roundtrip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitStandardControl.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitStringCommitment.nand_binding_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTMReverse.ArrayNetwork.binding_machine_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTMReverse.ArrayNetwork.joint_views": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTMReverse.ArrayNetwork.sound_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTMReverse.ArrayNetwork.transfer_logged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTMReverse.run_compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTMReverse.stack_program": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTMReverse.uniform_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.Argument.both_readers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.Argument.finite_verifier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.Argument.guarded_verifier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.Argument.precomputed_verifier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.Result.finite_verifier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.Result.precomputed_verifier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.Result.precomputed_verifier_and_both_readers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.Result.soundness_with_preparation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.argument_of_adaptive_security": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.argument_of_np": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.commitments_and_zk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.of_flagged_printers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.of_machine_one_wayness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.of_printed_security": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitTheorems.uniform_decoder_for_all_relations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.CircuitVerifierCost.worst_case": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Flagged.ofFrontier_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Flagged.ofFrontier_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Flagged.toFrontier_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Flagged.toFrontier_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.abort": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.adaptive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.exact_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.exact_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.flagged_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.generated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.hard_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.invalid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.machine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.ordinary_implemented": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.ordinary_score": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.parsed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.serialized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.Printed.success_flag": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.adaptive_law_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.exact_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.law_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FlaggedInverter.total_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Coin.implemented_fair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Coin.strict_devices": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Coin.strict_family": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Coin.strict_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Coin.zero_devices": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Family.all_sequences": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Family.compiled_paths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Family.readout_kraus": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Family.source_and_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Family.target_matches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Family.worst_case": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Realizes.compiled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Realizes.full_event": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Realizes.full_readout": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Realizes.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Realizes.log": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Realizes.repeated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Realizes.views_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Simple.attaches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Simple.attaches_calls": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Simple.compile_logged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Simple.logged_branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.Simple.uniform_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.act_selected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.argument": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.backward": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.buffers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.compile_uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.correspondence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.deferred": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.exists_zero_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.forward": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.generated_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.graph_security": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.logged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.ofGuarded_matches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.outcome_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.outcome_support_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.port_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.port_selected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.posterior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.reverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.scheduled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.source_security": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FreshAncilla.zero_matches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Control.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Control.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Control.load": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.binding_machine_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.buffers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.experiments": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.false_strategy_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.full_marginal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.joint_views": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.logged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.prover_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.scheduled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.sender": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.sender_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.sound_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Device.verifier_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Family.answers_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Honest.ArgumentCode.accepts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Honest.ArgumentCode.charged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Honest.ArgumentCode.forget_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Honest.ArgumentCode.pathwise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Honest.CommitmentCode.bit_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Honest.CommitmentCode.string_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Honest.Program.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Honest.argument_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Honest.commitment_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Honest.public_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Simulation.generated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Simulation.physical": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Simulation.source_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Strings.binary_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Strings.binding_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Strings.branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Strings.gap_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Strings.mean_square_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.Strings.results": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.alphabet_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.exact_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.existence_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.history_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.interpret_matrix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.law_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.matrix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.operator_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.placedArray_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.postpone_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.same_parser": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.FrontierCircuit.security_from_frontier_circuits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.GateProgramSecurity.of_machine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.GateProgramSecurity.one_processor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.GateProgramSecurity.security_from_gate_programs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.GateProgramSecurity.standard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.GateProgramSecurity.total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthArm.gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthArm.generated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthAverage.bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthAverage.mean_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthAverage.negligible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthAverage.square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBatch.batch_lengths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBatch.batch_resize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBatch.opening": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBatch.opening_registers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBatch.original_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBatch.splice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBridge.binding_iff_envelope": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBridge.binding_iff_full_sender": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBridge.binding_iff_mean_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBridge.generated_iff_binary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBridge.generated_iff_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBridge.public_lengths_circuit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthBridge.separation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthCircuit.binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthCircuit.exists_bit_device_for_scheduled_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthCircuit.security_for_external_lengths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPool.binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPool.exists_bit_sender_for_all_lengths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPool.exists_bit_sender_with_pooled_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPool.exists_generated_upper_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPool.gap_sq_le_pooled_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPool.negligible_mean_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPool.simultaneous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPositive.gap_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPositive.hybrid_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPositive.positive_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthPositive.test_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthRail.run_gap_insert": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthRail.score_difference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthReflect.Implementation.clean_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthReflect.Implementation.polynomial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthReflect.Implementation.twice_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthReflect.generated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthReflect.reflection_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthSession.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthSession.compiled_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthSession.compiled_score": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthSession.positions_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthTail.choose_surjective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthTail.tail_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.LengthTail.write_end": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.MachineNP.isNP_iff_uniform_circuits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Block.all_steps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Block.exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Block.uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Control.bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Control.polynomial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Implements.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Reader.access": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Reader.native": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Request.budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Request.decoded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Advance.same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.false_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.gates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.has_word": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.label": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.observer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.posterior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.push": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.raw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.space": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.start_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.width": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Boot.work_size": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Clean.branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Clean.correspond": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Clean.lifted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Clean.raw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Clean.zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.Matches.false_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.Matches.initial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.Matches.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.Matches.law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.Matches.posterior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.Matches.push": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.Matches.retained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.Matches.support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.Matches.weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.Matches.zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Copy.faithful": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.adaptive_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.backward": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.exact_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.forward": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.framed_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.from_stack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.sized_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.source_request_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.stack_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.stack_iff_framed_circuit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.to_stack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Dialogue.verifier_query_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.K_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.bits_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.observe_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.observe_lift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.panel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.port_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.reduced": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.rows_input": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.rows_val": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.run_K": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Family.width": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Form.by_size": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Form.clock_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Form.fits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Form.padded_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Form.recode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Form.room": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Form.width": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Form.writes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Framed.observer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Framed.print": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Implements.native": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Initial.false_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Initial.retained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Initial.support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Initial.weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Initial.zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Machine.clock": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Machine.timetable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Marker.column": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Marker.column_index": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Marker.gate_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Marker.outside": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Marker.outside_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Marker.prefixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Marker.uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.boot_match": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.experiment_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.experiments_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.false_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.false_samples_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.finite_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.from_finite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.generate_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.physical": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.promise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.ready": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.retained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.sample_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.samples": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.seedChannel_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.seed_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.state_boot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.state_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.support_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.to_finite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Origin.weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.discard_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.discard_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.discard_kraus": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.equivalent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.follow_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.initial_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.measure_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.outcome_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.outcome_branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.outcome_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.outcome_posterior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.outcome_report": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.select_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.selected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.test_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.test_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Packet.test_kraus": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Panel.bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Panel.header": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Panel.polynomial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Panel.same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Parsed.change": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Parsed.prepare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Parsed.suffix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prepared.experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prepared.histories": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prepared.installed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prepared.lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prepared.physical": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prepared.raise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prepared.sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prepared.strategy_eq_install": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prepared.strategy_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prover.charged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prover.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prover.experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prover.history_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prover.memory_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prover.program": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prover.strategy_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prover.supported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Prover.worst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Recode.adaptive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Recode.generated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Recode.run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Reverse.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.binary_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.binary_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.discard_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.discard_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.equivalent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.initial_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.outcome_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.posterior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.pullback_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.run_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.selected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.sum_binary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.sum_kraus": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.sum_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.Match.zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.binary_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.bits_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.branch_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.discard_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.joint_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.place_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Rows.report_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sender.binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sender.complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sender.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sender.game_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sender.row_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sender.secure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sender.session": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sender.stopped": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sized.back": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sized.clock_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sized.fits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sized.fixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sized.length": [
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sized.parsed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sized.recode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Sized.write": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Tag.address_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Tag.address_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Tag.encode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Tag.marked_repr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Tag.split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.Implements.actual_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.Implements.matching": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.Implements.monitor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.Implements.rounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.Sessions.actual_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.Sessions.monitor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.Sessions.repeated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.Sessions.rounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.Sessions.silent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.act_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.active_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.agreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.at_clock": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.attempts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.class_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.common_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.framed_of_program": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.from_format": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.install": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.law_eq_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.original": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.packets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.padded_of_program": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.port_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.reachable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.ready": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.reserve_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.reserve_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.same_circuit_of_equal_size": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.session_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.setup_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.shared_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.simulated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.simulator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.time_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.to_program": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.track": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.traffic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.traffic_for": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Verifier.unguarded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Aligned.effect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Aligned.equivalent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Aligned.run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Aligned.test": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Aligned.trace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Aligned.trace_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Compares.effect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Compares.equivalent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Compares.run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Compares.test": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Compares.trace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Compares.trace_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Realizes.graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Realizes.graph_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Realizes.prepare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Realizes.prepare_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Realizes.read": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Realizes.read_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Realizes.send": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.Realizes.send_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.actual_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.at_width": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.bit_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.branch_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.broaden": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.column": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.data": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.deciding_effect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.deciding_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.dispatch_take": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.early_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.early_runs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.extend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.extra_code": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.first_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.forget_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.fullActual_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.fullBranch_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.fullCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.fullFirst_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.fullMove_branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.fullMove_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.fullObserver_runs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.fullTime_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.fullTogether": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.fullTwo_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.full_at_width": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.graph_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.graph_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.graph_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.install_answer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.install_first": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.label_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.label_outcome": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.later": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.load_next": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.load_source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.loaded_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.mask_forget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.mask_fullMove": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.mask_fullTwo": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.move_branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.move_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.needed_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.observer_runs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.preparing_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.preparing_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.program": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.read_code": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.read_computes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.read_first": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.ready": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.reserve": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.room_take": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.row_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.row_outcome": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.same_circuit_at_parameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.saturated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.scan_clip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.scan_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.seed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.sending_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.sending_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.slots_code": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.slots_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.slots_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.time_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.together": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.two_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.uniform_dispatch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Box.width_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Covers.full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Covers.result": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Covers.select": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.binding_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.budget_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.class_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.device": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.end_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.finite_of_full_reader": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.fullBudget_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.fullCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.fullEnd_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.fullPhysical": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.fullSend_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.fullSession": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.full_binding_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.full_class_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.full_gap_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.full_reader_of_finite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.gap_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.install_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.lift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.mask_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.physical": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.raise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.send_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.session": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.short": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.FixedBit.widen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.bytes_computes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.enabled_computes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.generated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.prefix_bound": [
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.prefix_code": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.prefix_computes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.raw_computes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.read_computes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.test_computes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.value_code": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Mode.value_computes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SameGames.experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SameGames.history_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SameGames.play": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SameGames.symm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SameGames.trans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SameOpening.gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SameOpening.symm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SameOpening.trans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SamePlay.experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SamePlay.history": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SamePlay.symm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SamePlay.trans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.SizeBound.report_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Full.actual_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Full.branch_shape": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Full.erased": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Full.result": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Full.sample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Full.shape": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Full.split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Full.supported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Journey.Local.bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Journey.Local.edges": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Journey.Local.run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Journey.Local.step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Journey.prefix_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.Journey.reports": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.actual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.charge_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.chargeable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.charged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.experiments": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.extra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.finite_of_full_reader": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.fullBudget_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.fullCharge_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.fullChargeable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.fullCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.fullExtra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.fullLimit_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.fullSum_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.full_experiments": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.full_generated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.full_histories": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.full_memory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.full_reader_of_finite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.full_sound_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.full_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.full_worst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.generated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.histories": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.install_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.journey": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.journey_paths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.lift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.limit_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.mask_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.memory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.polynomial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.raise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.request_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.result": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.sound_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.sum_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.supported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.widen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.Station.worst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.agreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.argument": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.capacity_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.commitment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.common_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.frame_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.full_agreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.full_argument": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.full_commitment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.full_protocol": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.length": [
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.live_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.padded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.publish": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.publish_open": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.reached_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.reached_unstopped": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.realize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.responses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.sameOpening_live": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.size": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.unpadded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.word_fits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.word_n": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.Window.word_w": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.actual_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.advance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.appended_fit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.appended_frame": [
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.board_uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.boot_ready": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.build": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.capture_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.clean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.close": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.columns": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.discard_headers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.dynamic_iff_by_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.exact_interactive_simulation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.fixed_lists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.forget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.framed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.from_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.grouping": [
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.hardware": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.measured_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.monitored": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.observation_size": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.padded_K": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.parsed_frame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.parsed_query": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.parsed_source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.participant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.raw_slice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.realize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.reify": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.repeated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.reverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.reverse_K": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.secure_with": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.security": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.slot_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.source_framed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.sources": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.verifier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.Static.watched": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.accurate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.clean_result": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.describe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.emits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.flat_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.graphTable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.implements": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.observed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.printed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.result_valid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.returned": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.secure_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.sequence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.single_writer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.source_writer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.timed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.uniform_graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuit.whole": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuitSecurity.arguments_with_printed_simulator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuitSecurity.common_transcript_decoder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuitSecurity.of_flagged_printers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuitSecurity.of_machine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuitSecurity.of_transcript_and_length_security": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuitSecurity.security_by_input_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrintedCircuitSecurity.uniform_circuit_translations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Accurate.decoded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Accurate.event": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Accurate.full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Accurate.label": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Accurate.marginal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Accurate.online": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Accurate.post": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Accurate.replay": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Selector.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Selector.implementation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.Selector.total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.all_native_idle_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.all_stop_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.bypass_discard_operator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.bypass_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.bypass_sample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.charged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.complete_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.direct_accurate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.factor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.forget_idle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.generated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.has_selector": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.inactiveVerifier_stops": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.no_width_only": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.polynomial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.product": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.readout": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.reads": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.reindex_discard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.reindex_inverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.reindex_relabel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.repeated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.secure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.selection_power": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.silent_accurate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.source_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.statistic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PrivateDimension.unsupported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.Simultaneous.mean_abs_gap_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.binding_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.compile_preserves_law_and_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.eligible_of_prefix_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.exists_bit_device_for_all_inputs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.exists_generated_capacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.exists_uniform_gap_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.prefixGap_full_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.prefix_continuation_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.prefix_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.public_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.reserve_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.security_with_public_input": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.Circuit.simultaneous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.batch_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.binding_with_public_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.boot_compile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.boot_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.compiled_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.exists_bit_sender_for_all_inputs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.exists_bit_sender_with_pooled_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.gap_sq_le_pooled_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.gap_sq_le_sum_scores": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.negligible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.pooled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.positions_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.widen_batch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.widen_input": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.PublicLength.widen_uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.RetainedView.classical_distance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.RetainedView.discard_record": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.RetainedView.record_entry": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.StringCommitment.compile_sampled_sender": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.StringCommitment.empty_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.StringCommitment.exists_bit_sender_with_scaled_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.StringCommitment.padding_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.StringCommitment.polynomial_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.Theorems.bit_commitment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.Theorems.bit_commitment_and_np_argument": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.Theorems.commitments_and_zk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.Theorems.exists_owf_iff_total_evaluator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.Theorems.np_argument": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.Theorems.np_argument_with_readouts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.Theorems.owf_of_total_evaluator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.Theorems.polynomial_length_commitment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.Theorems.string_commitment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.Terminal.Complete.toFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.Terminal.Joint.fixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.Terminal.Writer.step_final": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.Terminal.adaptive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.Terminal.adaptive_channel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.Terminal.adaptive_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.Terminal.adaptive_replay": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.Terminal.direct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.Terminal.exists_common_writer_and_reader": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.Terminal.public_schedule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.argument": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.erased_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.full_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.full_marginal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.predicted_distance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBridge.recovery_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBuffer.Processor.generate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBuffer.circuit_replay": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBuffer.decodes_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBuffer.network_marginal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBuffer.one_processor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBuffer.predictions_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptBuffer.public_network_buffers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.Recorder.decoded_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.Recorder.decoded_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.Recorder.decoded_online": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.Recorder.event": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.Recorder.failure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.Recorder.simulated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.Replay.recorded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.Simulator.accurate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.Simulator.polynomial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.Simulator.secure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.SlotsDecoder.budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.SlotsDecoder.build": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.SlotsDecoder.read_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.allocation_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.captures": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.exists_transcript_simulator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.graph_certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.graph_secure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.install_device": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.mask_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.one_reader": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.restore_query_general": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptCircuit.smallSize_largeSize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptSecurity.argument_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptSecurity.common_transcript_decoder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptSecurity.extend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptSecurity.from_np": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptSecurity.of_existence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptSecurity.of_printers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptSecurity.original": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.TranscriptSecurity.security_with_transcripts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformCircuitSecurity.adaptive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformCircuitSecurity.argument_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformCircuitSecurity.evaluation_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformCircuitSecurity.of_existence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformCircuitSecurity.of_flagged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformCircuitSecurity.of_printers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformCircuitSecurity.one_processor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformCircuitSecurity.replay": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformCircuitSecurity.security_from_uniform_circuits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformTuringMachine.Back.run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformTuringMachine.exact_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformTuringMachine.external_iff_direct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformTuringMachine.interface_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformTuringMachine.network_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformTuringMachine.prover_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformTuringMachine.public_disjoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformTuringMachine.simulator_layouts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OwfCommit.UniformTuringMachine.unary_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "reports": 24118
+  },
+  "proof_input_sha256": "64ab69046b46b37eb59f5c2f4bef5bae7bf5ec9c48a51254734dca1ec98c991e",
+  "source_modules": 3209,
+  "warnings": {
+    "AdaptiveBranches": 0,
+    "AdaptiveCircuits": 0,
+    "AdaptiveOperation": 0,
+    "Axioms": 0,
+    "CircuitEquivalence": 0,
+    "CircuitExecution": 0,
+    "Claims": 0,
+    "CombinedSecurity": 0,
+    "Dependencies": 0,
+    "ExternalLength": 0,
+    "FixedCircuitGames": 0,
+    "FramedInteraction": 0,
+    "FullReadout": 0,
+    "FullReadoutBoundary": 0,
+    "FullReadoutSoundness": 0,
+    "MonitoredSessions": 0,
+    "NPReduction": 0,
+    "PrecomputedGateLists": 0,
+    "ReadoutFormats": 0,
+    "Scope": 0,
+    "StatementGenerators": 0,
+    "Strings": 0,
+    "TranscriptLogging": 0,
+    "TranscriptSecurity": 0,
+    "UniformCircuitSecurity": 0,
+    "UniformGeneration": 0,
+    "build": 0
+  }
+}

@@ -52,9 +52,9 @@ $b=\bigoplus_{\theta\in\Theta_n}b_\theta$. For each $\theta$, the parties run
 \end{equation}
 sequential copies of Construction~\ref{cmp:protocol} on the same
 $b_\theta$. These copies form one component, and the parties run the
-components in lexicographic order. The sender opens every copy. The
-receiver verifies each opening, agreement on the share within each
-component, and the XOR equation.
+components in a fixed, efficiently computable order. The sender opens
+every copy. The receiver verifies each opening, agreement on the share
+within each component, and the XOR equation.
 
 Any polynomial-time computable, polynomially bounded $s=\omega(\log n)$
 also suffices. The chance that all $s$ branch choices miss the event in
