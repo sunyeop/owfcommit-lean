@@ -1,10 +1,10 @@
 \section{Introduction}\label{sec:introduction}
 
 A statistically hiding commitment conceals a bit even from an
-unbounded receiver. Classically, any one-way function suffices to bind
-the sender as well~\cite{HaitnerEtAl09}. If the function resists
-quantum inversion, can two classical parties achieve both guarantees
-against quantum adversaries?
+unbounded receiver. Classically, any one-way function suffices for
+such a commitment with computational binding~\cite{HaitnerEtAl09}.
+We show that if the function resists quantum inversion, two classical
+parties can achieve both guarantees against quantum adversaries.
 
 For a post-quantum one-way permutation, the NOVY commitment~\cite{NOVY98}
 is perfectly hiding and collapse-binding~\cite{DupuisEtAl26}.
@@ -16,134 +16,140 @@ Ong, Reingold and Vadhan (HNORV) exploit both sources of randomness.
 Their first phase uses the function value and their second uses the
 input after the value is revealed~\cite{HaitnerEtAl09}.
 
-HNORV's binding proof uses the sender's state twice.
-The reduction obtains a hash target from a trial opening and returns to
-the saved state to find a collision under a fresh hash key.
-A quantum sender may hold several openings in superposition, so
-measuring one in the trial can change how it responds to the key.
+HNORV's binding proof uses the sender's state twice. The reduction
+learns a hash target from a trial opening and returns to the saved
+state to find a collision under a fresh key. A quantum sender may
+hold several openings in superposition, so measuring one in the
+trial can change how it responds to the key.
+
 Our reduction records a list of possible targets before the key
-arrives. The order of the commitments in the tree lets us bound
-how often the list misses a relevant target and how much recording
-disturbs the sender's state for the final distinguishing test.
+arrives. We change the order of commitments in HNORV's tree so that
+all first-phase leaf commitments finish before the receiver challenges
+any parent. This lets us bound the expected number of candidate
+targets by a constant and thereby control both the probability of
+missing a target and the loss in distinguishing advantage.
 
 \subsection{Our results}
 
-We use uniform quantum computation in worst-case polynomial time.
-A fixed classical program with a polynomial clock chooses gates and
-computational-basis measurements. We allow $H$, $T$, $X$, CNOT, Toffoli
-and their inverses. The same model governs the one-wayness assumption
-and the computational security guarantees.
+Throughout, quantum polynomial time (QPT) means uniform computation
+in worst-case polynomial time. A fixed classical program with a
+polynomial clock chooses gates and computational-basis measurements.
+We use $H$, $T$, $X$, CNOT, Toffoli and their inverses for both the
+one-wayness assumption and the security of the protocol.
 
 \begin{theorem}[Statistically hiding, collapse-binding commitment]\label{thm:main}
 Suppose a deterministic classical polynomial-time algorithm computes
 a family $f_n:\bits^n\to\bits^{d_f(n)}$ that is one-way on uniform
-inputs against uniform quantum polynomial-time (QPT) algorithms.
-There is a uniform classical polynomial-time bit-commitment scheme with
-perfect correctness and statistical hiding against unbounded quantum
-receivers. The scheme is computationally collapse-binding against
-uniform QPT senders and distinguishers in the experiment of
-Definition~\ref{def:collapse}.
+inputs against QPT algorithms. There is a uniform classical
+polynomial-time bit-commitment scheme with perfect correctness and
+statistical hiding against unbounded quantum receivers. The scheme
+is computationally collapse-binding against QPT senders and
+distinguishers in the experiment of Definition~\ref{def:collapse}.
 \end{theorem}
 
-For hiding, the receiver may start with arbitrary quantum information
-entangled with a reference and independent of the sender's fresh coins.
-For binding, a uniform QPT algorithm prepares the sender's initial
-state. The collapse-binding experiment~\cite{Unruh16} verifies the
-opening and tests whether the sender can detect a measurement of the
-bit. Different opening witnesses for that bit can remain in superposition.
+Corollary~\ref{cor:strings} extends the result to sequential
+commitments to strings of polynomially bounded public length $m$,
+including lengths given to the parties as $1^m$ before the first
+message.
+For hiding, the receiver may hold arbitrary quantum
+information entangled with a reference and independent of the
+sender's fresh coins. For binding, a QPT algorithm prepares the
+sender's initial state.
 
-We use this distinction to analyze Blum's Hamiltonian-cycle protocol~\cite{Blum86}.
-The prover commits to a relabeled graph, then reveals either its
-relabeling and all entries or just the edges of a spanning cycle.
-On a false instance two accepting answers must disagree on an edge.
-Collapse-binding lets the reduction measure the graph in the first
-answer and try the cycle challenge while leaving the opening witnesses
-unmeasured. For simulation, statistical hiding conceals the matrix
-entries left unopened (Section~\ref{sec:zk}).
+In the collapse-binding experiment~\cite{Unruh16}, the distinguisher
+tries to tell whether the challenger measured the bit after verifying
+the opening. The opening witnesses remain unmeasured in both cases.
+This distinction lets us prove soundness in Blum's Hamiltonian-cycle
+protocol~\cite{Blum86}.
 
 \begin{theorem}[Statistical zero knowledge for NP]\label{thm:zk-intro}
-Under the same assumption, every NP relation admits a classical
-interactive protocol with perfect completeness and statistical
-zero knowledge against uniform QPT verifiers with arbitrary auxiliary
-quantum input and reference. For every uniform QPT algorithm that
-always generates a false instance together with a prover state, and every
-uniform QPT prover acting on that state, the honest verifier accepts
-with negligible probability.
+Under the assumption of Theorem~\ref{thm:main}, every NP relation
+admits a classical interactive argument with perfect completeness
+and statistical zero knowledge against QPT verifiers with arbitrary
+auxiliary quantum input and reference. For every QPT algorithm that
+always generates a false instance together with a prover state, and
+every QPT prover acting on that state, the honest verifier accepts
+with negligible probability over generation and interaction.
 \end{theorem}
 
-For a single challenge the soundness error, averaged over generation
-and interaction, is at most $1/2+\negl(n)$. Sequential repetition gives
-the stated bound. For each verifier, one simulator works without the
-witness. It reproduces the verifier's final state, a separate record
-of the public conversation and their correlations with the untouched
-reference, up to negligible trace distance. The record includes messages
-the verifier discards (Section~\ref{sec:zk}). For each polynomial bound
-on the statement length, one error bound applies to all true statements
-within that bound, all their witnesses and all joint auxiliary and
-reference states.
+The prover commits to a relabeled graph and opens either the entire
+graph together with its relabeling or just the edges of a spanning
+cycle. If the graph has no Hamiltonian cycle, accepting answers to
+both challenges after the same commitment must disagree on an edge.
+Collapse-binding lets the reduction measure the graph in the first
+answer and try the cycle challenge without measuring the opening
+witnesses. One challenge has soundness error at most $1/2+\negl(n)$.
+Sequential repetition makes it negligible.
+
+Statistical hiding conceals the entries left unopened in the cycle
+challenge. Without a witness, the simulator reproduces the verifier's
+final state and a separate record of the public conversation, including
+messages the verifier discards, jointly with the untouched reference.
+For each verifier and polynomial bound on statement length, the
+trace distance is negligible uniformly over all such true statements,
+their witnesses and all joint auxiliary and reference states
+(Section~\ref{sec:zk}).
 
 \paragraph{Formalization.}
-In \href{https://github.com/sunyeop/owfcommit-lean/tree/lean-v3}{Lean~4} we prove \texttt{commitments\_and\_zk} for
-\href{https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/lean/OwfCommit/Theorems.lean}{finite-control programs}
-and for
-\href{https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/lean/OwfCommit/CircuitTheorems.lean}{uniform quantum circuits}
-over the same gates. A fixed classical polynomial-time Turing machine
-generates the gate list from the public input size in unary. The circuit
-receives the input values on its wires. For each family $f$, the two
-models give equivalent one-wayness assumptions. In the classical
-interactions studied here, translation in either direction preserves
-the joint state of the outputs, retained registers and reference, even
-when measurements determine later operations. In particular, a generator
-that produces only false instances retains this property.
+We prove the commitment and zero-knowledge theorems in
+\href{https://github.com/sunyeop/owfcommit-lean/tree/lean-v3}{Lean~4}
+for \href{https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/lean/OwfCommit/Theorems.lean}{finite-control programs}
+and \href{https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/lean/OwfCommit/CircuitTheorems.lean}{uniform quantum circuits}
+over the same gates. A deterministic polynomial-time Turing machine
+generates each circuit from the public input size in unary. Input
+values enter on the wires. For each function family the two models
+yield equivalent one-wayness assumptions. In our protocols, translating
+in either direction preserves the joint state of outputs, retained
+registers and reference, even when measurements determine later
+operations. The translation also preserves the requirement that the
+generator produce only false instances.
 
-The simulator circuit and its classical readout implement the chosen
-simulation channel exactly. Its output is statistically close to the
-real view. Lean also verifies worst-case polynomial time for the honest
-parties and the simulator, including the readout of the public record.
-For polynomially bounded strings (Corollary~\ref{cor:strings}), the
-parties may receive $1^m$ before the first message even if they cannot
-compute the length $m$ efficiently from $1^n$.
-
-The \href{https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/lean/ProofGuide.md}{proof guide}
-maps the main reductions to Lean. For interactive hashing and state
-repair, Lean derives the required inequalities directly. Some of the
-numerical parameters in the formal proof differ from those in the paper.
+Lean verifies worst-case polynomial time for the honest parties and
+the simulator. The circuit and its classical readout implement the
+simulator exactly, including the public record. The statistical error
+arises in comparing its output with the real interaction.
+The
+\href{https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/lean/ProofGuide.md}{proof guide}
+compares the formal and written proofs, including differences in
+parameters. Lean derives the bounds for interactive hashing and
+state repair directly.
 
 \subsection{Related work}
 
-Nguyen, Ong and Vadhan's statistical zero-knowledge argument~\cite{NOV06}
-introduced a two-phase commitment with 1-out-of-2 binding.
-Haitner and Reingold~\cite{HR07} used universal one-way hashing to
-turn it into a statistically hiding commitment. HNORV~\cite{HaitnerEtAl09}
-give the combined proof. Another construction uses inaccessible
-entropy~\cite{HRVW21}. We use HNORV's tree to apply a quantum extractor
-at each leaf.
+Nguyen, Ong and Vadhan~\cite{NOV06} introduced a two-phase commitment
+with 1-out-of-2 binding to obtain statistical zero-knowledge arguments
+for NP. Haitner and Reingold~\cite{HR07} used universal one-way
+hashing to turn it into a statistically hiding commitment.
+HNORV~\cite{HaitnerEtAl09} give the combined proof. An alternative
+construction uses inaccessible entropy~\cite{HRVW21}.
 
-Other results allow the honest parties to perform quantum computation.
-Gao et al.~\cite{GCSX26} obtained statistically hiding, collapse-binding
-commitments from a quantum inaccessible entropy generator using
-classical messages. With quantum communication, Koshiba and
-Odaira~\cite{KO11} constructed a noninteractive, statistically hiding,
-sum-binding bit commitment from a quantum-secure one-way function on
-classical strings. In the same communication model, Yan~\cite{Yan21}
-used Blum's protocol to obtain a statistical zero-knowledge argument
-for NP from any quantum-secure one-way function.
+Other constructions allow the honest parties to perform quantum
+computation. Gao et al.~\cite{GCSX26} obtained statistically hiding,
+collapse-binding commitments with classical messages from a quantum
+inaccessible entropy generator. With quantum communication, Koshiba
+and Odaira~\cite{KO11} constructed a noninteractive, statistically
+hiding, sum-binding bit commitment from a quantum-secure one-way
+function on classical strings. In the same communication model,
+Yan~\cite{Yan21} used Blum's protocol to obtain a statistical
+zero-knowledge argument for NP from any quantum-secure one-way function.
 
-For classical protocols based on interactive hashing, Chen, Wang and
-Xie~\cite{CWX26} proved quantum sum-binding for NOVY and extended the
-protocol to efficiently verifiable one-way puzzles with nearly uniform
-puzzle distributions. Their oracle separation rules out a fully black-box
-construction of commitments with classical communication from these
-puzzles in general. Our construction assumes a classical one-way function.
-Dupuis et al.~\cite{DupuisEtAl26} proved collapse-binding for NOVY
-and obtained a perfect zero-knowledge argument.
-
-Chevalier, Holin and Vu~\cite{CHV26} proved a quantum extraction
-theorem for multi-output interactive hashing and arbitrary relations.
-Their commitment application assumes a one-way permutation. They left
-a post-quantum analysis of the constructions from arbitrary one-way
-functions for future work. Merkulov and Arnon~\cite{MA26} asked whether
-such functions suffice even for the two-opening binding needed in their
+For classical protocols, Chen, Wang and Xie~\cite{CWX26} proved
+quantum sum-binding for NOVY and extended the protocol to efficiently
+verifiable one-way puzzles with nearly uniform puzzle distributions.
+Their oracle separation rules out a fully black-box construction of
+commitments with classical communication from these puzzles in general.
+Merkulov and Arnon~\cite{MA26} asked whether a post-quantum one-way
+function suffices even for the two-opening binding needed in their
 randomness-certification protocol. Merkulov and Avidan~\cite{MAvidan26}
 obtain randomness certification from one-way puzzles. Their comparison
 with commitments allows nonuniform senders with quantum advice.
+
+For post-quantum one-way permutations, Dupuis et al.~\cite{DupuisEtAl26}
+proved collapse-binding for NOVY and obtained a perfect zero-knowledge
+argument. Chevalier, Holin and Vu~\cite{CHV26} proved a quantum
+extraction theorem for multi-output interactive hashing and arbitrary
+relations. Their commitment application assumes a one-way permutation.
+They left the post-quantum analysis of the constructions from
+arbitrary one-way functions for future work. We adapt their
+extractor to the partial openings that our reduction records
+at the leaves of HNORV's tree.

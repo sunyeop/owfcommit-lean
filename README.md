@@ -75,9 +75,12 @@ instructions. The [Korean circuit guide](lean/CircuitGuide.ko.md)
 explains the direction of each simulation. The [proof map](docs/ProofMap.ko.md)
 compares the paper's arguments with the formal proofs, including changes
 of parameters and places where Lean proves a specialized lemma directly.
-[Download the interactive map](https://raw.githubusercontent.com/sunyeop/owfcommit-lean/lean-v3/docs/ProofMap.ko.html)
-and open the saved HTML file to read source excerpts and trace proof
-dependencies offline.
+
+Save the [interactive map](https://raw.githubusercontent.com/sunyeop/owfcommit-lean/main/docs/ProofMap.ko.html)
+as `ProofMap.ko.html` and open it in a browser to compare the revised
+manuscript with the [lean-v3 sources](https://github.com/sunyeop/owfcommit-lean/tree/lean-v3/lean).
+The [offline viewer](docs/map/README.md) includes the cited passages
+and the proof dependencies.
 
 With [Lean 4.34.0](lean/lean-toolchain) and Python 3.11 or later, run
 
@@ -110,8 +113,10 @@ The bibliography is in the source. The output is `paper/build/main.pdf`.
 took some intermediate bounds and implementations as hypotheses.
 [lean-v2](https://github.com/sunyeop/owfcommit-lean/tree/lean-v2)
 derived the main results from evaluation and one-wayness in the fixed
-machine model. This edition adds the uniform circuit comparison,
-external public lengths and joint simulation of the public record.
+machine model. [lean-v3](https://github.com/sunyeop/owfcommit-lean/tree/lean-v3)
+added the uniform circuit comparison, external public lengths and
+joint simulation of the public record. The revised manuscript and
+proof map use the same Lean sources and verification record.
 
 Sunyeop Kim and OpenAI Codex worked jointly on the technical development.
 Codex drafted most of the manuscript. The author reviewed parts of the work.

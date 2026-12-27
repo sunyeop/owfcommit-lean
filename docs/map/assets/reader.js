@@ -108,7 +108,16 @@
     if (!e.target.closest('#side,#contents')) showNav(false)
   })
 
-  const {files,refs,trail} = JSON.parse(one('#data').textContent)
+  const {files,refs,trail,downloads} = JSON.parse(one('#data').textContent)
+  const download = (anchor, path, text) => {
+    anchor.download = path.split('/').at(-1)
+    anchor.title = anchor.download+' 내려받기'
+    anchor.href = 'data:text/plain;charset=utf-8,'+encodeURIComponent(text)
+  }
+  for (const a of many('a[download],article a[href$=".md"]')) {
+    const path = a.download || a.getAttribute('href')
+    if (Object.hasOwn(downloads,path)) download(a,path,downloads[path])
+  }
   const links = many('article a[data-ref]')
   const reader = one('#reader'), panes = one('#panes')
   const groups = []
@@ -232,9 +241,16 @@
       const first = expanded || ref.all ? 1 : Math.max(1,ref.from-4)
       const last = expanded || ref.all ? lines.length : Math.min(ref.to+4,lines.length)
       code.setAttribute('aria-label',data.path)
-      direct.href = 'https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/'+
-        data.path+(ref.all ? '' : '#L'+ref.from+'-L'+ref.to)
-      direct.title = select.title = data.path
+      select.title = data.path
+      if (type === 'paper') {
+        direct.textContent = 'TeX 내려받기 ↓'
+        direct.removeAttribute('target')
+        download(direct,data.path,data.text)
+      } else {
+        direct.href = 'https://github.com/sunyeop/owfcommit-lean/blob/lean-v3/'+
+          data.path+(ref.all ? '' : '#L'+ref.from+'-L'+ref.to)
+        direct.title = data.path
+      }
       full.textContent = expanded ? '인용 구간만 보기' : '파일 전체 보기'
       full.disabled = ref.all
       if (ref.all) full.textContent = '전체 '+lines.length+'줄'

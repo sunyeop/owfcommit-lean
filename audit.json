@@ -57,7 +57,7 @@
   "manifest": "source.sha256",
   "manifest_base": "lean/",
   "manifest_sha256": "fd976846dfde944e5dad08fb0adfe94834994fa7a0f7bc98fcd34c29bbe5a8cd",
-  "paper_sha256": "33304313d39d7946ed2a24c00c15afb2e0d3785f0277314127883d7ae508306f",
+  "paper_sha256": "1a91b9a09ebd8d6ccf83b8e14a4e3d00e3293049c61a37b35179a24604bb0498",
   "scope": "Conditional security and efficiency for classical commitments and statistical zero-knowledge arguments for NP. The uniform circuit comparison uses the specified finite gates, polynomial worst-case clocks and classical messages. The paper is a separate mathematical exposition.",
   "axiom_closure": {
     "file": "verification/axiom-closure.tsv",
@@ -107,5 +107,5 @@
     "files_sha256": "d233a7f8eb4962755f58e68cf711aa6d674f637b8472e5dcd7a4cfc51fc153b7",
     "declarations_sha256": "947f7ea8b273459ce6f337863c0551a8d887a5f43e0db2f87109f5dfce5c0b6d"
   },
-  "viewer_sha256": "ff5346dac6942f362ed7484551faf80a244af6331d365d527aa527e8efb1e75d"
+  "viewer_sha256": "b0da15c6c2ba17aca5369aa66e59af5d217a1a7149865e020f2c11b809b4d51e"
 }

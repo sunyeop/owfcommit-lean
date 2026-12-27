@@ -1,8 +1,9 @@
 \subsection{Committing to a bit}
 \label{con:bit-protocol}
 
-After seeing the sender's hash, the receiver requests either a masked
-bit or a first-phase opening~\cite[Protocol~7.2]{HaitnerEtAl09}.
+Following HNORV~\cite[Protocol~7.2]{HaitnerEtAl09}, the receiver
+chooses whether to ask for the first opening during the commitment
+to the bit.
 
 \begin{construction}[Bit commitment for a fixed threshold choice]
 \label{cmp:protocol}
@@ -34,15 +35,15 @@ opening. The receiver checks the recursive openings against the
 recorded transcripts and verifies the second mask.
 \end{construction}
 
-In particular, the sender fixes $p_1$ before learning $K$ and fixes
-$y$ before learning the branch.
+The sender fixes $p_1$ before receiving $K$. It then announces $y$
+before learning which branch the receiver will choose.
 
 \subsection{Repetition and XOR sharing}
 \label{con:full-protocol}
 
-Repetition amplifies binding for each threshold choice. Sharing the bit
-across choices preserves hiding if any one of them hides~\cite[Claims
-7.19 and 8.1]{HaitnerEtAl09}. Let $\Theta_n$ be the public grid in
+We repeat the commitment for each threshold choice to amplify binding
+and share the bit across choices to preserve hiding, following
+HNORV~\cite[Claims~7.19 and~8.1]{HaitnerEtAl09}. Let $\Theta_n$ be the public grid in
 Section~\ref{con:parameters}, with $G=|\Theta_n|$. The sender samples
 $(b_\theta)_{\theta\in\Theta_n}$ uniformly subject to
 $b=\bigoplus_{\theta\in\Theta_n}b_\theta$. For each $\theta$, the parties run
@@ -57,7 +58,7 @@ every copy. The receiver verifies each opening, agreement on the share
 within each component, and the XOR equation.
 
 Any polynomial-time computable, polynomially bounded $s=\omega(\log n)$
-also suffices. The chance that all $s$ branch choices miss the event in
-Theorem~\ref{cmp:stopped} is at most $2^{-s}$, negligible
+also suffices. The probability of completing
+all $s$ copies without reaching a useful branch is at most $2^{-s}$
+(Theorem~\ref{cmp:stopped}), which is negligible
 for~\eqref{eq:repetition-count}.
-

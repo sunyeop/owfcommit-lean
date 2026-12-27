@@ -1,11 +1,12 @@
-\subsection{Reducing an attack on the XOR to one share}
+\subsection{Collapse-binding of the XOR}
 \label{sec:assembly}
 
-For each threshold choice $\theta$, the sender commits to one share
-in $s$ copies (Section~\ref{con:full-protocol}). We apply Theorem~\ref{cmp:stopped}
-to a randomly chosen share.
+On valid openings the committed bit is the parity of the shares.
+We use this identity to express the effect of measuring the bit
+in terms of measurements of individual shares, each covered by
+Theorem~\ref{cmp:stopped}.
 
-\begin{lemma}[Attacking a random share]
+\begin{lemma}[Distinguishing advantage for a random share]
 \label{lem:xor-hybrid}
 Combine $G$ components by XOR and verify them as in
 Section~\ref{con:full-protocol}. Put $\bar G=2^{\ceil{\log G}}$.
@@ -14,10 +15,9 @@ index uniformly from $[\bar G]$ and has signed gap $d/\bar G$, counting
 verification failures.
 \end{lemma}
 \begin{proof}
-Let $\rho_{\mathrm{valid}}$ be the subnormalized globally valid state. The verified
-registers contain shares $b_j$ whose parity equals the claimed message
-bit on the valid subspace. Let $Z_j$
-multiply a basis state by $(-1)^{b_j}$ and define
+Let $\rho_{\mathrm{valid}}$ be the subnormalized globally valid state.
+For the verified share $b_j$, let $Z_j$ multiply a basis state by
+$(-1)^{b_j}$. Define
 $\rho_0=\rho_{\mathrm{valid}}$ and
 $\rho_j=Z_j\cdots Z_1\rho_{\mathrm{valid}}Z_1\cdots Z_j$ for $j\ge1$.
 All $Z_j$ commute with verification. Writing $\mathcal E_j$ for dephasing
@@ -43,41 +43,44 @@ Averaging gives $d/\bar G$.
 \subsection{Choosing the recording parameters}
 
 Suppose an attack on the XOR scheme has absolute gap at least $n^{-c}$
-at infinitely many lengths, for some fixed positive integer $c$. Choose
-the distinguisher or its complement so that its signed gap is positive
-on an infinite subsequence. By Lemma~\ref{lem:xor-hybrid}, the attack
+at infinitely many lengths, for some fixed positive integer $c$. Fix either
+the distinguisher or its complement so that the signed gap is
+positive on an infinite subsequence. By Lemma~\ref{lem:xor-hybrid}, the attack
 on the random share then has signed gap at least
 $d_0=n^{-c}/\bar G$, where $G=nD^L(N+1)$.
 Each variant has $r=ND^L$ sources, $M=2^{k_0}$ possible private outputs
 at a source, and label length $q_*=Q(u)$. Lemma~\ref{stat:causal-count}
 bounds the expected number of root candidates by $B_0=32$.
 
-We bound the two recording errors for a uniformly sampled copy by
-$o(b)$, where $b=(d_0/\bar s)^2$. For $x\ge1$, write
-$\powceil(x)=2^{\lceil\log_2 x\rceil}$. Choose the root and source
-iteration bounds as follows.
+For the random share and a uniformly sampled copy, we want both the
+probability of missing a target and the loss in guessing probability
+to be $o(\xi)$, where $\xi=(d_0/\bar s)^2$. For $x\ge1$, write
+$\powceil(x)=2^{\lceil\log_2 x\rceil}$. First choose $W$ to control the
+term $B_0/W$ in~\eqref{par:kappa}, then $T$ to control the
+contribution of missed openings to $W\bar\mu$ in~\eqref{par:zeta}.
 \begin{equation}
- W=\powceil\!\left(\frac{(n+1)(B_0+1)}{b}\right),\qquad
- T=\powceil\!\left(\frac{(n+1)W\bar r r}{b}\right).
+ W=\powceil\!\left(\frac{(n+1)(B_0+1)}{\xi}\right),\qquad
+ T=\powceil\!\left(\frac{(n+1)W\bar r r}{\xi}\right).
  \label{eq:budget-source}
 \end{equation}
 With $\Delta_3=d_2+k_0+2$ as in Lemma~\ref{stat:all-support},
 $\Lambda=2^{d_1+\Delta_3}$ bounds every variant's $2^{\Delta_1+\Delta_3}$.
 Choose the pair threshold and fingerprint range
 \begin{equation}
- \tau=\frac{1}{\powceil((n+1)WT/b)},\qquad
+ \tau=\frac{1}{\powceil((n+1)WT/\xi)},\qquad
  R=\powceil\!\left(\frac{2C_{\rm ext}\Lambda Mq_*^2}{\tau^2}\right).
  \label{eq:budget-fingerprint}
 \end{equation}
-For both recorders use $J=\max\{T,W\}$ and $K=\max\{MR+1,B_0+2\}$ as
-upper bounds on the number of cycles and the expected number of coarse
-outcomes. At both levels set $\eta=N_{\rm rep}^{-1}$ and
+Use $J=\max\{T,W\}$ to bound the number of cycles at either level.
+After grouping the strings outside the candidate set at the root,
+$K=\max\{MR+1,B_0+2\}$ bounds the expected number of measurement
+outcomes at either level. At both levels set $\eta=N_{\rm rep}^{-1}$ and
 $\delta_{\rm est}=N_{\rm rep}^{-2}$, where
 \begin{equation}
- N_{\rm rep}=\powceil\!\left(\frac{(n+1)(J+1)(K+1)}{b}\right).
+ N_{\rm rep}=\powceil\!\left(\frac{(n+1)(J+1)(K+1)}{\xi}\right).
  \label{eq:budget-leaf-repair}
 \end{equation}
-All counts and inverse tolerances are polynomially bounded and computable
+All iteration counts, range sizes and inverse tolerances are polynomially bounded and computable
 in polynomial time for fixed $c$. These choices determine the root
 recorder, then $U_W$ of Construction~\ref{recsrc:raw-plan} and the source
 recorder. Their simulated continuations run the original protocol.
@@ -91,7 +94,7 @@ original weight. Padding, aborts and earlier stops contribute zero.
 Write $\bar\mu_{\rm mix}=\bar s^{-1}\sum_{i=1}^s\bar\mu_i$, and define
 $\kappa_{\rm mix},\zeta_{\rm mix}$ likewise, averaging over the share
 index throughout. Under one-wayness, $\kappa_{\rm mix}$ and
-$\zeta_{\rm mix}$ are both $o(b)$.
+$\zeta_{\rm mix}$ are both $o(\xi)$.
 \end{lemma}
 \begin{proof}
 For this mixture, generate the prefix up to the selected source IH without
@@ -107,19 +110,19 @@ The bound~\eqref{par:finite-mu} is linear in $p_{\rm pair}$, so for
 this same mixture
 \[
  W\bar\mu_{\rm mix}\le W\bar r r/T+WTp_{\rm pair}+W\eps_{\rm fin}
-             \le 2b/(n+1)+W\eps_{\rm fin}.
+             \le 2\xi/(n+1)+W\eps_{\rm fin}.
 \]
 Here $\eps_{\rm fin}=2^{-\Omega(N\log n)}$ by Lemma~\ref{stat:all-support}.
-Since $W$ is polynomial and $b$ inverse polynomial, the right side is
-$o(b)$. Also $B_0/W\le b/(n+1)$, so~\eqref{par:kappa} gives
-$\kappa_{\rm mix}=o(b)$.
+Since $W$ is polynomial and $\xi$ inverse polynomial, the right side is
+$o(\xi)$. Also $B_0/W\le \xi/(n+1)$, so~\eqref{par:kappa} gives
+$\kappa_{\rm mix}=o(\xi)$.
 
 By~\eqref{recsrc:repair-failure} and~\eqref{recsrc:repair-cost}, at
-either level the expected loss from at most $J$ coarse cycles and one
-final estimate is $O((J+1)(K+1)/N_{\rm rep})=O(b/(n+1))$.
+either level, using the grouped measurement at the root, the expected
+loss from at most $J$ cycles and one final estimate is $O((J+1)(K+1)/N_{\rm rep})=O(\xi/(n+1))$.
 The additional loss for strings outside the root candidate set is at
 most $W\bar\mu_{\rm mix}$ by~\eqref{par:zeta}. Hence
-$\zeta_{\rm mix}=o(b)$ as well.
+$\zeta_{\rm mix}=o(\xi)$ as well.
 \end{proof}
 
 \subsection{Proof of the commitment theorem}
@@ -131,8 +134,8 @@ and the mask equations in the bit-commitment transformation all hold
 for an honest execution.
 
 \emph{Statistical hiding.} Theorem~\ref{stat:hiding} and
-Lemma~\ref{cmp:hiding} give negligible hiding error for one grid
-member, including its $s$ repetitions. Give the receiver all other
+Lemma~\ref{cmp:hiding} give negligible hiding error for one choice of thresholds,
+including all $s$ repetitions. Give the receiver all other
 shares. They are independent of the bit, and their parity determines
 how that bit is masked in the remaining share. The sessions before
 this share prepare the receiver's initial state. Those after it act on
@@ -149,7 +152,7 @@ The uniform adversary $\mathcal B$ works at parameter $n$, so its TCR
 advantage is negligible by Lemma~\ref{lem:tcr-native}, including its
 quantum side information. Thus $\bar s W\Adv_{\TCR}(\mathcal B)=o(d_0^2)$.
 By Lemma~\ref{lem:finite-budget}, $\bar s\kappa_{\rm mix}=o(d_0^2)$
-and $\bar s\zeta_{\rm mix}=o(d_0)$ since $b=(d_0/\bar s)^2$.
+and $\bar s\zeta_{\rm mix}=o(d_0)$ since $\xi=(d_0/\bar s)^2$.
 Finally $2^{-s-1}=o(d_0)$ because $s=\omega(\log n)$.
 The bound~\eqref{eq:final-compiler-budget} is therefore $o(d_0)$,
 contradicting the gap of at least $d_0$ on the chosen subsequence.
@@ -172,28 +175,27 @@ workspace from earlier sessions and its reference. The remaining
 sessions cannot increase trace distance, so the total cost is at most
 $m\epsilon(n)$.
 
-For binding, fix one uniform QPT sender and distinguisher for all
-lengths, with a common polynomial clock. Count timeouts and malformed
-openings as rejections.
-At length $\ell$, let $d_{\ell,i}$ be the acceptance probability before
+For binding, fix a uniform QPT sender and distinguisher with a common
+polynomial clock for all lengths. Both timeouts and malformed openings
+count as rejections. At length $\ell$, let $d_{\ell,i}$ be the acceptance probability before
 dephasing bit $i$ minus the probability afterwards, with all openings
 verified and bits $1,\ldots,i-1$ already dephased. Leave the witnesses
 unmeasured. These differences telescope to the string gap
-$d_\ell=\sum_{i=1}^\ell d_{\ell,i}$. Choose a polynomial $u(n)\ge m$
-with nonnegative integer coefficients and put $M=2^{\ceil{\log(u(n)+1)}}$.
+$d_\ell=\sum_{i=1}^\ell d_{\ell,i}$. Choose a polynomial $m_{\max}=m_{\max}(n)\ge m$
+with nonnegative integer coefficients and put $M_{\rm len}=2^{\ceil{\log(m_{\max}+1)}}$.
 
-If $m$ is efficiently computable, sample $i$ uniformly from $[M]$ before
+If $m$ is efficiently computable, sample $i$ uniformly from $[M_{\rm len}]$ before
 the commitments. Use the actual receiver at $i$ and simulate the others.
 After verification and prefix dephasing, submit bit $i$ and its witness
 to the challenger. Reassemble the registers for the string distinguisher
 when the challenger returns them. Padding indices contribute zero, so the
-gap is $d_m/M$. By Theorem~\ref{thm:main} this is negligible, hence
+gap is $d_m/M_{\rm len}$. By Theorem~\ref{thm:main} this is negligible, hence
 so is $d_m$.
 
 When $m$ is given externally, averaging over lengths could cancel
 gaps of opposite signs. We construct a test whose gap is nonnegative
 for every length and position. Draw $\ell,i$ independently and uniformly
-from $[M]$. Unless $i\le\ell\le u(n)$, contribute zero. Run the sender
+from $[M_{\rm len}]$. Unless $i\le\ell\le m_{\max}$, contribute zero. Run the sender
 on $1^\ell$ with the actual receiver at $i$, simulating the others.
 After verification and prefix dephasing, let $\psi_0+\psi_1$ purify
 the subnormalized state, split by bit $i$. Let $\mathcal R=I-2E$ be
@@ -211,32 +213,34 @@ Here $V_1$ checks a valid opening to 1 at $i$ alone. The equality for
 $|d_{\ell,i}|$ follows from orthogonality as in Lemma~\ref{lem:reflection},
 and the inequality uses $V_1\psi_1=\psi_1$ and $\norm{\psi_1}\le1$.
 The average gap $\Delta$ of this uniform bit experiment is negligible
-by Theorem~\ref{thm:main}. For every $m\le u(n)$, Cauchy--Schwarz gives
+by Theorem~\ref{thm:main}. For every $m\le m_{\max}$, Cauchy--Schwarz gives
 \[
  d_m^2\le m\sum_{i=1}^m d_{m,i}^2
-       \le 2m\sum_{i=1}^m\Delta_{m,i}\le 2mM^2\Delta.
+       \le 2m\sum_{i=1}^m\Delta_{m,i}\le 2mM_{\rm len}^2\Delta.
 \]
-Thus the same negligible bound $\sqrt{2M^3\Delta}$ holds for $|d_m|$
+Thus the same negligible bound $\sqrt{2M_{\rm len}^3\Delta}$ holds for $|d_m|$
 at every allowed length, including $m=0$.
-The formal proof also allows a separate public input $1^s$. The value
-of $s$ and the number of sessions may be fixed independently before the
-interaction, each within a polynomial bound.
 \end{proof}
+
+The Lean formalization also allows the length of a unary public
+input and the number of sessions to be fixed independently before
+the interaction, each within a polynomial bound.
 
 \subsection{Protocol and reduction costs}
 
-At lengths using the tree, each of $G=nD^L(N+1)$ variants repeats $s=L^2$ base protocols with
-$r=ND^L$ sources, giving a total of
+At lengths using the tree, the parties run $s=L^2$ copies for
+each of $G=nD^L(N+1)$ threshold choices. With $r=ND^L$ sources per
+copy, the total number of source instances is
 \[
  sGr=L^2 n N(N+1)D^{2L}
 \]
-source instances, with $D^{2L}=7^{2\lceil\log n\rceil}
+with $D^{2L}=7^{2\lceil\log n\rceil}
 <49n^{2\log_2 7}$. A node with $v$-bit hash input and $k'$-bit private
-output uses $7v-k'$ interactive-hashing rounds. Including the
+output uses $7v-k'$ rounds of interactive hashing per phase. Including the
 universal one-way hash, computation and communication are polynomial.
-For source extraction,
-$M=2^{\max\{1680,L\}+37L}$ is the number of possible source outputs
-that enter the extraction bound. For $L\ge1680$ it equals
-$2^{38L}<2^{38}n^{38}$. The recording iteration bounds $T,W$,
-fingerprint range size $R$, and repair iteration bound $N_{\rm rep}$
-are costs of the security reduction.
+
+The security reduction depends on the number of possible private
+outputs at a source, $M=2^{\max\{1680,L\}+37L}$. For $L\ge1680$ it equals
+$2^{38L}<2^{38}n^{38}$. The bounds $T,W$ on the number of
+recording iterations, the fingerprint range size $R$, and the repair
+cutoff $N_{\rm rep}$ enter the running time of the reduction.

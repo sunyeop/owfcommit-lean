@@ -1,19 +1,17 @@
 \section{Technical overview}\label{sec:overview}
 
-Suppose a quantum sender can detect a measurement of the committed
-bit. The reduction needs information about the sender's openings
-before the receiver sends a hash key, yet it needs the sender's
-distinguishing test at the end of the protocol. What can it learn
-early without spoiling the test?
+Suppose a distinguisher can detect a measurement of the committed
+bit. The reduction must learn about the sender's openings before
+the receiver sends a hash key and still use the distinguisher's
+test at the end of the protocol.
 
-The reduction records a list $\mathcal L$ of hash targets in private
-trials. To analyze it, we define a candidate set $S$ from the tree
-of commitments. The reduction never enumerates $S$. We bound the
-expected size of $S$ and the probability that a trial succeeds
-outside $S$. Together these bounds control how often the list misses
-a target and how much recording affects the final test.
+In private trials the reduction builds a list $\mathcal L$ of
+possible hash targets. For the analysis we use the commitment tree
+to define a set $S$ of candidates. The reduction never enumerates
+$S$. We bound the expected size of $S$ and the probability that a
+trial succeeds outside $S$.
 
-\subsection{Why two phases?}
+\subsection{Hiding in both phases}
 
 Let $X$ be uniform on $\bits^n$. For each image $u$ of $f_n$, let
 $m_u=|f_n^{-1}(u)|$ and $p_u=\Pr[f_n(X)=u]$. Then
@@ -26,35 +24,38 @@ function the split can vary with $u$. In particular, an image that
 occurs with probability $2^{-t}$ leaves the input uniform on
 $2^{n-t}$ possibilities even after the image is revealed.
 
-The two phases of Haitner, Nguyen, Ong, Reingold and Vadhan
-(HNORV) use these two sources of randomness~\cite{HaitnerEtAl09}.
-At a leaf the sender first hashes $f_n(X)$ and later, after opening
-the first phase, hashes $X$ with a fresh seed. In each phase the
-seed and hash value form a \emph{label}. Interactive hashing gives
-a public transcript $\tau$ and a private index $z$ such that
-$C_\tau(z)$ is the label. Each parent repeats this operation on
-the concatenation of its children's private indices.
+HNORV use these two sources of randomness in separate
+phases~\cite{HaitnerEtAl09}. At a leaf the sender first hashes
+$f_n(X)$ and later, after opening the first phase, hashes $X$ with
+a fresh seed. In each phase the seed and hash value form a
+\emph{label}. The public transcript $\tau$ of interactive hashing
+determines an injective map $C_\tau$ from private indices to labels.
+The sender learns the index $z$ of its label $C_\tau(z)$.
+At each parent the sender hashes the concatenation of its children's
+private indices and runs interactive hashing on the resulting label.
 
 A tuple of thresholds determines how many bits each hash retains.
-For a suitable choice at the leaves, the inputs with enough randomness
-for phase one and those with enough for phase two cover the domain
-and overlap on a fraction at least $1/n$. At each level, a choice
-of threshold doubles this lower bound until it reaches a constant
-(Lemma~\ref{stat:grid}). For some tuple in a polynomial-size grid,
-each root index is then nearly uniform given the receiver's view
-before masking.
-In phase two this view includes the entire first opening
-(Theorem~\ref{stat:hiding}).
-The sender need not find this tuple. It splits the committed bit into
-random shares with the prescribed XOR and commits to a share for
-each tuple. One hiding share suffices for hiding the XOR. The binding
-proof must work for every tuple.
+For a suitable threshold at the leaves, the inputs with enough
+randomness for phase one and those with enough for phase two cover
+the domain and overlap on a fraction at least $1/n$. At each level
+a choice of threshold doubles this lower bound until it reaches a
+constant (Lemma~\ref{stat:grid}).
 
-\subsection{Which strings must the list cover?}
+For some tuple in a polynomial-size grid, the joint state of the root
+index and the receiver before masking is close in each phase to the
+same receiver state with an independent uniform index. In phase two
+the receiver's view includes the entire first opening (Theorem~\ref{stat:hiding}). To avoid having to find
+this tuple, the sender chooses random shares whose XOR is the bit
+to be committed and commits to one share per tuple. A single hidden
+share hides the XOR. Binding must hold for every tuple.
 
-Fix a share $b$ and one of its $s$ sequential copies. The sender
-samples a uniform string $\sigma$ and masks it with the first root
-index $d^{(1)}$. The order of the next four messages matters.
+\subsection{Choosing the hash target before the key arrives}
+
+For each share $b$, the parties run $s$ sequential copies of the
+same protocol. In each copy the sender masks a uniform $N$-bit string
+$\sigma$ with the first root index $d^{(1)}$. The last message of
+the first-phase commitment is $p_1$. The parties then follow
+HNORV~\cite[Protocol~7.2]{HaitnerEtAl09}.
 \[
  \underbrace{p_1=d^{(1)}\oplus\sigma}_{\text{sender}}
  \quad\longrightarrow\quad
@@ -64,7 +65,7 @@ index $d^{(1)}$. The order of the next four messages matters.
  \quad\longrightarrow\quad
  \underbrace{e\in\{1,2\}}_{\text{receiver}} .
 \]
-The receiver chooses $e$ by a fair coin. In branch~1 the sender
+The honest receiver chooses $e$ by a fair coin. In branch~1 the sender
 sends a fresh one-bit hash $h$ and $p=b\oplus h(\sigma)$.
 In branch~2 it opens the first phase, including $\sigma$. The
 receiver checks the opening and its hash before the parties commit
@@ -74,30 +75,30 @@ leaves enough randomness for $h(\sigma)$ to hide $b$ in branch~1.
 In branch~2 the second root index hides $b$ even after the first
 opening.
 
-The reduction records $\mathcal L$ between $p_1$ and $K$ because
-target collision resistance requires it to name the target before
-learning the key. The value of $y$ then determines which branch
-is useful.
+Target collision resistance requires the reduction to name its
+target before learning $K$. It builds $\mathcal L$ between $p_1$
+and $K$. Once the sender announces $y$, the list determines which
+branch is useful.
 
 \begin{itemize}
 \item \emph{A listed string $a$ satisfies $H_{n,K}(a)=y$.}
 In branch~1, $a$ determines the bit $p\oplus h(a)$. A valid opening
-of the other bit must use a different string with the same hash.
-To name $a$ before seeing $K$, the reduction privately samples a
-position in the list padded to length $W$. It picks a matching
-entry with probability at least $1/W$ whenever one exists.
+of the other bit must use a different string with the same value
+under $H_{n,K}$. To name $a$ before seeing $K$, the reduction samples
+a position uniformly from the list padded to $W$ positions, where
+$W$ bounds the number of trials. Whenever a match exists, the
+sampled position gives a match with probability at least $1/W$.
 \item \emph{No listed string hashes to $y$.}
 In branch~2 every accepted first opening reveals an unlisted
 $\sigma$. We only need to bound the probability of this event
 together with a successful change of the opened bit.
 \end{itemize}
 
-The change of bit comes from the collapse-binding test. Suppose a
-distinguisher detects whether the verifier measured the bit after
-checking a valid opening. Dilate its acceptance test to a projector
-$E$. Measure the bit, apply the reflection $I-2E$, and check for a
-valid opening of the opposite bit. For distinguishing gap $d$, this
-transition succeeds with probability at least $4d^2$, counting
+To change the opened bit, the reduction uses the distinguisher's
+test for a measurement of that bit. It dilates the acceptance test
+to a projector $E$, measures the bit, applies the reflection $I-2E$,
+and checks for a valid opening of the opposite bit. For distinguishing
+gap $d$, this transition succeeds with probability at least $4d^2$, counting
 rejections as failures (Lemma~\ref{lem:reflection}). In branch~1,
 either the initial bit or the reflected bit disagrees with the bit
 determined by $a$.
@@ -109,57 +110,62 @@ verify for opposite values of the share. On success, the final
 opening contains a preimage for every leaf image fixed by the
 first-phase opening (Lemma~\ref{cmp:raw-certificate}).
 
-\subsection{Why the order of the tree matters}
+\subsection{The order of commitments in the tree}
 
-Each successful root trial contributes its string to $\mathcal L$.
-We define $S$ from the leaf records and the real first-phase
-transcript. The order of the challenges lets us prove
-$\E|S|\le 32$. A separate argument bounds the probability that a
-successful trial returns a string outside $S$.
+At a parent we want to bound the number of possible indices by
+averaging over the receiver's challenges. To do this we must fix
+the candidates at the children before those challenges arrive.
+HNORV finish a subtree before starting the
+next~\cite[Protocol~6.16]{HaitnerEtAl09}. A record made after the
+last leaf could then depend on challenges already answered in the
+first subtree. Recording at each leaf as soon as it commits raises
+a different problem. Later measurements can change which openings
+are likely at earlier leaves.
 
-\paragraph{What a leaf record tells us.}
-Call an image \emph{heavy} if its probability under $f_n(X)$ reaches
-the cutoff in~\eqref{src:heavy-set}. A successful trial gives access
-to an opening with preimage register $x$ at each leaf. After preparing
-the opening, the reduction picks a random leaf and a fresh hash $g$.
-It saves $g$ and measures only the first-phase index $z$ and the
-short fingerprint $g(f_n(x))$ at that leaf. Witnesses with the
-same index and fingerprint can remain in superposition.
+We finish all first-phase leaf commitments before any parent
+challenge. The reduction can now collect records for all the leaves
+and then let the receiver choose fresh challenges. We use these
+records and the first-phase transcript to define the candidate
+set $S$ for the strings returned by root trials.
 
-A record qualifies if some heavy image fits both the label
-$C_\tau(z)$ and the fingerprint. Only the analysis tests this
-condition. At each leaf it keeps the first qualifying index, if any.
-A heavy opening missed by this rule either gives the first qualifying
-record at that leaf or gives a second qualifying index. The first
-event occurs at most once per leaf, so it is rare at a random
-iteration of a sufficiently long run (Theorem~\ref{recsrc:learner}).
+\paragraph{Recording at the leaves.}
+Call an image \emph{heavy} if its probability under $f_n(X)$
+reaches the cutoff in~\eqref{src:heavy-set}. In a leaf trial the
+reduction privately simulates the remaining first-phase interaction
+and prepares an opening using root trials. On success,
+the opening contains a preimage register $x$ at each leaf. Only
+after preparing the opening does the reduction pick a random leaf
+and a fresh hash $g$. It saves $g$ and measures only the first-phase
+index $z$ and the short fingerprint $g(f_n(x))$ at that leaf.
+Witnesses with the same index and fingerprint can remain in
+superposition.
 
-To handle the second event, we adapt the interactive hashing
-extractor of Chevalier, Holin and Vu~\cite{CHV26}. On a valid
-match with the target label the extractor reads the full witness.
-On a miss it keeps the partial record and can try again. The
-fresh fingerprint bounds the chance that a light image passes the
-test at the target.
+A record is \emph{positive} if some heavy image is consistent with
+both the label $C_\tau(z)$ and the fingerprint. The reduction saves every record. For the analysis, we take
+the index in the first positive record at each leaf, if any, as
+that leaf's only candidate. A heavy opening missed by this rule
+either gives the first positive record at that leaf or gives a
+positive record at a second index.
+The first event occurs at most once per leaf, so it is rare at a
+random iteration of a sufficiently long run
+(Theorem~\ref{recsrc:learner}).
+
+For the second event we adapt the interactive hashing extractor
+of Chevalier, Holin and Vu~\cite{CHV26}. On a valid first opening,
+the extractor reads the full witness if the label matches the target.
+If the label differs, it proceeds to the second opening without
+measuring the first witness in full. The fresh fingerprint bounds the probability
+that a light image passes the test at the target.
+
 Given an inversion challenge $Y=f_n(X)$, we run the extractor on
-$(h,h(Y))$ for a random seed $h$. The heavy-image cutoff and the
-choice of hash length bound the loss in passing from a uniform label
-to this distribution. Thus two distinct qualifying indices occurring
-often enough would contradict one-wayness
+$(h,h(Y))$ for a random seed $h$. The cutoff for heavy images and the
+hash length bound the loss in passing from a uniform label to this
+distribution. Thus frequent positive records at two distinct indices
+of the same leaf would contradict one-wayness
 (Corollary~\ref{src:record-inversion}).
 
-\paragraph{Fixing the indices before the challenges.}
-To count parent indices, we must fix the child candidates before
-averaging over the parent's challenges. HNORV finish a subtree before
-starting the next~\cite[Protocol~6.16]{HaitnerEtAl09}. With that
-order, a record made after the last leaf could depend on challenges
-already answered in the first subtree. Recording at each leaf as
-soon as it commits raises a different problem. Later measurements
-can change which openings are likely at earlier leaves.
-
-We complete \emph{all} first-phase leaf commitments before any parent
-challenge. The reduction can now record across the leaves together
-and then let the real receiver choose fresh challenges. At a parent
-of arity $m$ and threshold $v$, retain the indices consistent with
+\paragraph{Counting candidates at the root.}
+At a parent of arity $m$ and threshold $v$, we retain the indices consistent with
 tuples in which at least $m-v$ children use candidate indices.
 Propagating this rule to the root and applying the mask $p_1$ gives
 $S$. Averaging over the fresh interaction gives $\E|S|\le 32$
@@ -174,7 +180,7 @@ uses its recorded index, the returned string belongs to $S$. Thus a
 successful trial outside $S$ requires either the statistical exception
 or a missed heavy index.
 
-\subsection{One count controls coverage and disturbance}
+\subsection{Bounding missed targets and the cost of recording}
 
 Measuring the outcome of a trial can lower the distinguisher's chance
 of guessing whether the bit was measured. We estimate this probability
@@ -184,23 +190,24 @@ in guessing probability. It can still change the distribution of
 future openings. Each leaf trial therefore simulates the remaining
 first-phase interaction with fresh coins and then a random number of
 root trials, including their estimates, failures and repairs. Only
-then does it inspect the next trial. This is how records made before
-the real parent challenges can cover openings sampled after repair.
+then does it inspect the next trial. Thus the trial samples the openings
+that can arise after repair (Section~\ref{recsrc:section}).
 
-Consider a run of $W$ root trials. Let $\bar\mu$ be the average
-probability that a trial succeeds and returns a string outside $S$.
-Choose a trial uniformly in private and stop just after its estimate.
-The list $\mathcal L$ contains at most $W-1$ strings from earlier
-trials, possibly with repeats. A successful trial can miss the list
-in two ways. It can return a string outside $S$, or it can be the
-first trial to return a particular member of $S$. The second event
+For the analysis, imagine running all $W$ root trials without
+stopping. Let $\bar\mu$ be the average probability that a trial
+succeeds and returns a string outside $S$. In the actual reduction
+we choose a trial uniformly in private and stop just after its
+estimate, before measuring its outcome. The list $\mathcal L$ contains at most $W-1$ strings from earlier
+trials, possibly with repeats. A successful trial
+returning an unlisted string either succeeds outside $S$ or returns a
+member of $S$ for the first time. The second event
 occurs at most $|S|$ times along any execution path. Hence
 \[
  \Pr[\text{next trial succeeds and } \sigma\notin\mathcal L]
  \ \le\ \frac{\E|S|}{W}+\bar\mu
  \ \le\ \frac{32}{W}+\bar\mu .
 \]
-The count holds even when each trial depends on every previous outcome.
+This count allows each trial to depend on every previous outcome.
 
 The repair bound depends on the number of measurement outcomes,
 which could be exponential for an $N$-bit string. In the analysis we
@@ -214,28 +221,23 @@ coefficient of $\bar\mu$ in the repair loss. We therefore choose $W$
 first and then set the leaf parameters to control $W\bar\mu$
 (Lemma~\ref{lem:finite-budget}).
 
-\paragraph{From the list to the committed bit.}
+\paragraph{Collapse-binding of the shares.}
 The reduction stops recording at the first useful branch. Since
 the sender announces $y$ before the coin toss, completed histories
 that miss the useful branch in all $s$ copies have total probability
-at most $2^{-s}$. Guessing the relevant copy and a list position
-costs a factor of at most $2^{\ceil{\log_2 s}}W$ in branch~1, where
-we use target collision resistance derived from the same one-way
-function (Lemma~\ref{lem:tcr-native}). In branch~2 a successful
-transition gives a root trial with an unlisted string. Combining
-these bounds proves collapse-binding for a share
-(Theorem~\ref{cmp:stopped} and Lemma~\ref{lem:finite-budget}).
-A hybrid over the shares gives the claim for their XOR
-(Lemma~\ref{lem:xor-hybrid}).
+at most $2^{-s}$. In branch~1 the reduction guesses the copy and a
+list position to obtain a target collision from a successful
+transition. In branch~2
+a successful transition gives a root trial with an unlisted string.
+Combining the two bounds proves collapse-binding for each share
+(Section~\ref{sec:compiler}). A hybrid argument extends the result
+to their XOR.
 
 \paragraph{Application to NP.}
-In Blum's protocol the prover commits to the adjacency matrix of
-a relabeled graph. On a false instance every proposed spanning cycle
-contains an edge absent from that graph. Collapse-binding lets the
-soundness reduction read the matrix bits while leaving their opening
-witnesses in superposition. For simulation, statistical hiding
-conceals the entries outside the cycle. When the simulator guesses
-the cycle challenge, it can therefore commit to the adjacency matrix
-of a random spanning cycle and open only its edges.
-Section~\ref{sec:zk} analyzes the simulation
-for quantum verifiers whose input may be entangled with a reference.
+In Blum's protocol the simulator guesses the verifier's challenge.
+If it guesses the cycle challenge, it commits to the adjacency
+matrix of a random spanning cycle and opens only its edges.
+For a true instance, a uniform relabeling maps the witness cycle
+to a uniform spanning cycle. Statistical hiding conceals the entries
+outside that cycle. Section~\ref{sec:zk} analyzes the simulation for
+quantum verifiers whose input may be entangled with a reference.

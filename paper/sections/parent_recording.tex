@@ -2,22 +2,24 @@
 \label{sec:parent-recording}
 \label{par:plan}
 
-The reduction builds $\mathcal L$ from strings returned by $\mathcal C_\omega$.
-As in Dupuis et al.~\cite[Algorithm~4]{DupuisEtAl26}, it estimates a success
-probability, records an outcome, and repairs the state. Only the proof uses
-$S_\omega$.
+The reduction builds a list $\mathcal L$ of first-phase strings.
+Each cycle follows the order in Dupuis et al.~\cite[Algorithm~4]{DupuisEtAl26}.
+The reduction estimates a success probability, records an outcome,
+and repairs the state. We stop just after the estimate in a uniformly
+chosen iteration.
 
-Fix $\omega$ and write $\mathcal C=\mathcal C_\omega$. A successful reflection
-returns an $N$-bit string $\sigma$ and failure returns $\bot$. Let
-$U_{\mathcal C}$ dilate the circuit and $O_y$ project onto output $y$.
-Run the circuit, compare with $y$, and reverse to implement
-$\Pi_y=U_{\mathcal C}^\dagger O_y U_{\mathcal C}$, including for $\bot$.
-Each trial uses fresh workspace. Repair applies the observed outcome's
-projector to the same registers. The original continuation
-acts trivially on them.
+Fix one copy, the sender and the distinguisher. For each transcript
+$\omega$ in Construction~\ref{recsrc:raw-plan}, the trial
+$\mathcal C=\mathcal C_\omega$ returns an $N$-bit string $\sigma$
+on success and $\bot$ on failure. Let $U_{\mathcal C}$ dilate the
+trial and let $O_y$ project onto outcome $y$. Running the trial,
+comparing the outcome with $y$, and reversing the trial implements
+$\Pi_y=U_{\mathcal C}^\dagger O_y U_{\mathcal C}$, also for $\bot$.
+Each trial uses fresh workspace. Repair applies the observed
+outcome's projector to the same registers, on which the original
+continuation acts trivially.
 
-Fix the sender, distinguisher, and one copy. Use the circuits and effects of
-Construction~\ref{recsrc:raw-plan}. By~\eqref{eq:suffix-identity}, running
+By~\eqref{eq:suffix-identity}, running
 $\mathcal H$ to finish the first-phase commitments, including the root mask,
 gives
 \begin{equation}
@@ -29,20 +31,20 @@ and $P_0$. It stops after its last estimate, before the next call to $U_W$,
 with an expected loss of at most $\zeta_{\mathrm{leaf}}$ in guessing
 probability. Its records fix at most one candidate index per source.
 
-Now run $\mathcal H$ with fresh honest coins. Propagating the source sets
-through its transcript $\omega$ gives the candidate root outputs $S_{\rm
-root,\omega}$. Applying the public mask gives the candidate strings
-$S_\omega=p_1\oplus S_{\rm root,\omega}$.
-
-For any state and source sets fixed before $\mathcal H$,
-Lemma~\ref{stat:causal-count} gives
+Now run $\mathcal H$ with fresh honest coins. Propagating the
+source sets through the transcript $\omega$ gives a set of candidate
+root outputs $S_{\rm root,\omega}$ and, after masking, a set of
+candidate strings $S_\omega=p_1\oplus S_{\rm root,\omega}$.
+Only the analysis uses $S_\omega$. For every state and source sets
+fixed before $\mathcal H$, Lemma~\ref{stat:causal-count} gives
 \begin{equation}
  \E|S_\omega|\le B_0.
  \label{par:root-mean}
 \end{equation}
-Here $B_0=32$, and the expectation is over that interaction.
+Here $B_0=32$, and the expectation is over $\mathcal H$.
 
-Choose $N_*$ privately and uniformly from $\{0,\ldots,W-1\}$. At iteration $j$,
+Choose the stopping iteration $N_*$ privately and uniformly from
+$\{0,\ldots,W-1\}$. At iteration $j$,
 estimate $P_\omega$. If $j=N_*$, return the state and the list $\mathcal L$ from
 earlier iterations. Otherwise finish the measurement and repair in $\mathcal
 A_\omega$, appending the string on success.
@@ -72,7 +74,7 @@ with the virtual process, including earlier repairs and failures. Its chance
 of returning a string outside $S_\omega$ is $\mu_j$, averaging to $\bar\mu$.
 
 Let $\Phi$ be the tree formula of Corollary~\ref{stat:raw-cut}. Whenever a valid
-opening satisfies $\Phi(k_1,\ldots,k_r)$, its string belongs to $S_\omega$ by
+opening satisfies $\Phi(I_1,\ldots,I_r)$, its string belongs to $S_\omega$ by
 construction. By Theorem~\ref{recsrc:learner}, $\bar\mu$ is therefore at most
 $q_{\mathrm{leaf}}$ plus the probability of acceptance with
 $\Phi(\Pheavy_1,\ldots,\Pheavy_r)=0$. Each call fixes its first-phase opening
@@ -82,11 +84,12 @@ fin}$.
 \end{proof}
 
 \Needspace{10\baselineskip}
-\subsection{What the list covers and how much recording costs}
+\subsection{Missed targets and loss in guessing probability}
 
-To bound the chance that the next string is missing, count first occurrences. To
-bound the cost of recording, group the strings outside $S_\omega$ and compare
-this measurement with the actual one.
+For strings in $S_\omega$, we bound the probability of missing a
+target by counting first occurrences. For the loss in guessing
+probability, we compare the actual measurement with one that groups
+all strings outside $S_\omega$ into a single outcome.
 
 \begin{theorem}[Recording a list of first-phase strings]
 \label{par:actual-list}
@@ -106,8 +109,9 @@ repair cutoff $N_p$, put
  &e_p&=\eta_p+2\delta_p.
  \label{par:parent-charge}
 \end{align}
-Compared with guessing immediately after the first-phase commitments at the
-sources, the expected loss in success probability is at most
+Relative to continuing the original protocol immediately after the
+first-phase commitments at the sources, the expected loss in guessing
+probability is at most
 \begin{equation}
  \zeta=\zeta_{\mathrm{leaf}}+(W-1)a_{B_0}+W\bar\mu+e_p.
  \label{par:zeta}
@@ -141,12 +145,14 @@ even if the grouped projector is inefficient.
 
 For the saved estimate and observed $y$, repair uses the partition only
 through $\Pi_y\otimes\ket0\!\bra0_J$ for a fresh register
-$J$~\cite[Section~4.3]{CMSZ22}. Both partitions use the same other projector
-and cutoff. On a candidate string or failure they therefore give the same
-subnormalized state and repair. Averaging over the histories,
+$J$~\cite[Section~4.3]{CMSZ22}. Both measurements use the
+same projector determined by the saved estimate and the same repair
+cutoff. For a candidate string or failure, they therefore give the
+same subnormalized state and the same repair. Averaging over the histories,
 the other outcomes have probability $\mu_j$ after estimation. As
 $0\le P_\omega\le I$, they contribute at most $\mu_j$ to either guessing
-probability. The actual repairs thus cost at most $\mu_j$ more.
+probability. The expected loss for the actual measurement is
+therefore at most $\mu_j$ greater.
 
 The virtual process retains every outcome, so the marginal distribution of
 $S_\omega$ at iteration $j$ is still the one in~\eqref{par:root-mean}.
@@ -175,7 +181,7 @@ Combining~\eqref{recsrc:miss-bound} and~\eqref{par:mu-bound} gives
 Here $p_{\mathrm{pair}}$ uses $U_W$ in~\eqref{recsrc:pair-probability}. For
 fixed inverse-polynomial $\tau>0$ and $R\ge2C_{\rm ext}\Lambda Mq^2/\tau^2$,
 Corollary~\ref{src:record-inversion} gives $p_{\mathrm{pair}}<\tau$ for all
-sufficiently large lengths under one-wayness. The reduction can now choose
-its target before receiving the key. Sampling one of $W$ padded list
-positions selects each listed string with probability at least $1/W$,
+sufficiently large lengths under one-wayness. To choose the target before receiving the key,
+the reduction pads the list to $W$ positions and draws one uniformly.
+This selects each listed string with probability at least $1/W$,
 as required in Theorem~\ref{cmp:stopped}.

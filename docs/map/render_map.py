@@ -127,7 +127,7 @@ def collect(body: BeautifulSoup, loader) -> tuple[dict, list]:
             continue
         file = (VERIFY / name).resolve()
         if file.suffix == ".md":
-            if not file.is_file():
+            if not file.is_file() or not file.is_relative_to(PROJECT):
                 raise ValueError(f"missing guide {name}")
             continue
         if file.suffix not in {".tex", ".lean", ".py"} or not file.is_relative_to(PROJECT):
@@ -167,6 +167,11 @@ def encode(obj) -> str:
 def render(text: str, katex: Path, loader=read, lean=PROJECT / "lean") -> str:
     body, math = prepare(text)
     files, refs = collect(body, loader)
+    downloads = {MARKDOWN.name: text}
+    for link in body.select('a[href$=".md"]'):
+        name = link["href"]
+        if not name.startswith("https://"):
+            downloads[name] = loader((VERIFY / name).resolve())
     trail = attach(files, refs, lean)
     formulas = convert_math(math, katex)
 
@@ -181,7 +186,7 @@ def render(text: str, katex: Path, loader=read, lean=PROJECT / "lean") -> str:
     fields = {
         "STYLE": read(ASSETS / "style.css"), "SCRIPT": read(ASSETS / "reader.js"),
         "TITLE": html.escape(body.h1.get_text()), "NAV": menu(body), "BODY": article,
-        "DATA": encode({"files": files, "refs": refs, "trail": trail}),
+        "DATA": encode({"files": files, "refs": refs, "trail": trail, "downloads": downloads}),
         "FILES": str(len(files)), "LINKS": str(len(refs)),
         "SOURCE": MARKDOWN.name, "DIGEST": hashlib.sha256(text.encode()).hexdigest(),
     }

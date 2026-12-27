@@ -1,28 +1,28 @@
 \begin{abstract}
 We construct a classical bit commitment from any classical one-way
 function secure against uniform quantum polynomial-time (QPT)
-algorithms. The scheme has perfect correctness, statistical hiding
-against unbounded quantum receivers, and collapse-binding against
-uniform QPT senders and distinguishers. The honest parties use only
-classical computation and communication.
+algorithms. The scheme is perfectly correct and statistically hiding
+against unbounded quantum receivers. We prove collapse-binding by
+showing that, for any QPT sender, every QPT distinguisher has negligible
+advantage in detecting a measurement of the bit after verification
+of the opening.
 
 The classical reduction of Haitner, Nguyen, Ong, Reingold and Vadhan
-learns a hash target from a trial opening, then returns to the
-sender's saved state to issue a fresh key. Measuring a quantum
-opening can disturb the state needed for the second run. We complete
-all first-phase leaf commitments before the receiver challenges any
-parent. This order lets us bound the expected number of candidate
-targets by a constant. The bound controls how often a list recorded
-before the key arrives misses a relevant target and how much recording
-impairs the sender's ability to detect a measurement of the bit.
+reads a trial opening and then reuses the sender's state. This
+measurement can disturb a quantum sender. Our reduction records a
+list of possible hash targets before receiving the key. We order
+the commitments in the tree so that the expected number of candidate
+targets is bounded by a constant. This bound controls both the probability of
+missing a target and the loss in distinguishing advantage.
 
-Blum's protocol with this commitment gives a classical statistical
-zero-knowledge argument for NP with perfect completeness. For each
-uniform QPT prover and each uniform QPT generator that always produces
-a false instance together with the prover's state, the acceptance
-probability averaged over generation and interaction is negligible.
-We formalize these results in Lean~4 for finite-control programs and
-uniform quantum circuits over the same finite gate set.
+With this commitment, Blum's protocol gives a classical argument
+for NP with perfect completeness and statistical zero knowledge
+against QPT verifiers. For any QPT prover and any QPT generator
+that always produces a false instance together with the prover's
+state, the acceptance probability averaged over generation and
+interaction is negligible.
+We formalize both results in Lean~4 for finite-control programs
+and uniform quantum circuits over the same finite gate set.
 \keywords{Post-quantum cryptography \and Statistically hiding commitments
 \and Collapse-binding \and Statistical zero knowledge}
 \end{abstract}

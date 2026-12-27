@@ -1,8 +1,8 @@
 \section{Security of the commitment scheme}
 \label{sec:compiler}
 
-One threshold choice suffices for hiding. We prove binding for every
-choice.
+For hiding, one choice of thresholds that works in both phases
+suffices. We prove collapse-binding for every choice.
 
 \Needspace{10\baselineskip}
 \subsection{Hiding when the receiver chooses the branch}
@@ -26,20 +26,21 @@ and branch adaptively.
 \end{lemma}
 
 \begin{proof}
-Bound the two classical branches with their original weights. To bound
-the contribution from $e=1$, replace the first-phase private output by an independent uniform
+As in HNORV~\cite[Lemma~7.10]{HaitnerEtAl09}, we analyze the branches
+separately, retaining their original probabilities. For $e=1$,
+replace the first-phase private output by an independent uniform
 string before the sender computes $p_1$. Generating the mask, key and
 hash value and retaining the view on $e=1$ defines a trace-nonincreasing
 map. The replacement costs at most $\eps_1$ for each bit.
 
 In the resulting experiment $p_1$ masks $\sigma$ with an independent
 uniform string. Just before the sender announces the hash value,
-$\sigma$ is therefore independent of the receiver's view and chosen key. For every legal key,
-Lemma~\ref{lem:tcr-privacy} bounds the distance between the two bit
-experiments by $2^{-g(n)/2}$ given $Y=H_{n,K}(\sigma)$ and the fresh
-hash used to mask the bit. The receiver chooses $e$ after seeing $Y$,
-before learning this independent hash seed. Retaining only the $e=1$
-branch can only decrease the distance.
+$\sigma$ is therefore independent of the receiver's view and chosen key. For every
+legal key, Lemma~\ref{lem:tcr-privacy} bounds the distance between
+the two joint states, including $Y=H_{n,K}(\sigma)$ and the fresh
+hash seed, by $2^{-g(n)/2}$. The receiver chooses $e$ after seeing
+$Y$ and before learning this seed. Keeping the branch $e=1$ cannot
+increase the distance.
 
 For $e=2$, the full first opening in the real experiment is independent
 of $b$. A receiver in the base protocol can choose the key from its
@@ -55,14 +56,15 @@ bit-hiding error is at most $4\eps_h+2^{-g(n)/2}$, negligible since
 $g(n)\ge n$. Switching the bit in one copy at a time costs at most $s$
 times this error, even when the receiver keeps its quantum memory.
 
-\subsection{Binding after repetition}
+\subsection{Collapse-binding for one share}
 
 Fix the opening circuit, the verifier of all $s$ copies, and the final
 distinguisher. Before the honest receiver samples the key $K_i$ in
 copy $i$, the reduction records a list $\mathcal L_i$ of at most $W-1$
-first-phase strings by Theorem~\ref{par:actual-list}. The sender
-announces $y_i$, then the receiver chooses a fair branch $e_i$ as in
-Haitner et al.~\cite[Protocol~7.2]{HaitnerEtAl09}. Define the event
+first-phase strings by Theorem~\ref{par:actual-list}. As in
+HNORV~\cite[Protocol~7.2]{HaitnerEtAl09}, the sender announces $y_i$
+before the receiver chooses a fair branch $e_i$. Let $E_i$ be the
+event that the receiver chooses the useful branch in copy $i$,
 \begin{equation}
  E_i=
  \{e_i=1,\ y_i\in H_{n,K_i}(\mathcal L_i)\}
@@ -73,7 +75,7 @@ Haitner et al.~\cite[Protocol~7.2]{HaitnerEtAl09}. Define the event
 Once the key, hash value, and private list are fixed, exactly one branch gives $E_i$.
 On $E_i$ with $e_i=1$, any listed string $a$ hashing to $y_i$ determines
 the bit $p_i\oplus h_i(a)$. A valid opening of the opposite bit gives a
-different string with the same hash. On $E_i$ with $e_i=2$, every
+different string with the same value under $H_{n,K_i}$. On $E_i$ with $e_i=2$, every
 accepted first-phase opening lies outside $\mathcal L_i$.
 
 Let $I$ be the first index $i$ for which $E_i$ occurs, with $I=\infty$
@@ -82,7 +84,8 @@ and final test from its current state. Let $\Sigma_i$ be the
 subnormalized ensemble when recording starts in copy $i$, aborting if
 recording stopped earlier or the protocol halted. In
 Theorem~\ref{par:actual-list} applied to $\Sigma_i$, $\kappa_i$ bounds
-the probability that the next branch-2 trial accepts an unlisted string,
+the probability that the next trial in branch~2 accepts an unlisted
+string,
 and $\zeta_i$ bounds the decrease in the test's probability of guessing
 whether the bit was measured. Both include the probability of reaching
 copy $i$.
@@ -124,8 +127,9 @@ original weights, including the sampled public index if present. Write
 $d_{\rm hit}$ for their signed gap. Both
 verification and the final test act separately on each history. Check
 all openings, measure only the bit, apply the test's reflection, and check
-for a valid opening of the opposite bit. Let $r_1,r_2$ be the probabilities
-of this transition on the two branches $e_I=1,2$. Applying
+for a valid opening of the opposite bit. For $j=1,2$,
+let $r_j$ be the probability that this transition succeeds and
+$e_I=j$. Applying
 Lemma~\ref{lem:reflection} to the direct sum of the retained states, whose
 total valid mass is at most one, gives
 \begin{equation}
@@ -161,7 +165,3 @@ $r_1\le\bar s W\Adv_{\TCR}(\mathcal B)$. Substitution
 in~\eqref{cmp:score-transfer} and~\eqref{cmp:reflection-mass}
 proves~\eqref{cmp:compiler-bound}.
 \end{proof}
-
-For an absolute gap, apply the theorem to the test and its complement.
-One of these two fixed uniform reductions has a positive
-inverse-polynomial gap on an infinite subsequence whenever binding fails.

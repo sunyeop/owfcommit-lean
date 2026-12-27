@@ -15,7 +15,7 @@ function exercise() {
   const element = selector => document.querySelector(selector)
   const all = selector => [...document.querySelectorAll(selector)]
   const links = all('article a[data-ref]')
-  const {refs, files, trail} = JSON.parse(element('#data').textContent)
+  const {refs, files, trail, downloads} = JSON.parse(element('#data').textContent)
   const seen = new Set()
   const summary = {cited_sections: 0, source_lines: 0, paths: 0, choices: 0, steps: 0, excerpts: 0}
   let index = -1
@@ -23,6 +23,18 @@ function exercise() {
     if (!value) throw Error('Citation ' + index + ' failed at ' + label)
   }
   check(refs.length === links.length && refs.length > 0, 'anchor count')
+  function checkDownload(link, filename, expected) {
+    const prefix = 'data:text/plain;charset=utf-8,'
+    check(link.download === filename && link.href.startsWith(prefix), 'download URL')
+    check(decodeURIComponent(link.href.slice(prefix.length)) === expected, 'download contents')
+  }
+  const sources = all('a[download="ProofMap.ko.md"]')
+  check(sources.length === 2, 'map downloads')
+  for (const source of sources) checkDownload(source, source.download, downloads[source.download])
+  for (const [key, text] of Object.entries(downloads)) {
+    const filename = key.split('/').at(-1)
+    checkDownload(element('a[download="'+filename+'"]'), filename, text)
+  }
   for (const [i, ref] of refs.entries()) {
     index = i
     const file = files[ref.file]
@@ -35,7 +47,9 @@ function exercise() {
     const sourceURL = new URL(ref.file, root + 'docs/ProofMap.ko.md')
     const anchor = ref.all ? '' : '#L' + ref.from + '-L' + ref.to
     check(root + file.path === sourceURL.href, 'embedded source path')
-    check(pane.querySelector('.file-actions a').href === sourceURL.href + anchor, 'GitHub source link')
+    const direct = pane.querySelector('.file-actions a')
+    if (file.type === 'paper') checkDownload(direct, file.path.split('/').at(-1), file.text)
+    else check(direct.href === sourceURL.href + anchor, 'GitHub source link')
     const rows = pane.querySelectorAll(ref.all ? '.source-line' : '.selected-line')
     const start = ref.all ? 1 : ref.from
     check(rows.length === (ref.all ? source.length : ref.to - start + 1), 'line range')

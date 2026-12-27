@@ -1,9 +1,6 @@
 \section{Security definitions and hash families}
 \label{sec:preliminaries}
 
-The construction uses pairwise-independent hashing to extract randomness
-and target collision resistance (TCR) to prevent substitution of the first-phase string.
-
 \subsection{Notation and one-way functions}
 
 The security parameter is $n$. Logarithms are base two unless written
@@ -13,8 +10,7 @@ a draw from it. We abbreviate $U_{\bits^n}$ to $U_n$ and write
 $y\leftarrow\mathcal A(x)$ for the output of $\mathcal A$ on $x$.
 A function $\mu:\N\to\mathbb R_{\ge0}$ is negligible if
 $\mu(n)<1/p(n)$ eventually for every positive polynomial $p$.
-Quantum polynomial time (QPT) means uniform quantum computation in
-worst-case polynomial time.
+QPT algorithms are uniform and run in worst-case polynomial time.
 
 For classical distributions $X,Y$, we use the statistical (total variation) distance
 $\TV(X,Y)=\frac12\sum_z|\Pr[X=z]-\Pr[Y=z]|$ and collision probability
@@ -48,19 +44,21 @@ An effect $0\le P\le I$ accepts $\rho$ with probability $\Tr(P\rho)$.
 We represent each branch by a subnormalized positive operator whose
 trace gives its probability.
 
-Honest parties and all messages are classical. An adversary may keep
-quantum memory. In a private simulation, coherent dilations store
-each classical message in orthogonal basis states of a separate register.
-Subsequent operations
-preserve the recorded blocks. Reversing the simulation can undo its
-own messages while preserving the verifier's record of the real interaction.
-
-Statistical guarantees include any reference initially independent of
-the honest party's fresh coins. In computational reductions a uniform
-QPT algorithm generates the initial state, reference, and preceding
-transcript. Subsequent operations leave the reference untouched.
+Honest parties and all messages are classical. An adversary may
+retain quantum memory between messages. For statistical guarantees
+we allow arbitrary initial entanglement with a reference, independent
+of the honest party's fresh coins. In computational reductions a
+QPT algorithm generates the initial state, the reference and the
+preceding transcript. Subsequent operations leave the reference
+untouched.
 
 \paragraph{Circuit access.}
+In a private simulation the reduction stores each classical message
+coherently in a separate register, using orthogonal basis states for
+distinct messages. Later operations preserve the resulting blocks.
+Reversing the simulation can erase its own messages while preserving
+the verifier's record of the real interaction.
+
 The reversible evaluation $U_f\ket{x,z}=\ket{x,z\oplus f_n(x)}$ is
 self-adjoint. To control it, compute $f_n(x)$ in a fresh register,
 conditionally XOR it into the target, and clear the register with a
@@ -68,14 +66,12 @@ second forward call. Given the adversary's uniform circuit description,
 the reduction can control and reverse its private dilations gate by
 gate. These operations exclude the external verifier and its transcript.
 
-A predicate on classical openings denotes its diagonal projector,
-restricted to the valid-opening space when specified.
-
 \begin{definition}[Statistical hiding]
 \label{def:hiding}
 Let $\rho^b_{RE}(n)$ be the state after an honest commitment to $b\in\bits$.
 Register $R$ holds the receiver's workspace, transcript, and abort flag,
-and $E$ its untouched reference. Both experiments start in the same state.
+and $E$ its untouched reference. In both experiments the receiver
+and reference start in the same joint state.
 The protocol is statistically hiding if some negligible $\varepsilon$
 satisfies, for every possibly unbounded $R^*$ and every allowed initial state,
 \[
@@ -87,8 +83,10 @@ With fresh sender coins, this bound applies in each of polynomially
 many sessions, conditional on the preceding history, even when the
 receiver retains its state.
 
-We use Unruh's collapse-binding experiment~\cite{Unruh16} with a
-classical commitment transcript and uniform quantum adversaries.
+We adapt Unruh's definition of collapse-binding~\cite[Definition~12]{Unruh16}
+to classical interaction. As in the experiments of Dupuis
+et al.~\cite[Experiments~20 and~21]{DupuisEtAl26}, the challenger
+outputs zero on rejection.
 
 \begin{definition}[Collapse-binding]
 \label{def:collapse}
@@ -109,10 +107,14 @@ The protocol is collapse-binding if, for every such pair $(S^*,D)$,
 is negligible in $n$.
 \end{definition}
 
-The verifier keeps a copy of $c$ in both experiments, and the challenger
-leaves $W$ unmeasured.
+In both experiments the honest receiver keeps a copy of $c$. The challenger
+leaves $W$ unmeasured, so different openings of the same bit can
+remain in superposition.
 
-For the analysis, write the projector onto accepted openings to bit $b$ as
+We identify a predicate on classical openings with its diagonal
+projector, restricted to the valid-opening space when specified.
+For a fixed transcript $c$, the projector onto accepted openings to
+bit $b$ is
 \[
  V_b(c)=\ket b\!\bra b_B\otimes
        \ind{\text{the opening }W\text{ is accepted for }(c,b)},
@@ -130,8 +132,10 @@ $d=\Pr[\mathsf{G}_0(n)=1]-\Pr[\mathsf{G}_1(n)=1]$ is
 The trace averages over $c$ and retains the probability of acceptance.
 Rejection contributes zero to the difference.
 
-The distinguisher's acceptance test gives a reflection that can change
-the opened bit~\cite[Claim~30]{DAS23}~\cite[Appendix~B]{DupuisEtAl26}.
+Following Dall'Agnol and Spooner~\cite[Claim~30]{DAS23} and
+Dupuis et al.~\cite[Appendix~B]{DupuisEtAl26}, we use a reflection
+to relate the distinguishing gap to the probability of changing
+the opened bit.
 \begin{lemma}[Changing the opened bit]
 \label{lem:reflection}
 Let $\alpha=\Tr(V\rho)$. Then $|d|\le\alpha/2$. Dilate $E$ to a
@@ -159,29 +163,31 @@ As $\mathcal R$ is unitary and each $V_{1-b}$ is a projection,
 $p_{\rm tr}\le\alpha$. Both claims follow, including when $\alpha=0$.
 \end{proof}
 
-Section~\ref{sec:compiler} applies this reflection to the final test
-of the repeated commitment.
-
 \subsection{Pairwise-independent hashing}
 
-Let $\mathcal H=\{h_s:\bits^u\to\bits^a\}_{s\in\mathcal S}$ be a hash
+The protocol uses pairwise-independent hashing to extract randomness
+and mask the committed bit. When comparing candidate outputs,
+we need only two-universality.
+
+Let $\mathcal H=\{h_s:\bits^v\to\bits^\alpha\}_{s\in\mathcal S}$ be a hash
 family with a uniformly sampled seed $S\leftarrow\mathcal S$.
-The family is two-universal if, for all distinct $x,x'\in\bits^u$,
+The family is two-universal if, for all distinct $x,x'\in\bits^v$,
 \[
- \Pr_{S\leftarrow\mathcal S}[h_S(x)=h_S(x')]\le2^{-a}.
+ \Pr_{S\leftarrow\mathcal S}[h_S(x)=h_S(x')]\le2^{-\alpha}.
 \]
-It is pairwise independent if, for all distinct $x,x'\in\bits^u$ and
-all $y,y'\in\bits^a$,
+It is pairwise independent if, for all distinct $x,x'\in\bits^v$ and
+all $y,y'\in\bits^\alpha$,
 \[
  \Pr_{S\leftarrow\mathcal S}
-       [h_S(x)=y\ \land\ h_S(x')=y']=2^{-2a}.
+       [h_S(x)=y\ \land\ h_S(x')=y']=2^{-2\alpha}.
 \]
 Pairwise independence implies two-universality.
 
 \begin{lemma}[Pairwise-independent affine Toeplitz hashing]\label{src:hashing}
 For $v,\alpha\ge1$, choose independent uniform bits
-$s_{1-v},\ldots,s_{\alpha-1}$ and $b\in\F_2^\alpha$. Index rows and
-columns from zero and put $T_{ij}=s_{i-j}$. The family
+$s_{1-v},\ldots,s_{\alpha-1}$ and an independent uniform vector
+$b\in\F_2^\alpha$. Index rows and columns from zero and let
+$T_{ij}=s_{i-j}$. The family
 $h_{s,b}(x)=Tx+b$ is pairwise independent and uses $v+2\alpha-1$
 seed bits. At $\alpha=0$ use the empty seed and empty output.
 Every bit string of the prescribed length is a legal seed.
@@ -197,10 +203,10 @@ with unit diagonal, hence $Td$ is uniform on $\F_2^\alpha$.
 The independent translation $b$ makes $Tx+b$ uniform even given $Td$.
 The two outputs are therefore jointly uniform. Matrix multiplication
 uses uniformly generated Boolean circuits and can be evaluated reversibly
-by retaining the seed and input. The empty-output case is immediate.
+by retaining the seed and input.
 \end{proof}
 
-Section~\ref{con:labels} pads the Toeplitz seed to form the private
-input to interactive hashing. Comparing candidate outputs requires only
-two-universality, while the one-bit mask uses pairwise independence.
-All seeds are fresh and independent of the honest receiver's challenges.
+In Section~\ref{con:labels} the sender pads the seed and pairs it with
+the hash value to form the private input to interactive hashing.
+The sender samples fresh seeds independently of the honest receiver's
+challenges.

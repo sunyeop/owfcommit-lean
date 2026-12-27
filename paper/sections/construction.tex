@@ -1,67 +1,43 @@
 \section{The commitment protocol}
 \label{con:section}
 
-Let $f_n:\bits^n\to\bits^{d_f(n)}$ be the given post-quantum one-way
-function, with security parameter $n$. The hash family $H_{n,K}$ from
-Lemma~\ref{lem:tcr-native} has input length $N=N(n)$ and compression
-gap $g(n)=N(n)-\ell_{\rm out}(n)$. Both are publicly computable and
-polynomially bounded, with $N\ge g\ge n$ for all sufficiently large $n$.
+Let $f_n:\bits^n\to\bits^{d_f(n)}$ be a post-quantum one-way function.
+The hash family $H_{n,K}$ of Lemma~\ref{lem:tcr-native} has input
+length $N=N(n)$ and compression gap $g(n)=N(n)-\ell_{\rm out}(n)$.
+Both are publicly computable and polynomially bounded, with
+$N\ge g\ge n$ for all sufficiently large $n$.
 
 \paragraph{The two phases.}
-Each threshold choice $\theta$ specifies a tree. Each phase has a
-commitment stage and an opening stage~\cite[Definition~5.1]{HaitnerEtAl09}.
-In the first phase, the sender commits to $\sigma\in\bits^N$ by masking it
-with the private root output $d^{(1)}\in\bits^N$. The receiver records
-$p_1=d^{(1)}\oplus\sigma$. After it accepts the opening, the parties
-may run the second phase, which yields a fresh $d^{(2)}\in\bits^N$.
-This time the sender commits to a bit $b$ by sending
-$p_2=d^{(2)}\oplus(b,0^{N-1})$. To open either phase, the sender
-reveals the message and opens every node. The receiver checks the tree
-and mask deterministically against the transcript. It samples each
-challenge with fresh coins. Malformed messages or failed checks cause
-a public abort.
+Each choice of thresholds $\theta$ specifies a tree of commitments.
+Each phase has a commitment stage and an opening
+stage~\cite[Definition~5.1]{HaitnerEtAl09}. In the first phase the
+sender commits to a string $\sigma\in\bits^N$. If the receiver
+accepts the first opening, the parties may use the second phase to
+commit to a bit $b$. In phase $i$ the sender masks the message with
+the private $N$-bit output $d^{(i)}$ of the root. The resulting
+messages in the two phases are
+\begin{equation}\label{con:masks}
+ p_1=d^{(1)}\oplus\sigma,\qquad
+ p_2=d^{(2)}\oplus(b,0^{N-1}).
+\end{equation}
+To open either phase, the sender reveals the message and opens
+every node. The receiver checks the tree and mask deterministically
+against the transcript. It samples each challenge with fresh coins.
+Malformed messages or failed checks cause a public abort.
 
 \input{sections/bit_protocol}
 
 \subsection{The threshold grid and tree parameters}
 \label{con:parameters}
 
-The root has $N$ children followed by $L$ levels of $D$-ary nodes,
-with $D=7$, giving $r=ND^L$ leaves, or \emph{sources}. A \emph{parent}
-is any nonleaf node, and an \emph{internal node} is any parent other
-than the root. Table~\ref{tab:tree-parameters} gives their parameters.
-The distribution of function values determines which source threshold
-gives hiding. Each parent threshold specifies how many children
-must contribute entropy. Lemma~\ref{stat:grid} shows why seven children
-suffice at an internal node.
-\begin{table}[tbp]
-\caption{Parameters of the two-phase commitment tree at source threshold
-$t\in[n]$. The root has $N$ children and each internal node has $D=7$.}
-\label{tab:tree-parameters}
-\centering
-\begin{tabular}{ll}
-\toprule
-Parameter & Definition\\
-\midrule
-$\delta,L$ & $(2D)^{-1},\quad\lceil\log n\rceil$\\
-$k$ & $\max\{1680,L\}$\\
-$k_j$ & $k+37(L-j)$ for $0\le j\le L$\\
-$d_1,d_2$ & $2L+4,\quad2L+4$\\
-$a_1,a_2$ & $\max(t-d_1,0),\quad\max(n-t-d_2,0)$\\
-$\Delta_1,\Delta_2$ & $t-a_1=\min(t,d_1),\quad n-t-a_2=\min(n-t,d_2)$\\
-$u,Q(v)$ & $\max(n,d_f(n)),\quad7v$\\
-$q_*,q_{\mathrm{root}}$ & $Q(u),\quad Q(Nk)$\\
-\bottomrule
-\end{tabular}
-\end{table}
-Here $k_L=k$, $k_{j-1}-k_j=37$, and $\delta k\ge1680/14=120$.
-For all sufficiently large $n$, $k\le k_0<n$ and $N\ge g\ge n$.
-If $k_0\ge n$ or $g<n$, the sender sends the bit directly and the
-receiver accepts only that bit as its opening. This gives perfect correctness and binding at the exceptional lengths.
-Finitely many exceptions do not affect asymptotic hiding. Only the analysis uses the parameter
-$\Delta_3=O(\log n)$ of Lemma~\ref{stat:all-support}.
+The root has $N$ children. Below the root are $L$ levels of
+$D$-ary nodes, with $D=7$, and $r=ND^L$ leaves, which we call
+\emph{sources}. A \emph{parent} is any nonleaf node. An \emph{internal
+node} is a parent other than the root.
 
-The public grid $\Theta_n$ consists of the threshold choices
+The source threshold $t$ determines the two hash lengths at a leaf.
+At each parent the threshold specifies how many children must
+contribute entropy. The public grid $\Theta_n$ consists of the choices
 \[
  \begin{aligned}
  &\theta=(t,\beta_1,\ldots,\beta_L,\beta),\\
@@ -70,8 +46,40 @@ The public grid $\Theta_n$ consists of the threshold choices
  \beta\in\{0,\ldots,N\}.
  \end{aligned}
 \]
-The parties run all $G=nD^L(N+1)$ choices. Thus they need no estimate
-of the source distribution to include a choice that hides in both phases.
+The parties run all $G=nD^L(N+1)$ choices so that one hides in
+both phases regardless of the distribution of the function values.
+Lemma~\ref{stat:grid} explains the choice $D=7$.
+Table~\ref{tab:tree-parameters} gives the lengths at each level.
+
+\begin{table}[htbp]
+\caption{Parameters of the commitment tree for threshold $t\in[n]$.
+The root has $N$ children and each internal node has $D=7$.}
+\label{tab:tree-parameters}
+\centering
+\begin{tabular}{@{}l@{\hspace{1.8em}}l@{}}
+\toprule
+Tree & $L=\lceil\log n\rceil,\quad \delta=(2D)^{-1}$\\
+\addlinespace
+Private outputs & $k=\max\{1680,L\}$\\
+ & $k_j=k+37(L-j)$ for $0\le j\le L$\\
+\addlinespace
+Hashes at a source & $d_1=d_2=2L+4$\\
+ & $a_1=\max(t-d_1,0),\quad a_2=\max(n-t-d_2,0)$\\
+ & $\Delta_1=t-a_1=\min(t,d_1)$\\
+ & $\Delta_2=n-t-a_2=\min(n-t,d_2)$\\
+\addlinespace
+Labels & $u=\max(n,d_f(n)),\quad Q(v)=7v$\\
+ & $q_*=Q(u),\quad q_{\mathrm{root}}=Q(Nk)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The output length decreases by $37$ at each internal level, with
+$k_L=k$ and $\delta k\ge1680/14=120$. For all sufficiently large $n$,
+$k\le k_0<n$ and $N\ge g\ge n$. If $k_0\ge n$ or $g<n$, the sender
+sends the bit directly and the receiver accepts only that bit as
+its opening. This gives perfect correctness and binding at the
+exceptional lengths, which do not affect asymptotic hiding.
 
 \subsection{Interactive hashing on padded labels}
 \label{con:labels}
@@ -98,7 +106,8 @@ $i=0,\ldots,q-k'-1$, the receiver sends a uniform row
  h_i\in\{0\}^{i}\times\{1\}\times\F_2^{q-i-1}.
 \]
 The sender checks the row's form and replies with $c_i=\langle h_i,\lambda\rangle$.
-The public transcript specifies the common output, an affine bijection
+The transcript $\tau$ determines the common output $C=C_\tau$,
+an affine bijection
 \[
  C:\F_2^{k'}\longrightarrow
        \{\lambda':\langle h_i,\lambda'\rangle=c_i\ \text{for all }i\}.
@@ -134,12 +143,13 @@ produces an output of length $k_j$. Put $v=Dk_{j-1}$ and
  \alpha_1=(\beta_j+1)(k_{j-1}-1)-3,\qquad
  \alpha_2=(D-\beta_j)(k_{j-1}-1)-3 .
 \]
-In phase $e$, the sender waits for the children to finish, concatenates
-their outputs into $a^{(e)}\in\F_2^v$, and draws a fresh seed $s_e$ for
-an $\alpha_e$-bit hash. The parties run $\mathsf{IH}_{Q(v),k_j}$ on
-$(s_e,h_{s_e}(a^{(e)}))$. To open, the sender supplies the parent
+In phase $i$, the sender concatenates the children's private outputs
+into $a^{(i)}\in\F_2^v$ and draws a fresh seed $s_i$ for an
+$\alpha_i$-bit hash. The parties run $\mathsf{IH}_{Q(v),k_j}$ on
+$(s_i,h_{s_i}(a^{(i)}))$. To open, the sender reveals the parent
 output and seed, the child outputs, and their recursive openings.
-The receiver checks the parent label equation and each child opening.
+The receiver checks the parent label equation and each child
+opening~\cite[Protocol~6.16]{HaitnerEtAl09}.
 
 \paragraph{The root.}
 There are $N$ children of output length $k$, and the root output
@@ -150,33 +160,29 @@ length is $N$. With $v=Nk$, use
 \end{equation}
 Run the same procedure using $\mathsf{IH}_{q_{\mathrm{root}},N}$.
 The padding convention applies also to $\beta=0,N$, where one hash
-output can be longer than its input. In all cases $\alpha_e<2v$.
+output can be longer than its input. In both phases $\alpha_i<2v$.
 The parties compute the floors by integer division.
 
 \paragraph{First-phase schedule and opening.}
-First run all source commitments in a fixed order. Then visit internal
-nodes in depth-first postorder, finishing each subtree before starting
-the next, and ending at the root. The reduction can therefore fix its
-candidates at the sources before the receiver challenges any parent
+The parties first run all source commitments in a fixed order.
+They then visit the internal nodes in depth-first postorder and
+finish at the root. This order lets the reduction fix candidates
+at all sources before the receiver challenges any parent
 (Lemma~\ref{stat:causal-count}).
 
-To commit to $\sigma\in\F_2^N$, the sender sends the root mask
-\begin{equation}\label{con:masks}
- p_1=d^{(1)}\oplus\sigma.
-\end{equation}
-Only the root is masked. To open, the sender reveals $\sigma$ and all
-recursive openings. Before sending any second-phase challenge, the
-receiver checks every label equation against its transcript and verifies
-$d^{(1)}=p_1\oplus\sigma$~\cite[Protocol~6.16]{HaitnerEtAl09}.
+The sender sends $p_1$ from~\eqref{con:masks}. Only the root is
+masked. To open, the sender reveals $\sigma$ and all recursive
+openings. Before sending any second-phase challenge, the receiver
+checks every label equation against its transcript and verifies
+$d^{(1)}=p_1\oplus\sigma$.
 
 \paragraph{Second-phase schedule and opening.}
-After a valid first opening, the parties finish each child subtree before
-starting the next. At each parent, the sender then draws a fresh seed
-and the parties run interactive hashing. To commit to $b$ using the
-resulting $d^{(2)}\in\F_2^N$, the sender sends
-\[
- p_2=d^{(2)}\oplus(b,0^{N-1}).
-\]
+After a valid first opening, the parties finish each child subtree
+before starting the next. At each parent the sender then draws a
+fresh seed and the parties run interactive hashing. The sender
+uses the root output $d^{(2)}$ to compute and send $p_2$
+from~\eqref{con:masks}.
+
 The sender opens with $b$ and all recursive second-phase openings.
 The receiver checks each label, all preimages $f_n(x)=y$, and the
 mask. Under a fixed $p_2$, opposite accepted bits therefore give
@@ -191,14 +197,11 @@ has $r=ND^L$ sources.
 \begin{proof}
 The triangular bijection sends the honest private output to its label.
 The source, parent, and mask equations hold even for an empty hash
-output. All lengths are legal. At a source $k_0<n\le u$, at an internal
-node $k_j<k_{j-1}\le Dk_{j-1}$, and at the root $N\le Nk$, so each
+output. At the lengths where the parties use the tree,
+$k_0<n\le u$ at a source. At an internal node $k_j<k_{j-1}\le Dk_{j-1}$, and at the root $N\le Nk$. Thus each
 private output is shorter than its $7v$-bit label. Toeplitz hashing
 and back substitution take polynomial time. Since $D$ is fixed,
 $D^L\le Dn^{\log_2D}$ and $N,u,Q$ are publicly computable and
 polynomially bounded. Enumerating the grid requires no search or
 rejection sampling.
 \end{proof}
-
-We next bound what the two phases reveal to a receiver and which
-outputs a sender can still open.

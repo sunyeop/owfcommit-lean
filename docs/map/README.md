@@ -1,12 +1,15 @@
 # Reading and rebuilding the proof map
 
-[한국어 대응표](../ProofMap.ko.md) · [Offline HTML](https://raw.githubusercontent.com/sunyeop/owfcommit-lean/lean-v3/docs/ProofMap.ko.html)
+[한국어 대응표](../ProofMap.ko.md) · [Offline HTML](https://raw.githubusercontent.com/sunyeop/owfcommit-lean/main/docs/ProofMap.ko.html)
 
-The Korean map compares the manuscript with the formal proofs. Save the
-HTML file and open it in a browser with MathML support. The page embeds
+The Korean map compares the manuscript with the formal proofs. On GitHub,
+right-click **Offline HTML** and save the link as `ProofMap.ko.html`.
+In a local checkout, open [the HTML file](../ProofMap.ko.html) in a
+browser with MathML support. The page embeds
 the cited sources, the relevant proof paths and the intermediate source
 excerpts. Searching, comparing files and following a path work offline.
-Explicit GitHub links open the sources for this edition online.
+The Markdown and TeX links download the embedded files for this revision.
+GitHub links in the Lean pane open the corresponding `lean-v3` source.
 
 Press `/` to search. A citation opens the corresponding source range.
 When a paragraph or table row cites both the manuscript and Lean, the
